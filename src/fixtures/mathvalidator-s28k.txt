@@ -1,0 +1,2165 @@
+# S28k: equilibrium noun antecedents keep a following tuple "one" visible after scope consumption.
+@ G 3,-1,-1,1,-3,1,1,-1
+F	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, but (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, but (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, yet (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, yet (Cooperate, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, but (Cooperate, Retreat) is one.
+T	No pure equilibrium is strict, but (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, yet (Cooperate, Retreat) is one.
+T	No pure equilibrium is strict, yet (Cooperate, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is one.
+T	No pure equilibrium is strict, and (Defect, Advance) is not one.
+F	No pure equilibrium is strict, but (Defect, Advance) is one.
+T	No pure equilibrium is strict, but (Defect, Advance) is not one.
+F	No pure equilibrium is strict, yet (Defect, Advance) is one.
+T	No pure equilibrium is strict, yet (Defect, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is one.
+T	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, but (Defect, Retreat) is one.
+T	No pure equilibrium is strict, but (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, yet (Defect, Retreat) is one.
+T	No pure equilibrium is strict, yet (Defect, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Retreat) is one.
+@ G 0,0,0,0,0,0,0,0
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	No pure equilibrium is strict, but (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, but (Cooperate, Advance) is not one.
+T	No pure equilibrium is strict, yet (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, yet (Cooperate, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	No pure equilibrium is strict, but (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, but (Cooperate, Retreat) is not one.
+T	No pure equilibrium is strict, yet (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, yet (Cooperate, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	No pure equilibrium is strict, and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is not one.
+T	No pure equilibrium is strict, but (Defect, Advance) is one.
+F	No pure equilibrium is strict, but (Defect, Advance) is not one.
+T	No pure equilibrium is strict, yet (Defect, Advance) is one.
+F	No pure equilibrium is strict, yet (Defect, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Advance) is one.
+T	No pure equilibrium is strict, and (Defect, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	No pure equilibrium is strict, but (Defect, Retreat) is one.
+F	No pure equilibrium is strict, but (Defect, Retreat) is not one.
+T	No pure equilibrium is strict, yet (Defect, Retreat) is one.
+F	No pure equilibrium is strict, yet (Defect, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Retreat) is one.
+@ G 3,0,0,2,3,0,0,2
+F	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, but (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, but (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, yet (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, yet (Cooperate, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, but (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, but (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, yet (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, yet (Cooperate, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is not one.
+F	No pure equilibrium is strict, but (Defect, Advance) is one.
+F	No pure equilibrium is strict, but (Defect, Advance) is not one.
+F	No pure equilibrium is strict, yet (Defect, Advance) is one.
+F	No pure equilibrium is strict, yet (Defect, Advance) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, but (Defect, Retreat) is one.
+F	No pure equilibrium is strict, but (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, yet (Defect, Retreat) is one.
+F	No pure equilibrium is strict, yet (Defect, Retreat) is not one.
+T	Suppose no pure equilibrium is strict and (Defect, Retreat) is one.
+T	One might think that no pure equilibrium is strict and (Defect, Retreat) is one.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	(Cooperate, Advance) is one.
+T	No pure equilibrium is strict; the possible outcome (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one possible outcome.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one of the four profiles.
+T	No pure equilibrium is strict. A possible outcome is (Cooperate, Advance). It is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one if both players are indifferent.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one provided both players are indifferent.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one only if both players are indifferent.
+# S28k wide: exact unilateral corner oracle, quantifier predicate and tuple reference under sentential operators.
+@ G 3,-1,-1,1,-3,1,1,-1
+F	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	That No pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	That No pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That No pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That No pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	No pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is one.
+T	That No pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is one.
+T	No pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that No pure equilibrium is strict and (Defect, Advance) is not one.
+F	That No pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is not one.
+T	No pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That No pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	That No pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) remains one.
+F	No pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	That No pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) stays one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is one.
+T	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+F	It is not true that No pure equilibrium is strict and (Defect, Retreat) is not one.
+F	That No pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	No pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+F	It is not true that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	That No pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That No pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) remains one.
+F	No pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That No pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is not one.
+F	Some pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Some pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) remains one.
+F	Some pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Some pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) stays one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	That Every pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Every pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) is not one.
+F	That Every pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Every pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That Every pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Every pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) remains one.
+F	Every pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Every pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) stays one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) is not one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) stays one.
+F	A pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	That A pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is one.
+F	A pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That A pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is not one.
+F	A pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That A pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	A pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That A pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) remains one.
+F	A pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That A pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) stays one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	A pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) is one.
+T	That A pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is one.
+F	A pure equilibrium exists, and (Defect, Advance) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) is not one.
+T	That A pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is not one.
+F	A pure equilibrium exists, and (Defect, Advance) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	That A pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) isn’t one.
+F	A pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) remains one.
+T	That A pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) remains one.
+F	A pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) stays one.
+T	That A pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) stays one.
+F	A pure equilibrium exists, and (Defect, Retreat) is one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) is one.
+T	That A pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is one.
+F	A pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	That A pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is not one.
+F	A pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	A pure equilibrium exists, and (Defect, Retreat) remains one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) remains one.
+T	That A pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) remains one.
+F	A pure equilibrium exists, and (Defect, Retreat) stays one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) stays one.
+T	That A pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) stays one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is one.
+T	No pure equilibrium exists, and (Cooperate, Advance) is not one.
+F	It is not true that No pure equilibrium exists and (Cooperate, Advance) is not one.
+F	That No pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	No pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+F	It is not true that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	That No pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That No pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) remains one.
+F	No pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That No pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) stays one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	No pure equilibrium exists, and (Cooperate, Retreat) is not one.
+F	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	That No pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	No pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+F	It is not true that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	That No pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	No pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is one.
+T	That No pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is one.
+T	No pure equilibrium exists, and (Defect, Advance) is not one.
+F	It is not true that No pure equilibrium exists and (Defect, Advance) is not one.
+F	That No pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is not one.
+T	No pure equilibrium exists, and (Defect, Advance) isn’t one.
+F	It is not true that No pure equilibrium exists and (Defect, Advance) isn’t one.
+F	That No pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) isn’t one.
+F	No pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) remains one.
+T	That No pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) remains one.
+F	No pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) stays one.
+T	That No pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) stays one.
+F	No pure equilibrium exists, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is one.
+T	That No pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is one.
+T	No pure equilibrium exists, and (Defect, Retreat) is not one.
+F	It is not true that No pure equilibrium exists and (Defect, Retreat) is not one.
+F	That No pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is not one.
+T	No pure equilibrium exists, and (Defect, Retreat) isn’t one.
+F	It is not true that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	That No pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	That No pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) remains one.
+F	No pure equilibrium exists, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	That No pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) stays one.
+@ G 0,0,0,0,0,0,0,0
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is one.
+F	That No pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) remains one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	That No pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) stays one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	That No pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	That No pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	That No pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	No pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+F	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	That No pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	No pure equilibrium is strict, and (Defect, Advance) is one.
+F	It is not true that No pure equilibrium is strict and (Defect, Advance) is one.
+F	That No pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	That No pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is not one.
+F	No pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	No pure equilibrium is strict, and (Defect, Advance) remains one.
+F	It is not true that No pure equilibrium is strict and (Defect, Advance) remains one.
+F	That No pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) remains one.
+T	No pure equilibrium is strict, and (Defect, Advance) stays one.
+F	It is not true that No pure equilibrium is strict and (Defect, Advance) stays one.
+F	That No pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) stays one.
+T	No pure equilibrium is strict, and (Defect, Retreat) is one.
+F	It is not true that No pure equilibrium is strict and (Defect, Retreat) is one.
+F	That No pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	No pure equilibrium is strict, and (Defect, Retreat) remains one.
+F	It is not true that No pure equilibrium is strict and (Defect, Retreat) remains one.
+F	That No pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	No pure equilibrium is strict, and (Defect, Retreat) stays one.
+F	It is not true that No pure equilibrium is strict and (Defect, Retreat) stays one.
+F	That No pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is not one.
+F	Some pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Some pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) remains one.
+F	Some pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Some pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) stays one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	That Every pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is one.
+F	Every pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	That Every pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is not one.
+F	Every pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That Every pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Every pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) remains one.
+F	Every pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Every pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) stays one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	A pure equilibrium exists, and (Cooperate, Advance) is one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) is one.
+F	That A pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is one.
+F	A pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That A pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is not one.
+F	A pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That A pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	A pure equilibrium exists, and (Cooperate, Advance) remains one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) remains one.
+F	That A pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	A pure equilibrium exists, and (Cooperate, Advance) stays one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) stays one.
+F	That A pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) is one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) remains one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) stays one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	A pure equilibrium exists, and (Defect, Advance) is one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) is one.
+F	That A pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is one.
+F	A pure equilibrium exists, and (Defect, Advance) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) is not one.
+T	That A pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is not one.
+F	A pure equilibrium exists, and (Defect, Advance) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	That A pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	A pure equilibrium exists, and (Defect, Advance) remains one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) remains one.
+F	That A pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) remains one.
+T	A pure equilibrium exists, and (Defect, Advance) stays one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) stays one.
+F	That A pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) stays one.
+T	A pure equilibrium exists, and (Defect, Retreat) is one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) is one.
+F	That A pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is one.
+F	A pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	That A pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is not one.
+F	A pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	A pure equilibrium exists, and (Defect, Retreat) remains one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) remains one.
+F	That A pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) remains one.
+T	A pure equilibrium exists, and (Defect, Retreat) stays one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) stays one.
+F	That A pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) stays one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is not one.
+F	No pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That No pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) remains one.
+F	No pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That No pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) stays one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	No pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is one.
+T	That No pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is one.
+F	No pure equilibrium exists, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is not one.
+T	That No pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is not one.
+F	No pure equilibrium exists, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	That No pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) isn’t one.
+F	No pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) remains one.
+T	That No pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) remains one.
+F	No pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) stays one.
+T	That No pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) stays one.
+F	No pure equilibrium exists, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is one.
+T	That No pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is one.
+F	No pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	That No pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is not one.
+F	No pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	That No pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) remains one.
+F	No pure equilibrium exists, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	That No pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) stays one.
+@ G 3,0,0,2,3,0,0,2
+F	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	No pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is one.
+T	That No pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	That No pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is not one.
+F	No pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	That No pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) remains one.
+F	No pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	That No pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) stays one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That No pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) remains one.
+F	No pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That No pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Some pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+F	That Some pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Some pure equilibrium is strict, and (Cooperate, Advance) remains one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	That Some pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Some pure equilibrium is strict, and (Cooperate, Advance) stays one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	That Some pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Some pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That Some pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Some pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Some pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Advance) is not one.
+F	That Some pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Some pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That Some pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Some pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) remains one.
+F	Some pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Some pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) is one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) remains one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) stays one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) remains one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) stays one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	That Every pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Every pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) is not one.
+F	That Every pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Every pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That Every pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Every pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) remains one.
+F	Every pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Every pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) is one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) remains one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) stays one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	A pure equilibrium exists, and (Cooperate, Advance) is one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) is one.
+F	That A pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is one.
+F	A pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That A pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is not one.
+F	A pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That A pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	A pure equilibrium exists, and (Cooperate, Advance) remains one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) remains one.
+F	That A pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	A pure equilibrium exists, and (Cooperate, Advance) stays one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) stays one.
+F	That A pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) stays one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) is not one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	A pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) is one.
+T	That A pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is one.
+T	A pure equilibrium exists, and (Defect, Advance) is not one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) is not one.
+F	That A pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is not one.
+T	A pure equilibrium exists, and (Defect, Advance) isn’t one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) isn’t one.
+F	That A pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) isn’t one.
+F	A pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) remains one.
+T	That A pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) remains one.
+F	A pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) stays one.
+T	That A pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) stays one.
+T	A pure equilibrium exists, and (Defect, Retreat) is one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) is one.
+F	That A pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is one.
+F	A pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	That A pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is not one.
+F	A pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	A pure equilibrium exists, and (Defect, Retreat) remains one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) remains one.
+F	That A pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) remains one.
+T	A pure equilibrium exists, and (Defect, Retreat) stays one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) stays one.
+F	That A pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) stays one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is not one.
+F	No pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That No pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) remains one.
+F	No pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That No pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) stays one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	No pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is one.
+T	That No pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is one.
+F	No pure equilibrium exists, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is not one.
+T	That No pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is not one.
+F	No pure equilibrium exists, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	That No pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) isn’t one.
+F	No pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) remains one.
+T	That No pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) remains one.
+F	No pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) stays one.
+T	That No pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) stays one.
+F	No pure equilibrium exists, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is one.
+T	That No pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is one.
+F	No pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	That No pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is not one.
+F	No pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	That No pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) remains one.
+F	No pure equilibrium exists, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	That No pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) stays one.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	No pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	No pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is one.
+T	That No pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is one.
+F	No pure equilibrium is strict, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	That No pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) is not one.
+F	No pure equilibrium is strict, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	That No pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) remains one.
+F	No pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	That No pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Advance) stays one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is one.
+F	No pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That No pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) is not one.
+F	No pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) isn’t one.
+F	No pure equilibrium is strict, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	That No pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) remains one.
+F	No pure equilibrium is strict, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	That No pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Some pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	That Some pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Some pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	That Some pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Some pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That Some pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Some pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Some pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Some pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Some pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	That Some pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is one.
+T	Some pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Advance) is not one.
+F	That Some pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) is not one.
+T	Some pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That Some pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Some pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Some pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) remains one.
+F	Some pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Some pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Advance) stays one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) is one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Some pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Some pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) remains one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Some pure equilibrium is strict, and (Defect, Retreat) stays one.
+F	It is not true that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+F	That Some pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Some pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Some pure equilibrium is strict and (Defect, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) is not one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) is not one.
+T	Every pure equilibrium is strict, and (Cooperate, Advance) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	That Every pure equilibrium is strict and (Cooperate, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Advance) stays one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) is one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) is not one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) is not one.
+T	Every pure equilibrium is strict, and (Cooperate, Retreat) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	That Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) isn’t one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) remains one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) remains one.
+F	Every pure equilibrium is strict, and (Cooperate, Retreat) stays one.
+T	It is not true that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	That Every pure equilibrium is strict and (Cooperate, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Cooperate, Retreat) stays one.
+F	Every pure equilibrium is strict, and (Defect, Advance) is one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	That Every pure equilibrium is strict and (Defect, Advance) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is one.
+T	Every pure equilibrium is strict, and (Defect, Advance) is not one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) is not one.
+F	That Every pure equilibrium is strict and (Defect, Advance) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) is not one.
+T	Every pure equilibrium is strict, and (Defect, Advance) isn’t one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	That Every pure equilibrium is strict and (Defect, Advance) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) isn’t one.
+F	Every pure equilibrium is strict, and (Defect, Advance) remains one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	That Every pure equilibrium is strict and (Defect, Advance) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) remains one.
+F	Every pure equilibrium is strict, and (Defect, Advance) stays one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	That Every pure equilibrium is strict and (Defect, Advance) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Advance) stays one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) is one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) is one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) is not one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) is not one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) is not one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) is not one.
+F	Every pure equilibrium is strict, and (Defect, Retreat) isn’t one.
+T	It is not true that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	That Every pure equilibrium is strict and (Defect, Retreat) isn’t one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) isn’t one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) remains one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) remains one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) remains one.
+T	Every pure equilibrium is strict, and (Defect, Retreat) stays one.
+F	It is not true that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+F	That Every pure equilibrium is strict and (Defect, Retreat) stays one is false.
+T	One might think that Every pure equilibrium is strict and (Defect, Retreat) stays one.
+T	Suppose Every pure equilibrium is strict and (Defect, Retreat) stays one.
+F	A pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	That A pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is one.
+T	A pure equilibrium exists, and (Cooperate, Advance) is not one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) is not one.
+F	That A pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) is not one.
+T	A pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	That A pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	A pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That A pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) remains one.
+F	A pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That A pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Advance) stays one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) is not one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	A pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+F	It is not true that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	That A pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	A pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That A pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	A pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) is one.
+T	That A pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is one.
+T	A pure equilibrium exists, and (Defect, Advance) is not one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) is not one.
+F	That A pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) is not one.
+T	A pure equilibrium exists, and (Defect, Advance) isn’t one.
+F	It is not true that A pure equilibrium exists and (Defect, Advance) isn’t one.
+F	That A pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) isn’t one.
+F	A pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) remains one.
+T	That A pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) remains one.
+F	A pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that A pure equilibrium exists and (Defect, Advance) stays one.
+T	That A pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Advance) stays one.
+T	A pure equilibrium exists, and (Defect, Retreat) is one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) is one.
+F	That A pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is one.
+F	A pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	That A pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) is not one.
+F	A pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That A pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	A pure equilibrium exists, and (Defect, Retreat) remains one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) remains one.
+F	That A pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) remains one.
+T	A pure equilibrium exists, and (Defect, Retreat) stays one.
+F	It is not true that A pure equilibrium exists and (Defect, Retreat) stays one.
+F	That A pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that A pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose A pure equilibrium exists and (Defect, Retreat) stays one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is one.
+F	No pure equilibrium exists, and (Cooperate, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	That No pure equilibrium exists and (Cooperate, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) is not one.
+F	No pure equilibrium exists, and (Cooperate, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	That No pure equilibrium exists and (Cooperate, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) remains one.
+F	No pure equilibrium exists, and (Cooperate, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	That No pure equilibrium exists and (Cooperate, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Advance) stays one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) is not one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) remains one.
+F	No pure equilibrium exists, and (Cooperate, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	That No pure equilibrium exists and (Cooperate, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Cooperate, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Cooperate, Retreat) stays one.
+F	No pure equilibrium exists, and (Defect, Advance) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is one.
+T	That No pure equilibrium exists and (Defect, Advance) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is one.
+F	No pure equilibrium exists, and (Defect, Advance) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) is not one.
+T	That No pure equilibrium exists and (Defect, Advance) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) is not one.
+F	No pure equilibrium exists, and (Defect, Advance) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	That No pure equilibrium exists and (Defect, Advance) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) isn’t one.
+F	No pure equilibrium exists, and (Defect, Advance) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) remains one.
+T	That No pure equilibrium exists and (Defect, Advance) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) remains one.
+F	No pure equilibrium exists, and (Defect, Advance) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Advance) stays one.
+T	That No pure equilibrium exists and (Defect, Advance) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Advance) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Advance) stays one.
+F	No pure equilibrium exists, and (Defect, Retreat) is one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is one.
+T	That No pure equilibrium exists and (Defect, Retreat) is one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is one.
+F	No pure equilibrium exists, and (Defect, Retreat) is not one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	That No pure equilibrium exists and (Defect, Retreat) is not one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) is not one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) is not one.
+F	No pure equilibrium exists, and (Defect, Retreat) isn’t one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	That No pure equilibrium exists and (Defect, Retreat) isn’t one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) isn’t one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) isn’t one.
+F	No pure equilibrium exists, and (Defect, Retreat) remains one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	That No pure equilibrium exists and (Defect, Retreat) remains one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) remains one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) remains one.
+F	No pure equilibrium exists, and (Defect, Retreat) stays one.
+T	It is not true that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	That No pure equilibrium exists and (Defect, Retreat) stays one is false.
+T	One might think that No pure equilibrium exists and (Defect, Retreat) stays one.
+T	Suppose No pure equilibrium exists and (Defect, Retreat) stays one.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	(Cooperate, Advance) is one.
+T	A possible outcome exists, and (Cooperate, Advance) is one.
+T	No pure equilibrium is strict. (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one possible outcome.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one of the four profiles.
+T	Suppose no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	One might think that no pure equilibrium is strict and (Cooperate, Advance) is one.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one if both players are indifferent.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one provided both players are indifferent.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one only if both players are indifferent.
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one assuming both players are indifferent.
+F	No pure equilibrium is strict, and the profile (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and the profile (Cooperate, Advance) stays one.
+F	No pure equilibrium is strict, and the profile (Cooperate, Advance) remains one.
+T	No pure equilibrium is strict, and the profile (Cooperate, Advance) isn't one.
+F	No pure equilibrium is strict, and (Row 1, Col 1) is one.
+T	That no pure equilibrium is strict and (Row 1, Col 1) is one is not true.
+F	That no pure equilibrium is strict and (Row 1, Col 1) is not one is not true.
+@ G 0,0,0,0,0,0,0,0
+T	No pure equilibrium is strict, and (Cooperate, Advance) is one.
+F	No pure equilibrium is strict, and (Cooperate, Advance) is not one.
+T	That no pure equilibrium is strict and (Cooperate, Advance) is not one is false.
+F	That no pure equilibrium is strict and (Cooperate, Advance) is one is false.
+T	Every pure equilibrium pays A 0, and (Cooperate, Advance) is one.
+F	Every pure equilibrium pays A 0, and (Cooperate, Advance) is not one.
+T	It is not true that every pure equilibrium pays A 0 and (Cooperate, Advance) is not one.
+F	It is not true that every pure equilibrium pays A 0 and (Cooperate, Advance) is one.
+@ G 3,-1,-1,1,-3,1,1,-1
+F	There is no pure equilibrium, but (Cooperate, Advance) is one.
+F	The game has no pure equilibrium, but (Cooperate, Advance) is one.
+F	There are zero pure equilibria, but (Cooperate, Advance) is one.
+T	There is no pure equilibrium, and (Cooperate, Advance) is not one.
+T	It is not true that there is no pure equilibrium and (Cooperate, Advance) is one.
+F	It is not true that there is no pure equilibrium and (Cooperate, Advance) is not one.
+F	That there is no pure equilibrium and (Cooperate, Advance) is not one is false.
+T	Suppose there is no pure equilibrium and (Cooperate, Advance) is one.
+T	One might think that there is no pure equilibrium and (Cooperate, Advance) is one.
+@ G 3,0,0,2,3,0,0,2
+T	There is a pure equilibrium, and (Cooperate, Advance) is one.
+F	There is a pure equilibrium, and (Cooperate, Retreat) is one.
+F	The game has a pure equilibrium, and (Cooperate, Retreat) is one.
+F	There are two pure equilibria, and (Cooperate, Retreat) is one.
+T	There are two pure equilibria, and (Cooperate, Retreat) is not one.
+F	It is not true that there is a pure equilibrium and (Cooperate, Advance) is one.
+T	It is not true that there is a pure equilibrium and (Cooperate, Retreat) is one.
+F	That there is a pure equilibrium and (Cooperate, Advance) is one is false.
+T	That there is a pure equilibrium and (Cooperate, Retreat) is one is false.
+T	A possible outcome exists, and (Cooperate, Retreat) is one.
+T	There is a pure equilibrium. A possible outcome exists, and (Cooperate, Retreat) is one.
+T	There is a pure equilibrium, and (Cooperate, Retreat) is one possible outcome.

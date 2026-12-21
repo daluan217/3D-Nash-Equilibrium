@@ -6,7 +6,7 @@
  *   npx tsx src/mathvalidator.test.ts
  */
 import { readFileSync } from 'node:fs';
-import { validateReport, validateProseClaims, validateProseDirections } from './utils/nashValidator';
+import { validateReport, validateProseClaims, validateProseDirections, validateProseDirectionsDetailed } from './utils/nashValidator';
 import { computeAllNE, commitPayoffs, continuumComponents, pointInRect, hasEquilibriumContinuum } from './utils/gameEngine';
 import { tieProseFull } from './utils/tieProse';
 import { seededRandom } from './testing/prng';
@@ -804,7 +804,7 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   // that P", open questions), judged by the full gate; src/fixtures/mathvalidator-s28.txt records why its twins cannot pass by chance.
   // S28q: +780 twins, quantifier scope ("not always" / "in every case" deny all, "never" / "in either column" deny each, unframed
   // claims read "some"), in src/fixtures/mathvalidator-s28q.txt.
-  for (const [f, what] of [['s28', 'sentential operator'], ['s28q', 'quantifier scope']]) {
+  for (const [f, what] of [['s28', 'sentential operator'], ['s28q', 'quantifier scope'], ['s28w', 'weak comparison'], ['s28np', 'equilibrium noun predicate'], ['s28cp', 'equilibrium count/profile'], ['s28e', 'existence/dominance/mixing'], ['s28h', 'possession/option verbs'], ['s28j', 'joint payoffs and gains'], ['s28k', 'equilibrium tuple reference']]) {
     let g28 = MIX;
     for (const ln of readFileSync(`src/fixtures/mathvalidator-${f}.txt`, 'utf8').split('\n')) {
       if (ln.startsWith('@ G ')) g28 = G(...(ln.slice(4).split(',').map(Number) as [number, number, number, number, number, number, number, number]));
@@ -812,6 +812,108 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
       const s = ln.slice(2), is = [...validateProseDirections(s, L, g28), ...validateProseClaims(null, s, g28, computeAllNE(g28), hasEquilibriumContinuum(g28), L).issues];
       check(`S28 ${ln[0] === 'T' ? 'a true' : 'a false'} ${what} is judged`, (is.length === 0) === (ln[0] === 'T'), `${ln} :: ${is.join(' | ')}`);
     }
+  }
+  for (const [s, g, l, issue] of [
+    ['Premium materials are better for A whether B inspects, paying 9 rather than 3, or waives, paying -4 rather than -9, so A’s warped payoff surface always tilts toward Premium instead of leveling out.', G(9, -4, 3, -9, -6, -1, 5, 5), Lb('Premium materials', 'Basic materials', 'Inspect', 'Waive'), ''],
+    ['Once A prepares, B does better by exploring than by monitoring.', G(-6, 2, 1, 7, -7, 9, 7, -4), Lb('Rush', 'Prepare', 'Monitor', 'Explore'), 'direction backwards'],
+    ['There is a continuum of equilibria: either A takes the Express route and B Inspects, or A takes the Express route and B Waves through, or A takes the Detour and B Inspects, or A takes the Detour and B Waves through.', G(-2, 0, -1, -6, -8, -8, 0, 0), Lb('Express route', 'Detour', 'Inspect', 'Wave through'), 'presents (Row 1, Col 1)'],
+    ['A gets the same payoff from either action against Signal, but stays is better against Wait, while B gets the same payoff from either signal against Scout; once B signals, Stay is better for A.', G(1, -9, 1, 5, 8, 8, -2, 7), Lb('Scout', 'Stay', 'Signal', 'Wait'), 'payoff tie as a strict preference'],
+    ['The sole equilibrium has A choose Feature and B choose Hold, because with B holding, Feature is better for A, while with B launching, A does better with Feature.', G(-7, 6, -7, -1, 9, 9, -8, -5), Lb('Feature', 'Patch', 'Launch', 'Hold'), 'payoff tie as a strict preference'],
+  ] as const) {
+    const is = validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), l).issues;
+    check('S28h action words preserve frames and equilibrium profiles', issue ? is.some((i) => i.includes(issue)) : is.length === 0, `${s} :: ${is.join(' | ')}`);
+  }
+  for (const [s, l, claims, issues] of [
+    ['A defects.', L, 1, 0], ['A cooperates. A defects.', L, 2, 1], ['A defects. A never defects.', L, 2, 1],
+    ['That a defects is false.', L, 0, 0], ['It is not true that a defects.', L, 0, 0], ['a cooperates.', L, 0, 0],
+    ['A is.', { ...L, row1: 'Is' }, 0, 0], ['B us.', { ...L, col1: 'Us' }, 0, 0],
+    ['A cooperates.', { ...L, row2: 'Cooperate' }, 0, 0], ['A stays.', { ...L, row1: 'Stay', row2: 'Stays' }, 0, 0],
+    ['A defects.', { ...L, col1: 'Defect' }, 1, 0],
+    ['That A defects and B retreats is false.', L, 1, 1], ['That A defects and B advances is false.', L, 1, 0],
+    ['It is not true that A defects and B retreats.', L, 1, 1], ['It is not true that A defects and B advances.', L, 1, 0],
+  ] as const) {
+    const r = validateProseDirectionsDetailed(s, l, G(0, 0, 2, 2, 0, 2, 0, 2));
+    check('S28h action attribution, ambiguity and repeated claims retain reach', r.claims === claims && r.issues.length === issues, `${s} :: ${JSON.stringify(r)}`);
+  }
+  for (const [s, claims, issues] of [
+    ['No pure equilibrium is strict, and (Cooperate, Advance) is one.', 2, 1],
+    ['No pure equilibrium is strict, and (Cooperate, Advance) is not one.', 2, 0],
+    ['That no pure equilibrium is strict and (Cooperate, Advance) is not one is false.', 1, 1],
+    ['One might think that no pure equilibrium is strict and (Cooperate, Advance) is one.', 0, 0],
+    ['Suppose no pure equilibrium is strict and (Cooperate, Advance) is one.', 0, 0],
+    ['(Cooperate, Advance) is one.', 0, 0],
+  ] as const) {
+    const r = validateProseDirectionsDetailed(s, L, G(3, -1, -1, 1, -3, 1, 1, -1));
+    check('S28k equilibrium tuple references retain reach without asserting unrelated one', r.claims === claims && r.issues.length === issues, `${s} :: ${JSON.stringify(r)}`);
+  }
+  for (const [s, g, claims, issues] of [
+    ['It is not true that both players receive 0.', G(0, 0, 0, 0, 0, 0, 0, 0), 1, 1],
+    ['It is not true that both players receive 7.', G(0, 0, 0, 0, 0, 0, 0, 0), 1, 0],
+    ['That each player earns 0 is false.', G(0, 0, 0, 0, 0, 0, 0, 0), 1, 1],
+    ['That each player earns 7 is false.', G(0, 0, 0, 0, 0, 0, 0, 0), 1, 0],
+    ['One might think that both players receive 0.', G(0, 0, 0, 0, 0, 0, 0, 0), 0, 0],
+    ['Suppose both players receive 0.', G(0, 0, 0, 0, 0, 0, 0, 0), 0, 0],
+    ['A gains nothing by playing Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 0],
+    ['A gains nothing by playing Defect against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 1],
+    ['It is not true that A gains nothing by playing Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 1],
+    ['It is not true that A gains nothing by playing Defect against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 0],
+    ['A cannot gain by switching to Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 0],
+    ['It is not true that A cannot gain by switching to Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 1],
+    ['A does not gain by switching to Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 0],
+    ['It is not true that A does not gain by switching to Cooperate against Advance.', G(5, -8, 8, 1, -6, -9, -8, -5), 1, 1],
+  ] as const) {
+    const r = validateProseDirectionsDetailed(s, L, g);
+    check('S28j joint payoff and gains assertions and denials retain reach', r.claims === claims && r.issues.length === issues, `${s} :: ${JSON.stringify(r)}`);
+  }
+  for (const r of JSON.parse(readFileSync('src/fixtures/mathvalidator-s28e-real.json', 'utf8')) as { key: string; g: GamePayoffs; labels: typeof L; prose: string }[]) {
+    const is = validateProseClaims(null, r.prose, r.g, computeAllNE(r.g), hasEquilibriumContinuum(r.g), r.labels).issues;
+    check('S28e verbatim benchmark pure-uniqueness and mixed-segment defects are judged', is.some((i) => /equilibrium is pure|mixed equilibrium/.test(i)), `${r.key} :: ${is.join(' | ')}`);
+  }
+  for (const [s, g] of [
+    ['A prefers the Backup plan against an Early review but the Express plan against a Late review, while B prefers an Early review against Express and a Late review against Backup. The game therefore has no pure equilibrium: every pure pair of choices leaves one player wanting to switch, so B is indifferent between their reviews and A is indifferent between their plans. The continuum of equilibria includes the Early review with Express and the Late review with Backup, represented by the single representative point (1, 0), with A’s warped payoff surface reflecting genuine strategic interaction.', G(-7, 0, 5, -5, -8, -8, -4, -4)],
+    ['Mara prefers the Detour against an Early Update but the Direct Route against a Late Update, while Noah prefers an Early Update against the Direct Route and a Late Update against the Detour. The game therefore has no pure equilibrium: every pure pair of choices leaves one player wanting to switch, so the choices are balanced by a continuum of points. The representative equilibrium is Mara choosing the Direct Route and Noah choosing an Early Update, but there is also Mara choosing the Detour with Noah choosing a Late Update, or Mara choosing the Detour with Noah choosing an Early Update.', G(-9, 6, -5, -5, 1, 1, 6, 6)],
+  ] as const) check('S28e causal adverb does not hide a no-pure contradiction', validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), L).issues.some((i) => i.includes('no pure equilibrium')), s);
+  // Geometry's conditional mixing is not equilibrium mixing; existence clauses must leave following frames intact.
+  for (const [s, g, l] of [
+    ["The sole equilibrium has A choose Early Launch and B choose Large Order, yielding payoffs 0 and 9. Large Order is better for B whether A launches early or delays, and against a Large Order, Early Launch is better for A. Geometrically, the choices warp A’s payoff surface and create a shelf of indifference when B mixes, but there is no joint interior flat spot: the equilibrium lies on the edge because B is pinned to Large Order.", G(-9, 0, -7, -5, 3, 9, -2, 7), Lb('Early Launch', 'Delayed Launch', 'Small Order', 'Large Order')],
+    ["B’s Exclusive content is better whether A chooses Low price or Exclusive content, so B has a dominant strategy. Once B launches with Exclusive content, A does better with Low price than Exclusive content. The sole equilibrium therefore has A choose Low price and B choose Exclusive content. A’s warped payoff surface has a level shelf when B mixes, but there is no interior joint flat spot because both players are pinned to pure actions.", G(2, 1, 3, -1, -4, -1, -9, 5), Lb('Low price', 'Exclusive content', 'Low price', 'Exclusive content')],
+    ["Station B is pinned to Local programming: Local pays 8 rather than 3 against News, and Local pays 3 rather than -4 against Music. Once B chooses Local, A does better with Music, so the sole equilibrium is A choosing Music and B choosing Local, yielding performance scores 5 and 3. Geometrically, the interaction warps A’s payoff surface, but B’s surface is not its mirror and has its own level shelf when A mixes; the equilibrium is therefore a corner rather than an interior joint flat spot.", G(-3, -3, 5, -8, 8, 3, 3, -4), Lb('News', 'Music', 'Local', 'National')],
+    ["There is one equilibrium: Coordinator A uses Targeted Hold and Coordinator B uses Ground Check. Ground Check is better for B whether A uses Rapid Sweep or Targeted Hold, so B has no reason to mix. Once B is pinned to Ground Check, A receives 4 from Targeted Hold rather than -3 from Rapid Sweep, making Targeted Hold A’s better response. Geometrically, A’s warped payoff surface has a level shelf when B mixes, but there is no interior joint flat spot; the equilibrium is instead a corner where both coordinators are pinned to their equilibrium actions.", G(8, -3, -2, 4, 1, 8, -6, 7), Lb('Rapid Sweep', 'Targeted Hold', 'Drone Scan', 'Ground Check')],
+    ["There is no pure equilibrium: against the North Post A does better with the Direct Route, against the South Post A does better with the Detour, and against the Direct Route B does better with the South Post, while against the Detour B does better with the North Post.", G(2, -8, -6, -2, -9, -7, 9, -3), Lb('Direct Route', 'Detour', 'North Post', 'South Post')],
+    ["There is no pure equilibrium: against an Early launch A prefers a Targeted campaign, against a Late launch A prefers a Broad campaign, while B prefers an Early launch against Broad and a Late launch against Targeted.", G(1, 2, 3, 1, 9, 3, 0, 9), Lb('Broad campaign', 'Targeted campaign', 'Early launch', 'Late launch')],
+    ["There is no pure equilibrium: against North Checkpoint A prefers Flexible Route, against South Checkpoint A prefers Fixed Route, while B prefers North Checkpoint against Fixed Route and South Checkpoint against Flexible Route.", G(-6, -6, 5, -9, 6, -2, -8, -3), Lb('Fixed Route', 'Flexible Route', 'North Checkpoint', 'South Checkpoint')],
+  ] as const) check('S28e corpus frames and conditional shelves survive', validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), l).issues.length === 0, s);
+  for (const [s, g, l] of [
+    ['There are two pure equilibria and no mixed equilibrium: A sends the shipment by Air while B uses Contract Y, or A sends it by Sea while B uses Contract X.', G(-8, -9, -3, -9, -8, -6, 6, -8), Lb('Air', 'Sea', 'Contract X', 'Contract Y')],
+    ['Geometrically, A’s warped payoff surface becomes level when B uses Strict with probability two-fifths, but there is no joint interior flat spot, so the solver reports no mixed equilibrium.', G(-1, -8, -4, -6, 9, 6, 4, 4), Lb('Ambitious plan', 'Cautious plan', 'Strict review', 'Flexible review')],
+    ['There are exactly two pure equilibria and no mixed equilibrium: the hospital chooses Full rollout while the insurer chooses Review, or the hospital chooses Pilot while the insurer chooses Review.', G(-3, -1, -3, 7, 9, 9, -3, -6), Lb('Pilot', 'Full rollout', 'Review', 'Auto-approve')],
+    ['There are exactly two pure equilibria and no mixed equilibrium: Nova Labs chooses Pilot while the regulator chooses Fast-track, or Nova Labs chooses Full launch while the regulator chooses Audit.', G(4, -1, 8, -8, -2, 7, -7, -7), Lb('Pilot', 'Full launch', 'Audit', 'Fast-track')],
+    ['There are exactly two pure equilibria and no mixed equilibrium: the Supplier uses Basic Bid and the Inspector Routine Review, or the Supplier uses Enhanced Bid and the Inspector Routine Review.', G(-2, -9, -2, 7, -3, -3, 5, -9), Lb('Basic Bid', 'Enhanced Bid', 'Routine Review', 'Lenient Review')],
+    ['Neither side can profitably upset any of the three listed corners, and the complete equilibrium list contains no mixed equilibrium.', G(4, -6, 4, -7, -5, -5, -4, -6), Lb('Standard bid', 'Discount bid', 'Plan Alpha', 'Plan Beta')],
+  ] as const) check('S28e verbatim no-mixed claim refuses equilibrium segments', validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), l).issues.some((i) => i.includes('mixed equilibrium')), s);
+  for (const [s, want] of [['A mixes.', false], ['B has a dominant strategy.', false], ['There is no pure equilibrium.', false], ['There is no mixed equilibrium.', true], ['It is not true that A has a dominant strategy.', false]] as const) {
+    const g = G(5, -8, 8, 1, -6, -9, -8, -5);
+    check('S28e no-label claims path judges existence and mixing', (validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g)).issues.length === 0) === want, s);
+    check('S28e no-label direction path judges existence and mixing', (validateProseDirections(s, null, g).length === 0) === want, s);
+  }
+  for (const s of ['There is no pure equilibrium.', 'The game has no pure equilibrium.', 'The game therefore has no pure equilibrium.']) {
+    const is = validateProseDirections(s, L, G(5, -8, 8, 1, -6, -9, -8, -5));
+    check('S28e existence scope is judged once without deleting its frame', is.length === 1 && is[0].includes('no pure equilibrium'), `${s} :: ${is.join(' | ')}`);
+  }
+  // Tuple positions resolve shared labels; punctuation belongs to the label, not to an aside.
+  for (const [a, b, c, d] of [['Left', 'Right', 'Left', 'Right'], ['Plan 1', 'Plan 2', 'Act 1', 'Act 2'], ['Hold (steady)', 'Move (fast)', 'Review (early)', 'Wait (late)'], ['A, now', 'B, later', 'C, now', 'D, later'], ['Not Now', 'Now', 'Never Wait', 'Wait']]) {
+    const g = G(2, 0, 0, 2, 2, 0, 0, 2), l = Lb(a, b, c, d);
+    for (const [r, ra] of [[1, a], [2, b]] as const) for (const [q, co] of [[1, c], [2, d]] as const) for (const neg of ['', 'not ']) {
+      const body = `(${ra}, ${co}) is ${neg}an equilibrium`, yes = (r === q) !== !!neg;
+      for (const [s, want] of [[body + '.', yes], ['It is not true that ' + body + '.', !yes]] as const) {
+        const is = validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), l).issues;
+        check('S28cp tuple position resolves shared and punctuated labels', (is.length === 0) === want, `${s} :: ${is.join(' | ')}`);
+      }
+    }
+  }
+  for (const [a, b, c, d, s] of [['Same', 'Same', 'First', 'Second', '(Same, Second) is an equilibrium.'], ['First', 'Second', 'Same', 'Same', '(Second, Same) is an equilibrium.'], ['Same', 'Same', 'Same', 'Same', '(Same, Same) is an equilibrium.']]) {
+    const g = G(5, -8, 8, 1, -6, -9, -8, -5), l = Lb(a, b, c, d);
+    check('S28cp identical own labels remain ambiguous', validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), l).issues.length === 0, s);
   }
   // S23: real report sentences (verbatim). Worked by hand: Economy vs Late pays 5 vs -9; the Light Review figures are the Full
   // Audit column's; Rival app vs Build plugin pays 9 vs -2; Plan West ties 4/4; Inland vs Night pays 8 vs -6. The rest are true.

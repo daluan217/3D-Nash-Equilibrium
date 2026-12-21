@@ -1146,6 +1146,102 @@ for (const [kind, cell] of Object.entries(KINDS)) {
     reach.frames >= 3000 && reach.markers >= 12000 && reach.subMarkers >= 200 && reach.lines >= 150000, JSON.stringify(reach));
 }
 
+// ── D22: an overshoot is a trial domain; the initialized ghost corridor brackets its root ──
+{
+  const fixtures = [
+    { g: { a11: -2, a12: 2, a21: 0.001, a22: -1, b11: 5, b12: -0.001, b21: -2, b22: 0 }, x: 0.5, y: 0.217, mover: 'A', step: 0.05, frame: 31, axis: 'x', root: 2 / 7.001 },
+    { g: { a11: 1, a12: 5, a21: 3, a22: 0.001, b11: 1, b12: 0.25, b21: -3, b22: -2 }, x: 0.217, y: 0.5, mover: 'A', step: 0.007, frame: 206, axis: 'y', root: 4.999 / 6.999 },
+    { g: { a11: 1, a12: 1, a21: -0.001, a22: 2, b11: -3, b12: -0.001, b21: 5, b22: 1 }, x: 1, y: 0, mover: 'B', step: 0.1, frame: 27, axis: 'x', root: 4 / 6.999 },
+    { g: { a11: 0.25, a12: -0.5, a21: -0.001, a22: -0.001, b11: -2, b12: 0, b21: 0, b22: -2 }, x: 0.217, y: 0.1, mover: 'B', step: 0.333, frame: 12, axis: 'y', root: 0.499 / 0.75 },
+  ] as const;
+  for (const f of fixtures) {
+    const s = makeState(f.x, f.y, f.g), all = computeAllNE(f.g);
+    const inside = (lo: number, hi: number) => f.root >= lo - 0.00065 && f.root <= hi + 0.00065;
+    let transient = false, ghost = 0;
+    for (let k = 1; k <= 3000 && !s.converged; k++) {
+      doStep(f.g, s, f.mover, f.step, all, null, () => {}, () => {}, () => {}, 'shrink');
+      if (k === f.frame) transient = !inside(s.domainLo, s.domainHi);
+      if (k === f.frame + 2) check('D22 a trial overshoot or entry frame recovers the root', inside(s.domainLo, s.domainHi), JSON.stringify(f));
+      const T = makeTraces(dummySurf, f.g, s, 'both', all, false, 'shrink') as any[];
+      const b = T.find(t => t.name === 'Domain boundary' || t.name === 'Search corridor');
+      const p = T.find(t => t.name === 'Current position (A)'), shown = shownPoint(f.g, s);
+      check('D22 the actual marker and panel use one point', p.x[0] === shown.x && p.y[0] === shown.y);
+      if (s.foundAxis !== null && (s.discoveredMixedX === null) !== (s.discoveredMixedY === null)) {
+        ghost++;
+        const a = s.foundAxis === 'x' ? b.y : b.x;
+        const root = s.foundAxis === 'x' ? (f.g.a22 - f.g.a12) / (f.g.a11 - f.g.a21 - f.g.a12 + f.g.a22) : (f.g.b22 - f.g.b21) / (f.g.b11 - f.g.b12 - f.g.b21 + f.g.b22);
+        check('D22 the initialized ghost corridor contains the unfound root', root >= Math.min(...a) - 0.00065 && root <= Math.max(...a) + 0.00065, JSON.stringify(f));
+      }
+      if (s.discoveredMixedX !== null && s.discoveredMixedY !== null) {
+        check('D22 both-found box collapses at the rendered point', b.x.every((v: number) => v === shown.x) && b.y.every((v: number) => v === shown.y));
+      }
+    }
+    check('D22 reach: transient recovery and initialized ghost frames', transient && ghost > 0, JSON.stringify(f));
+    const p = shownPoint(f.g, s);
+    check('D22 recovery converges to the independently derived coordinate', s.converged && s.convergedIsNE === true && Math.abs((f.axis === 'x' ? p.x : p.y) - f.root) < 1e-12, JSON.stringify(f));
+  }
+}
+
+// ── D23: own scaling and opponent-only offsets preserve best replies, not rendered payoffs ──
+{
+  const r = mulberry32(31101), pk = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
+  const keys = ['a11', 'a12', 'a21', 'a22', 'b11', 'b12', 'b21', 'b22'] as const;
+  const root = (d1: bigint, d2: bigint) => {
+    let n = -d2, d = d1 - d2;
+    if (d < 0n) { n = -n; d = -d; }
+    return { n, d };
+  };
+  const isNE = (g: GamePayoffs, x: number, y: number) => {
+    const m = Object.fromEntries(keys.map(k => [k, BigInt(Math.round(g[k] * 1000))])) as Record<typeof keys[number], bigint>;
+    const qx = root(m.b11 - m.b12, m.b21 - m.b22), qy = root(m.a11 - m.a21, m.a12 - m.a22);
+    if (![x, y].every(v => Number.isFinite(v) && v >= 0 && v <= 1)) return false;
+    const rat = (v: number, q: typeof qx) => {
+      if (q.d !== 0n && v === Number(q.n) / Number(q.d)) return [q.n, q.d];
+      let d = 1n;
+      while (!Number.isInteger(v)) { v *= 2; d *= 2n; }
+      return [BigInt(v), d];
+    };
+    const [xn, xd] = rat(x, qx), [yn, yd] = rat(y, qy);
+    const da = yn * (m.a11 - m.a21) + (yd - yn) * (m.a12 - m.a22), db = xn * (m.b11 - m.b12) + (xd - xn) * (m.b21 - m.b22);
+    return (da > 0n ? xn === xd : da < 0n ? xn === 0n : true) && (db > 0n ? yn === yd : db < 0n ? yn === 0n : true);
+  };
+  let games = 0, runs = 0, ties = 0, mixed = 0;
+  for (let i = 0; i < 240; i++) {
+    const unit = pk([0.001, 0.01, 1]), base = commitPayoffs(Object.fromEntries(keys.map(k => [k, pk([-4, -3, -2, -1, 0, 1, 2, 3, 4]) * unit])) as unknown as GamePayoffs);
+    if (i % 5 === 0) base.a21 = base.a11;
+    if (i % 7 === 0) base.b22 = base.b21;
+    if (i % 11 === 0) { base.a21 = base.a11; base.a22 = base.a12; base.b12 = base.b11; base.b22 = base.b21; }
+    const want = equilibriumSet(base);
+    for (const scale of [1, 2, 7]) {
+      const ac1 = pk([-70, 0, 70]), ac2 = pk([-60, 0, 60]), br1 = pk([-50, 0, 50]), br2 = pk([-65, 0, 65]);
+      const g = commitPayoffs({ a11: scale * base.a11 + ac1, a21: scale * base.a21 + ac1, a12: scale * base.a12 + ac2, a22: scale * base.a22 + ac2,
+        b11: scale * base.b11 + br1, b12: scale * base.b12 + br1, b21: scale * base.b21 + br2, b22: scale * base.b22 + br2 });
+      const got = equilibriumSet(g), tag = JSON.stringify({ base, g, scale }); games++;
+      check('D23 strategic transforms preserve every equilibrium component', got.length === want.length && want.every(q => got.some(p =>
+        (['x0', 'x1', 'y0', 'y1'] as const).every(k => Math.abs(q[k] - p[k]) < 1e-12))), tag);
+      for (const x of [0, 0.5, 1]) for (const y of [0, 0.5, 1])
+        check('D23 transformed set membership agrees with exact best replies', got.some(q => pointInRect(q, x, y)) === isNE(g, x, y), `${tag} (${x},${y})`);
+      const all = computeAllNE(g), pure = all.filter(n => n.type === 'pure');
+      if (got.some(q => q.x0 !== q.x1 || q.y0 !== q.y1)) ties++;
+      if (all.some(n => n.type === 'mixed')) mixed++;
+      for (const mover of ['A', 'B'] as const) for (const mode of ['shrink', 'regret'] as const) {
+        const s = makeState(pk([0, 1, 0.0004, 0.9996, 0.217]), pk([0, 1, 0.0004, 0.9996, 0.817]), g), step = pk([0.001, 0.007, 0.05, 0.333, 0.999]);
+        const committed = pure.reduce<NashEquilibrium | null>((b, n) => !b || (mover === 'A' ? n.eA > b.eA : n.eB > b.eB) ? n : b, null); runs++;
+        for (let k = 0; k < 20000 && !s.converged; k++) doStep(g, s, mover, step, all, committed, () => {}, () => {}, () => {}, mode);
+        const p = shownPoint(g, s), at = `${tag} ${mode} ${mover} ${step}`;
+        check('D23 transformed runs converge at a rationally certified NE', s.converged && s.convergedIsNE === true && isNE(g, p.x, p.y), at);
+        const traces = makeTraces(dummySurf, g, s, 'both', all, false, mode) as any[];
+        for (const [player, F] of [['A', EA], ['B', EB]] as const) {
+          const t = traces.find(t => t.name === `Current position (${player})`);
+          check('D23 transformed markers and hovers state the transformed payoff at the shown point', !!t && t.x[0] === p.x && t.y[0] === p.y
+            && t.z[0] === F(p.x, p.y, g) && t.text[0].endsWith('payoff: ' + fmtPayoff(F(p.x, p.y, g))), `${player} ${at}`);
+        }
+      }
+    }
+  }
+  check('D23 reach: scales, large opponent-only offsets, continua and interior roots', games === 720 && runs === 2880 && ties > 40 && mixed > 40, JSON.stringify({ games, runs, ties, mixed }));
+}
+
 // ── Final reporting ───────────────────────────────────────────────────────────
 const failCount = Object.keys(fails).length;
 if (failCount > 0) {

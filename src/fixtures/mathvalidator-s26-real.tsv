@@ -95,3 +95,8 @@ T	{"a11":-4,"a12":-1,"a21":6,"a22":9,"b11":7,"b12":7,"b21":7,"b22":7}	["Premium 
 F	{"a11":-4,"a12":-1,"a21":6,"a22":9,"b11":7,"b12":7,"b21":7,"b22":7}	["Premium Route","Efficient Route","Early Review","Late Review"]	Efficient Route is better for the delivery manager whether the auditor chooses Early Review or Late Review, so A always chooses Premium Route.
 T	{"a11":-6,"a12":3,"a21":-3,"a22":6,"b11":-1,"b12":6,"b21":-8,"b22":-9}	["High Route","Low Route","Early Start","Late Start"]	A's best choice is the same whichever column B picks, so A always plays Row 2.
 F	{"a11":-6,"a12":3,"a21":-3,"a22":6,"b11":-1,"b12":6,"b21":-8,"b22":-9}	["High Route","Low Route","Early Start","Late Start"]	A's best choice is the same whichever column B picks, so A always plays Row 1.
+
+# S28w additive as-well controls: phase3 b213_mini_rule1strong #2/#49 and xl_mini #63. Not equality claims.
+T	{"a11": 2, "a12": -2, "a21": 5, "a22": 9, "b11": 4, "b12": -8, "b21": 8, "b22": 1}	["Basic Plan", "Premium Plan", "Early Delivery", "Deluxe Support"]	B’s choice is tilted toward Col 1 as well: against Row 1, Col 1 gives B 4 rather than -8, and against Row 2, Col 1 gives B 8 rather than 1.
+T	{"a11": 0, "a12": -4, "a21": -5, "a22": 2, "b11": 5, "b12": -8, "b21": 8, "b22": 2}	["Inspect", "Ignore", "Report", "Remain Quiet"]	B has a dominant option: against Row 1, B prefers Report, and against Row 2, B prefers Report as well.
+T	{"a11": -1, "a12": -1, "a21": 5, "a22": -9, "b11": -8, "b12": -5, "b21": 1, "b22": -5}	["Take Highway", "Take Back Roads", "Open Gate", "Close Gate"]	If A plays Take Highway, B gets -8 from Open Gate and -5 from Close Gate, and if A plays Take Back Roads, B gets 1 from Open Gate and -5 from Close Gate, so B switches his best reply as well.

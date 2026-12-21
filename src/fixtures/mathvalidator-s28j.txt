@@ -1,0 +1,1116 @@
+# S28j: Joint payoffs (720 rows) and gains-nothing / cannot gain (384 rows)
+# Exact cells independently decide an unframed shared payoff; explicit denial complements it.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	Both players receive -8.
+T	It is not true that both players receive -8.
+T	That both players receive -8 is false.
+T	One might think that both players receive -8.
+T	Suppose both players receive -8.
+F	Both players get -8.
+T	It is not true that both players get -8.
+T	That both players get -8 is false.
+T	One might think that both players get -8.
+T	Suppose both players get -8.
+F	Both A and B receive -8.
+T	It is not true that both A and B receive -8.
+T	That both A and B receive -8 is false.
+T	One might think that both A and B receive -8.
+T	Suppose both A and B receive -8.
+F	A and B each get -8.
+T	It is not true that A and B each get -8.
+T	That A and B each get -8 is false.
+T	One might think that A and B each get -8.
+T	Suppose A and B each get -8.
+F	Each player earns -8.
+T	It is not true that each player earns -8.
+T	That each player earns -8 is false.
+T	One might think that each player earns -8.
+T	Suppose each player earns -8.
+F	The outcome gives both A and B a payoff of -8.
+T	It is not true that the outcome gives both A and B a payoff of -8.
+T	That the outcome gives both A and B a payoff of -8 is false.
+T	One might think that the outcome gives both A and B a payoff of -8.
+T	Suppose the outcome gives both A and B a payoff of -8.
+F	Both players receive -1.
+T	It is not true that both players receive -1.
+T	That both players receive -1 is false.
+T	One might think that both players receive -1.
+T	Suppose both players receive -1.
+F	Both players get -1.
+T	It is not true that both players get -1.
+T	That both players get -1 is false.
+T	One might think that both players get -1.
+T	Suppose both players get -1.
+F	Both A and B receive -1.
+T	It is not true that both A and B receive -1.
+T	That both A and B receive -1 is false.
+T	One might think that both A and B receive -1.
+T	Suppose both A and B receive -1.
+F	A and B each get -1.
+T	It is not true that A and B each get -1.
+T	That A and B each get -1 is false.
+T	One might think that A and B each get -1.
+T	Suppose A and B each get -1.
+F	Each player earns -1.
+T	It is not true that each player earns -1.
+T	That each player earns -1 is false.
+T	One might think that each player earns -1.
+T	Suppose each player earns -1.
+F	The outcome gives both A and B a payoff of -1.
+T	It is not true that the outcome gives both A and B a payoff of -1.
+T	That the outcome gives both A and B a payoff of -1 is false.
+T	One might think that the outcome gives both A and B a payoff of -1.
+T	Suppose the outcome gives both A and B a payoff of -1.
+F	Both players receive 0.
+T	It is not true that both players receive 0.
+T	That both players receive 0 is false.
+T	One might think that both players receive 0.
+T	Suppose both players receive 0.
+F	Both players get 0.
+T	It is not true that both players get 0.
+T	That both players get 0 is false.
+T	One might think that both players get 0.
+T	Suppose both players get 0.
+F	Both A and B receive 0.
+T	It is not true that both A and B receive 0.
+T	That both A and B receive 0 is false.
+T	One might think that both A and B receive 0.
+T	Suppose both A and B receive 0.
+F	A and B each get 0.
+T	It is not true that A and B each get 0.
+T	That A and B each get 0 is false.
+T	One might think that A and B each get 0.
+T	Suppose A and B each get 0.
+F	Each player earns 0.
+T	It is not true that each player earns 0.
+T	That each player earns 0 is false.
+T	One might think that each player earns 0.
+T	Suppose each player earns 0.
+F	The outcome gives both A and B a payoff of 0.
+T	It is not true that the outcome gives both A and B a payoff of 0.
+T	That the outcome gives both A and B a payoff of 0 is false.
+T	One might think that the outcome gives both A and B a payoff of 0.
+T	Suppose the outcome gives both A and B a payoff of 0.
+F	Both players receive 1.
+T	It is not true that both players receive 1.
+T	That both players receive 1 is false.
+T	One might think that both players receive 1.
+T	Suppose both players receive 1.
+F	Both players get 1.
+T	It is not true that both players get 1.
+T	That both players get 1 is false.
+T	One might think that both players get 1.
+T	Suppose both players get 1.
+F	Both A and B receive 1.
+T	It is not true that both A and B receive 1.
+T	That both A and B receive 1 is false.
+T	One might think that both A and B receive 1.
+T	Suppose both A and B receive 1.
+F	A and B each get 1.
+T	It is not true that A and B each get 1.
+T	That A and B each get 1 is false.
+T	One might think that A and B each get 1.
+T	Suppose A and B each get 1.
+F	Each player earns 1.
+T	It is not true that each player earns 1.
+T	That each player earns 1 is false.
+T	One might think that each player earns 1.
+T	Suppose each player earns 1.
+F	The outcome gives both A and B a payoff of 1.
+T	It is not true that the outcome gives both A and B a payoff of 1.
+T	That the outcome gives both A and B a payoff of 1 is false.
+T	One might think that the outcome gives both A and B a payoff of 1.
+T	Suppose the outcome gives both A and B a payoff of 1.
+F	Both players receive 3.
+T	It is not true that both players receive 3.
+T	That both players receive 3 is false.
+T	One might think that both players receive 3.
+T	Suppose both players receive 3.
+F	Both players get 3.
+T	It is not true that both players get 3.
+T	That both players get 3 is false.
+T	One might think that both players get 3.
+T	Suppose both players get 3.
+F	Both A and B receive 3.
+T	It is not true that both A and B receive 3.
+T	That both A and B receive 3 is false.
+T	One might think that both A and B receive 3.
+T	Suppose both A and B receive 3.
+F	A and B each get 3.
+T	It is not true that A and B each get 3.
+T	That A and B each get 3 is false.
+T	One might think that A and B each get 3.
+T	Suppose A and B each get 3.
+F	Each player earns 3.
+T	It is not true that each player earns 3.
+T	That each player earns 3 is false.
+T	One might think that each player earns 3.
+T	Suppose each player earns 3.
+F	The outcome gives both A and B a payoff of 3.
+T	It is not true that the outcome gives both A and B a payoff of 3.
+T	That the outcome gives both A and B a payoff of 3 is false.
+T	One might think that the outcome gives both A and B a payoff of 3.
+T	Suppose the outcome gives both A and B a payoff of 3.
+F	Both players receive 7.
+T	It is not true that both players receive 7.
+T	That both players receive 7 is false.
+T	One might think that both players receive 7.
+T	Suppose both players receive 7.
+F	Both players get 7.
+T	It is not true that both players get 7.
+T	That both players get 7 is false.
+T	One might think that both players get 7.
+T	Suppose both players get 7.
+F	Both A and B receive 7.
+T	It is not true that both A and B receive 7.
+T	That both A and B receive 7 is false.
+T	One might think that both A and B receive 7.
+T	Suppose both A and B receive 7.
+F	A and B each get 7.
+T	It is not true that A and B each get 7.
+T	That A and B each get 7 is false.
+T	One might think that A and B each get 7.
+T	Suppose A and B each get 7.
+F	Each player earns 7.
+T	It is not true that each player earns 7.
+T	That each player earns 7 is false.
+T	One might think that each player earns 7.
+T	Suppose each player earns 7.
+F	The outcome gives both A and B a payoff of 7.
+T	It is not true that the outcome gives both A and B a payoff of 7.
+T	That the outcome gives both A and B a payoff of 7 is false.
+T	One might think that the outcome gives both A and B a payoff of 7.
+T	Suppose the outcome gives both A and B a payoff of 7.
+@ G 1,0,0,1,1,0,0,1
+F	Both players receive -8.
+T	It is not true that both players receive -8.
+T	That both players receive -8 is false.
+T	One might think that both players receive -8.
+T	Suppose both players receive -8.
+F	Both players get -8.
+T	It is not true that both players get -8.
+T	That both players get -8 is false.
+T	One might think that both players get -8.
+T	Suppose both players get -8.
+F	Both A and B receive -8.
+T	It is not true that both A and B receive -8.
+T	That both A and B receive -8 is false.
+T	One might think that both A and B receive -8.
+T	Suppose both A and B receive -8.
+F	A and B each get -8.
+T	It is not true that A and B each get -8.
+T	That A and B each get -8 is false.
+T	One might think that A and B each get -8.
+T	Suppose A and B each get -8.
+F	Each player earns -8.
+T	It is not true that each player earns -8.
+T	That each player earns -8 is false.
+T	One might think that each player earns -8.
+T	Suppose each player earns -8.
+F	The outcome gives both A and B a payoff of -8.
+T	It is not true that the outcome gives both A and B a payoff of -8.
+T	That the outcome gives both A and B a payoff of -8 is false.
+T	One might think that the outcome gives both A and B a payoff of -8.
+T	Suppose the outcome gives both A and B a payoff of -8.
+F	Both players receive -1.
+T	It is not true that both players receive -1.
+T	That both players receive -1 is false.
+T	One might think that both players receive -1.
+T	Suppose both players receive -1.
+F	Both players get -1.
+T	It is not true that both players get -1.
+T	That both players get -1 is false.
+T	One might think that both players get -1.
+T	Suppose both players get -1.
+F	Both A and B receive -1.
+T	It is not true that both A and B receive -1.
+T	That both A and B receive -1 is false.
+T	One might think that both A and B receive -1.
+T	Suppose both A and B receive -1.
+F	A and B each get -1.
+T	It is not true that A and B each get -1.
+T	That A and B each get -1 is false.
+T	One might think that A and B each get -1.
+T	Suppose A and B each get -1.
+F	Each player earns -1.
+T	It is not true that each player earns -1.
+T	That each player earns -1 is false.
+T	One might think that each player earns -1.
+T	Suppose each player earns -1.
+F	The outcome gives both A and B a payoff of -1.
+T	It is not true that the outcome gives both A and B a payoff of -1.
+T	That the outcome gives both A and B a payoff of -1 is false.
+T	One might think that the outcome gives both A and B a payoff of -1.
+T	Suppose the outcome gives both A and B a payoff of -1.
+T	Both players receive 0.
+F	It is not true that both players receive 0.
+F	That both players receive 0 is false.
+T	One might think that both players receive 0.
+T	Suppose both players receive 0.
+T	Both players get 0.
+F	It is not true that both players get 0.
+F	That both players get 0 is false.
+T	One might think that both players get 0.
+T	Suppose both players get 0.
+T	Both A and B receive 0.
+F	It is not true that both A and B receive 0.
+F	That both A and B receive 0 is false.
+T	One might think that both A and B receive 0.
+T	Suppose both A and B receive 0.
+T	A and B each get 0.
+F	It is not true that A and B each get 0.
+F	That A and B each get 0 is false.
+T	One might think that A and B each get 0.
+T	Suppose A and B each get 0.
+T	Each player earns 0.
+F	It is not true that each player earns 0.
+F	That each player earns 0 is false.
+T	One might think that each player earns 0.
+T	Suppose each player earns 0.
+T	The outcome gives both A and B a payoff of 0.
+F	It is not true that the outcome gives both A and B a payoff of 0.
+F	That the outcome gives both A and B a payoff of 0 is false.
+T	One might think that the outcome gives both A and B a payoff of 0.
+T	Suppose the outcome gives both A and B a payoff of 0.
+T	Both players receive 1.
+F	It is not true that both players receive 1.
+F	That both players receive 1 is false.
+T	One might think that both players receive 1.
+T	Suppose both players receive 1.
+T	Both players get 1.
+F	It is not true that both players get 1.
+F	That both players get 1 is false.
+T	One might think that both players get 1.
+T	Suppose both players get 1.
+T	Both A and B receive 1.
+F	It is not true that both A and B receive 1.
+F	That both A and B receive 1 is false.
+T	One might think that both A and B receive 1.
+T	Suppose both A and B receive 1.
+T	A and B each get 1.
+F	It is not true that A and B each get 1.
+F	That A and B each get 1 is false.
+T	One might think that A and B each get 1.
+T	Suppose A and B each get 1.
+T	Each player earns 1.
+F	It is not true that each player earns 1.
+F	That each player earns 1 is false.
+T	One might think that each player earns 1.
+T	Suppose each player earns 1.
+T	The outcome gives both A and B a payoff of 1.
+F	It is not true that the outcome gives both A and B a payoff of 1.
+F	That the outcome gives both A and B a payoff of 1 is false.
+T	One might think that the outcome gives both A and B a payoff of 1.
+T	Suppose the outcome gives both A and B a payoff of 1.
+F	Both players receive 3.
+T	It is not true that both players receive 3.
+T	That both players receive 3 is false.
+T	One might think that both players receive 3.
+T	Suppose both players receive 3.
+F	Both players get 3.
+T	It is not true that both players get 3.
+T	That both players get 3 is false.
+T	One might think that both players get 3.
+T	Suppose both players get 3.
+F	Both A and B receive 3.
+T	It is not true that both A and B receive 3.
+T	That both A and B receive 3 is false.
+T	One might think that both A and B receive 3.
+T	Suppose both A and B receive 3.
+F	A and B each get 3.
+T	It is not true that A and B each get 3.
+T	That A and B each get 3 is false.
+T	One might think that A and B each get 3.
+T	Suppose A and B each get 3.
+F	Each player earns 3.
+T	It is not true that each player earns 3.
+T	That each player earns 3 is false.
+T	One might think that each player earns 3.
+T	Suppose each player earns 3.
+F	The outcome gives both A and B a payoff of 3.
+T	It is not true that the outcome gives both A and B a payoff of 3.
+T	That the outcome gives both A and B a payoff of 3 is false.
+T	One might think that the outcome gives both A and B a payoff of 3.
+T	Suppose the outcome gives both A and B a payoff of 3.
+F	Both players receive 7.
+T	It is not true that both players receive 7.
+T	That both players receive 7 is false.
+T	One might think that both players receive 7.
+T	Suppose both players receive 7.
+F	Both players get 7.
+T	It is not true that both players get 7.
+T	That both players get 7 is false.
+T	One might think that both players get 7.
+T	Suppose both players get 7.
+F	Both A and B receive 7.
+T	It is not true that both A and B receive 7.
+T	That both A and B receive 7 is false.
+T	One might think that both A and B receive 7.
+T	Suppose both A and B receive 7.
+F	A and B each get 7.
+T	It is not true that A and B each get 7.
+T	That A and B each get 7 is false.
+T	One might think that A and B each get 7.
+T	Suppose A and B each get 7.
+F	Each player earns 7.
+T	It is not true that each player earns 7.
+T	That each player earns 7 is false.
+T	One might think that each player earns 7.
+T	Suppose each player earns 7.
+F	The outcome gives both A and B a payoff of 7.
+T	It is not true that the outcome gives both A and B a payoff of 7.
+T	That the outcome gives both A and B a payoff of 7 is false.
+T	One might think that the outcome gives both A and B a payoff of 7.
+T	Suppose the outcome gives both A and B a payoff of 7.
+@ G 0,0,0,0,0,0,0,0
+F	Both players receive -8.
+T	It is not true that both players receive -8.
+T	That both players receive -8 is false.
+T	One might think that both players receive -8.
+T	Suppose both players receive -8.
+F	Both players get -8.
+T	It is not true that both players get -8.
+T	That both players get -8 is false.
+T	One might think that both players get -8.
+T	Suppose both players get -8.
+F	Both A and B receive -8.
+T	It is not true that both A and B receive -8.
+T	That both A and B receive -8 is false.
+T	One might think that both A and B receive -8.
+T	Suppose both A and B receive -8.
+F	A and B each get -8.
+T	It is not true that A and B each get -8.
+T	That A and B each get -8 is false.
+T	One might think that A and B each get -8.
+T	Suppose A and B each get -8.
+F	Each player earns -8.
+T	It is not true that each player earns -8.
+T	That each player earns -8 is false.
+T	One might think that each player earns -8.
+T	Suppose each player earns -8.
+F	The outcome gives both A and B a payoff of -8.
+T	It is not true that the outcome gives both A and B a payoff of -8.
+T	That the outcome gives both A and B a payoff of -8 is false.
+T	One might think that the outcome gives both A and B a payoff of -8.
+T	Suppose the outcome gives both A and B a payoff of -8.
+F	Both players receive -1.
+T	It is not true that both players receive -1.
+T	That both players receive -1 is false.
+T	One might think that both players receive -1.
+T	Suppose both players receive -1.
+F	Both players get -1.
+T	It is not true that both players get -1.
+T	That both players get -1 is false.
+T	One might think that both players get -1.
+T	Suppose both players get -1.
+F	Both A and B receive -1.
+T	It is not true that both A and B receive -1.
+T	That both A and B receive -1 is false.
+T	One might think that both A and B receive -1.
+T	Suppose both A and B receive -1.
+F	A and B each get -1.
+T	It is not true that A and B each get -1.
+T	That A and B each get -1 is false.
+T	One might think that A and B each get -1.
+T	Suppose A and B each get -1.
+F	Each player earns -1.
+T	It is not true that each player earns -1.
+T	That each player earns -1 is false.
+T	One might think that each player earns -1.
+T	Suppose each player earns -1.
+F	The outcome gives both A and B a payoff of -1.
+T	It is not true that the outcome gives both A and B a payoff of -1.
+T	That the outcome gives both A and B a payoff of -1 is false.
+T	One might think that the outcome gives both A and B a payoff of -1.
+T	Suppose the outcome gives both A and B a payoff of -1.
+T	Both players receive 0.
+F	It is not true that both players receive 0.
+F	That both players receive 0 is false.
+T	One might think that both players receive 0.
+T	Suppose both players receive 0.
+T	Both players get 0.
+F	It is not true that both players get 0.
+F	That both players get 0 is false.
+T	One might think that both players get 0.
+T	Suppose both players get 0.
+T	Both A and B receive 0.
+F	It is not true that both A and B receive 0.
+F	That both A and B receive 0 is false.
+T	One might think that both A and B receive 0.
+T	Suppose both A and B receive 0.
+T	A and B each get 0.
+F	It is not true that A and B each get 0.
+F	That A and B each get 0 is false.
+T	One might think that A and B each get 0.
+T	Suppose A and B each get 0.
+T	Each player earns 0.
+F	It is not true that each player earns 0.
+F	That each player earns 0 is false.
+T	One might think that each player earns 0.
+T	Suppose each player earns 0.
+T	The outcome gives both A and B a payoff of 0.
+F	It is not true that the outcome gives both A and B a payoff of 0.
+F	That the outcome gives both A and B a payoff of 0 is false.
+T	One might think that the outcome gives both A and B a payoff of 0.
+T	Suppose the outcome gives both A and B a payoff of 0.
+F	Both players receive 1.
+T	It is not true that both players receive 1.
+T	That both players receive 1 is false.
+T	One might think that both players receive 1.
+T	Suppose both players receive 1.
+F	Both players get 1.
+T	It is not true that both players get 1.
+T	That both players get 1 is false.
+T	One might think that both players get 1.
+T	Suppose both players get 1.
+F	Both A and B receive 1.
+T	It is not true that both A and B receive 1.
+T	That both A and B receive 1 is false.
+T	One might think that both A and B receive 1.
+T	Suppose both A and B receive 1.
+F	A and B each get 1.
+T	It is not true that A and B each get 1.
+T	That A and B each get 1 is false.
+T	One might think that A and B each get 1.
+T	Suppose A and B each get 1.
+F	Each player earns 1.
+T	It is not true that each player earns 1.
+T	That each player earns 1 is false.
+T	One might think that each player earns 1.
+T	Suppose each player earns 1.
+F	The outcome gives both A and B a payoff of 1.
+T	It is not true that the outcome gives both A and B a payoff of 1.
+T	That the outcome gives both A and B a payoff of 1 is false.
+T	One might think that the outcome gives both A and B a payoff of 1.
+T	Suppose the outcome gives both A and B a payoff of 1.
+F	Both players receive 3.
+T	It is not true that both players receive 3.
+T	That both players receive 3 is false.
+T	One might think that both players receive 3.
+T	Suppose both players receive 3.
+F	Both players get 3.
+T	It is not true that both players get 3.
+T	That both players get 3 is false.
+T	One might think that both players get 3.
+T	Suppose both players get 3.
+F	Both A and B receive 3.
+T	It is not true that both A and B receive 3.
+T	That both A and B receive 3 is false.
+T	One might think that both A and B receive 3.
+T	Suppose both A and B receive 3.
+F	A and B each get 3.
+T	It is not true that A and B each get 3.
+T	That A and B each get 3 is false.
+T	One might think that A and B each get 3.
+T	Suppose A and B each get 3.
+F	Each player earns 3.
+T	It is not true that each player earns 3.
+T	That each player earns 3 is false.
+T	One might think that each player earns 3.
+T	Suppose each player earns 3.
+F	The outcome gives both A and B a payoff of 3.
+T	It is not true that the outcome gives both A and B a payoff of 3.
+T	That the outcome gives both A and B a payoff of 3 is false.
+T	One might think that the outcome gives both A and B a payoff of 3.
+T	Suppose the outcome gives both A and B a payoff of 3.
+F	Both players receive 7.
+T	It is not true that both players receive 7.
+T	That both players receive 7 is false.
+T	One might think that both players receive 7.
+T	Suppose both players receive 7.
+F	Both players get 7.
+T	It is not true that both players get 7.
+T	That both players get 7 is false.
+T	One might think that both players get 7.
+T	Suppose both players get 7.
+F	Both A and B receive 7.
+T	It is not true that both A and B receive 7.
+T	That both A and B receive 7 is false.
+T	One might think that both A and B receive 7.
+T	Suppose both A and B receive 7.
+F	A and B each get 7.
+T	It is not true that A and B each get 7.
+T	That A and B each get 7 is false.
+T	One might think that A and B each get 7.
+T	Suppose A and B each get 7.
+F	Each player earns 7.
+T	It is not true that each player earns 7.
+T	That each player earns 7 is false.
+T	One might think that each player earns 7.
+T	Suppose each player earns 7.
+F	The outcome gives both A and B a payoff of 7.
+T	It is not true that the outcome gives both A and B a payoff of 7.
+T	That the outcome gives both A and B a payoff of 7 is false.
+T	One might think that the outcome gives both A and B a payoff of 7.
+T	Suppose the outcome gives both A and B a payoff of 7.
+@ G 3,-1,-1,1,-3,1,1,-1
+F	Both players receive -8.
+T	It is not true that both players receive -8.
+T	That both players receive -8 is false.
+T	One might think that both players receive -8.
+T	Suppose both players receive -8.
+F	Both players get -8.
+T	It is not true that both players get -8.
+T	That both players get -8 is false.
+T	One might think that both players get -8.
+T	Suppose both players get -8.
+F	Both A and B receive -8.
+T	It is not true that both A and B receive -8.
+T	That both A and B receive -8 is false.
+T	One might think that both A and B receive -8.
+T	Suppose both A and B receive -8.
+F	A and B each get -8.
+T	It is not true that A and B each get -8.
+T	That A and B each get -8 is false.
+T	One might think that A and B each get -8.
+T	Suppose A and B each get -8.
+F	Each player earns -8.
+T	It is not true that each player earns -8.
+T	That each player earns -8 is false.
+T	One might think that each player earns -8.
+T	Suppose each player earns -8.
+F	The outcome gives both A and B a payoff of -8.
+T	It is not true that the outcome gives both A and B a payoff of -8.
+T	That the outcome gives both A and B a payoff of -8 is false.
+T	One might think that the outcome gives both A and B a payoff of -8.
+T	Suppose the outcome gives both A and B a payoff of -8.
+F	Both players receive -1.
+T	It is not true that both players receive -1.
+T	That both players receive -1 is false.
+T	One might think that both players receive -1.
+T	Suppose both players receive -1.
+F	Both players get -1.
+T	It is not true that both players get -1.
+T	That both players get -1 is false.
+T	One might think that both players get -1.
+T	Suppose both players get -1.
+F	Both A and B receive -1.
+T	It is not true that both A and B receive -1.
+T	That both A and B receive -1 is false.
+T	One might think that both A and B receive -1.
+T	Suppose both A and B receive -1.
+F	A and B each get -1.
+T	It is not true that A and B each get -1.
+T	That A and B each get -1 is false.
+T	One might think that A and B each get -1.
+T	Suppose A and B each get -1.
+F	Each player earns -1.
+T	It is not true that each player earns -1.
+T	That each player earns -1 is false.
+T	One might think that each player earns -1.
+T	Suppose each player earns -1.
+F	The outcome gives both A and B a payoff of -1.
+T	It is not true that the outcome gives both A and B a payoff of -1.
+T	That the outcome gives both A and B a payoff of -1 is false.
+T	One might think that the outcome gives both A and B a payoff of -1.
+T	Suppose the outcome gives both A and B a payoff of -1.
+F	Both players receive 0.
+T	It is not true that both players receive 0.
+T	That both players receive 0 is false.
+T	One might think that both players receive 0.
+T	Suppose both players receive 0.
+F	Both players get 0.
+T	It is not true that both players get 0.
+T	That both players get 0 is false.
+T	One might think that both players get 0.
+T	Suppose both players get 0.
+F	Both A and B receive 0.
+T	It is not true that both A and B receive 0.
+T	That both A and B receive 0 is false.
+T	One might think that both A and B receive 0.
+T	Suppose both A and B receive 0.
+F	A and B each get 0.
+T	It is not true that A and B each get 0.
+T	That A and B each get 0 is false.
+T	One might think that A and B each get 0.
+T	Suppose A and B each get 0.
+F	Each player earns 0.
+T	It is not true that each player earns 0.
+T	That each player earns 0 is false.
+T	One might think that each player earns 0.
+T	Suppose each player earns 0.
+F	The outcome gives both A and B a payoff of 0.
+T	It is not true that the outcome gives both A and B a payoff of 0.
+T	That the outcome gives both A and B a payoff of 0 is false.
+T	One might think that the outcome gives both A and B a payoff of 0.
+T	Suppose the outcome gives both A and B a payoff of 0.
+F	Both players receive 1.
+T	It is not true that both players receive 1.
+T	That both players receive 1 is false.
+T	One might think that both players receive 1.
+T	Suppose both players receive 1.
+F	Both players get 1.
+T	It is not true that both players get 1.
+T	That both players get 1 is false.
+T	One might think that both players get 1.
+T	Suppose both players get 1.
+F	Both A and B receive 1.
+T	It is not true that both A and B receive 1.
+T	That both A and B receive 1 is false.
+T	One might think that both A and B receive 1.
+T	Suppose both A and B receive 1.
+F	A and B each get 1.
+T	It is not true that A and B each get 1.
+T	That A and B each get 1 is false.
+T	One might think that A and B each get 1.
+T	Suppose A and B each get 1.
+F	Each player earns 1.
+T	It is not true that each player earns 1.
+T	That each player earns 1 is false.
+T	One might think that each player earns 1.
+T	Suppose each player earns 1.
+F	The outcome gives both A and B a payoff of 1.
+T	It is not true that the outcome gives both A and B a payoff of 1.
+T	That the outcome gives both A and B a payoff of 1 is false.
+T	One might think that the outcome gives both A and B a payoff of 1.
+T	Suppose the outcome gives both A and B a payoff of 1.
+F	Both players receive 3.
+T	It is not true that both players receive 3.
+T	That both players receive 3 is false.
+T	One might think that both players receive 3.
+T	Suppose both players receive 3.
+F	Both players get 3.
+T	It is not true that both players get 3.
+T	That both players get 3 is false.
+T	One might think that both players get 3.
+T	Suppose both players get 3.
+F	Both A and B receive 3.
+T	It is not true that both A and B receive 3.
+T	That both A and B receive 3 is false.
+T	One might think that both A and B receive 3.
+T	Suppose both A and B receive 3.
+F	A and B each get 3.
+T	It is not true that A and B each get 3.
+T	That A and B each get 3 is false.
+T	One might think that A and B each get 3.
+T	Suppose A and B each get 3.
+F	Each player earns 3.
+T	It is not true that each player earns 3.
+T	That each player earns 3 is false.
+T	One might think that each player earns 3.
+T	Suppose each player earns 3.
+F	The outcome gives both A and B a payoff of 3.
+T	It is not true that the outcome gives both A and B a payoff of 3.
+T	That the outcome gives both A and B a payoff of 3 is false.
+T	One might think that the outcome gives both A and B a payoff of 3.
+T	Suppose the outcome gives both A and B a payoff of 3.
+F	Both players receive 7.
+T	It is not true that both players receive 7.
+T	That both players receive 7 is false.
+T	One might think that both players receive 7.
+T	Suppose both players receive 7.
+F	Both players get 7.
+T	It is not true that both players get 7.
+T	That both players get 7 is false.
+T	One might think that both players get 7.
+T	Suppose both players get 7.
+F	Both A and B receive 7.
+T	It is not true that both A and B receive 7.
+T	That both A and B receive 7 is false.
+T	One might think that both A and B receive 7.
+T	Suppose both A and B receive 7.
+F	A and B each get 7.
+T	It is not true that A and B each get 7.
+T	That A and B each get 7 is false.
+T	One might think that A and B each get 7.
+T	Suppose A and B each get 7.
+F	Each player earns 7.
+T	It is not true that each player earns 7.
+T	That each player earns 7 is false.
+T	One might think that each player earns 7.
+T	Suppose each player earns 7.
+F	The outcome gives both A and B a payoff of 7.
+T	It is not true that the outcome gives both A and B a payoff of 7.
+T	That the outcome gives both A and B a payoff of 7 is false.
+T	One might think that the outcome gives both A and B a payoff of 7.
+T	Suppose the outcome gives both A and B a payoff of 7.
+
+# Independent pure-frame inequality: gains nothing by switching iff destination payoff <= alternative.
+@ G 5,-8,8,1,-6,-9,-8,-5
+T	A gains nothing by switching to Cooperate against Advance.
+F	It is not true that A gains nothing by switching to Cooperate against Advance.
+F	That A gains nothing by switching to Cooperate against Advance is false.
+T	A gains nothing by playing Cooperate against Advance.
+F	It is not true that A gains nothing by playing Cooperate against Advance.
+F	That A gains nothing by playing Cooperate against Advance is false.
+T	A cannot gain by switching to Cooperate against Advance.
+F	It is not true that A cannot gain by switching to Cooperate against Advance.
+F	That A cannot gain by switching to Cooperate against Advance is false.
+T	A does not gain by switching to Cooperate against Advance.
+F	It is not true that A does not gain by switching to Cooperate against Advance.
+F	That A does not gain by switching to Cooperate against Advance is false.
+T	A gains nothing by switching to Cooperate against Retreat.
+F	It is not true that A gains nothing by switching to Cooperate against Retreat.
+F	That A gains nothing by switching to Cooperate against Retreat is false.
+T	A gains nothing by playing Cooperate against Retreat.
+F	It is not true that A gains nothing by playing Cooperate against Retreat.
+F	That A gains nothing by playing Cooperate against Retreat is false.
+T	A cannot gain by switching to Cooperate against Retreat.
+F	It is not true that A cannot gain by switching to Cooperate against Retreat.
+F	That A cannot gain by switching to Cooperate against Retreat is false.
+T	A does not gain by switching to Cooperate against Retreat.
+F	It is not true that A does not gain by switching to Cooperate against Retreat.
+F	That A does not gain by switching to Cooperate against Retreat is false.
+F	A gains nothing by switching to Defect against Advance.
+T	It is not true that A gains nothing by switching to Defect against Advance.
+T	That A gains nothing by switching to Defect against Advance is false.
+F	A gains nothing by playing Defect against Advance.
+T	It is not true that A gains nothing by playing Defect against Advance.
+T	That A gains nothing by playing Defect against Advance is false.
+F	A cannot gain by switching to Defect against Advance.
+T	It is not true that A cannot gain by switching to Defect against Advance.
+T	That A cannot gain by switching to Defect against Advance is false.
+F	A does not gain by switching to Defect against Advance.
+T	It is not true that A does not gain by switching to Defect against Advance.
+T	That A does not gain by switching to Defect against Advance is false.
+F	A gains nothing by switching to Defect against Retreat.
+T	It is not true that A gains nothing by switching to Defect against Retreat.
+T	That A gains nothing by switching to Defect against Retreat is false.
+F	A gains nothing by playing Defect against Retreat.
+T	It is not true that A gains nothing by playing Defect against Retreat.
+T	That A gains nothing by playing Defect against Retreat is false.
+F	A cannot gain by switching to Defect against Retreat.
+T	It is not true that A cannot gain by switching to Defect against Retreat.
+T	That A cannot gain by switching to Defect against Retreat is false.
+F	A does not gain by switching to Defect against Retreat.
+T	It is not true that A does not gain by switching to Defect against Retreat.
+T	That A does not gain by switching to Defect against Retreat is false.
+F	B gains nothing by switching to Advance against Cooperate.
+T	It is not true that B gains nothing by switching to Advance against Cooperate.
+T	That B gains nothing by switching to Advance against Cooperate is false.
+F	B gains nothing by playing Advance against Cooperate.
+T	It is not true that B gains nothing by playing Advance against Cooperate.
+T	That B gains nothing by playing Advance against Cooperate is false.
+F	B cannot gain by switching to Advance against Cooperate.
+T	It is not true that B cannot gain by switching to Advance against Cooperate.
+T	That B cannot gain by switching to Advance against Cooperate is false.
+F	B does not gain by switching to Advance against Cooperate.
+T	It is not true that B does not gain by switching to Advance against Cooperate.
+T	That B does not gain by switching to Advance against Cooperate is false.
+T	B gains nothing by switching to Advance against Defect.
+F	It is not true that B gains nothing by switching to Advance against Defect.
+F	That B gains nothing by switching to Advance against Defect is false.
+T	B gains nothing by playing Advance against Defect.
+F	It is not true that B gains nothing by playing Advance against Defect.
+F	That B gains nothing by playing Advance against Defect is false.
+T	B cannot gain by switching to Advance against Defect.
+F	It is not true that B cannot gain by switching to Advance against Defect.
+F	That B cannot gain by switching to Advance against Defect is false.
+T	B does not gain by switching to Advance against Defect.
+F	It is not true that B does not gain by switching to Advance against Defect.
+F	That B does not gain by switching to Advance against Defect is false.
+T	B gains nothing by switching to Retreat against Cooperate.
+F	It is not true that B gains nothing by switching to Retreat against Cooperate.
+F	That B gains nothing by switching to Retreat against Cooperate is false.
+T	B gains nothing by playing Retreat against Cooperate.
+F	It is not true that B gains nothing by playing Retreat against Cooperate.
+F	That B gains nothing by playing Retreat against Cooperate is false.
+T	B cannot gain by switching to Retreat against Cooperate.
+F	It is not true that B cannot gain by switching to Retreat against Cooperate.
+F	That B cannot gain by switching to Retreat against Cooperate is false.
+T	B does not gain by switching to Retreat against Cooperate.
+F	It is not true that B does not gain by switching to Retreat against Cooperate.
+F	That B does not gain by switching to Retreat against Cooperate is false.
+F	B gains nothing by switching to Retreat against Defect.
+T	It is not true that B gains nothing by switching to Retreat against Defect.
+T	That B gains nothing by switching to Retreat against Defect is false.
+F	B gains nothing by playing Retreat against Defect.
+T	It is not true that B gains nothing by playing Retreat against Defect.
+T	That B gains nothing by playing Retreat against Defect is false.
+F	B cannot gain by switching to Retreat against Defect.
+T	It is not true that B cannot gain by switching to Retreat against Defect.
+T	That B cannot gain by switching to Retreat against Defect is false.
+F	B does not gain by switching to Retreat against Defect.
+T	It is not true that B does not gain by switching to Retreat against Defect.
+T	That B does not gain by switching to Retreat against Defect is false.
+@ G 3,0,0,3,0,3,3,0
+F	A gains nothing by switching to Cooperate against Advance.
+T	It is not true that A gains nothing by switching to Cooperate against Advance.
+T	That A gains nothing by switching to Cooperate against Advance is false.
+F	A gains nothing by playing Cooperate against Advance.
+T	It is not true that A gains nothing by playing Cooperate against Advance.
+T	That A gains nothing by playing Cooperate against Advance is false.
+F	A cannot gain by switching to Cooperate against Advance.
+T	It is not true that A cannot gain by switching to Cooperate against Advance.
+T	That A cannot gain by switching to Cooperate against Advance is false.
+F	A does not gain by switching to Cooperate against Advance.
+T	It is not true that A does not gain by switching to Cooperate against Advance.
+T	That A does not gain by switching to Cooperate against Advance is false.
+T	A gains nothing by switching to Cooperate against Retreat.
+F	It is not true that A gains nothing by switching to Cooperate against Retreat.
+F	That A gains nothing by switching to Cooperate against Retreat is false.
+T	A gains nothing by playing Cooperate against Retreat.
+F	It is not true that A gains nothing by playing Cooperate against Retreat.
+F	That A gains nothing by playing Cooperate against Retreat is false.
+T	A cannot gain by switching to Cooperate against Retreat.
+F	It is not true that A cannot gain by switching to Cooperate against Retreat.
+F	That A cannot gain by switching to Cooperate against Retreat is false.
+T	A does not gain by switching to Cooperate against Retreat.
+F	It is not true that A does not gain by switching to Cooperate against Retreat.
+F	That A does not gain by switching to Cooperate against Retreat is false.
+T	A gains nothing by switching to Defect against Advance.
+F	It is not true that A gains nothing by switching to Defect against Advance.
+F	That A gains nothing by switching to Defect against Advance is false.
+T	A gains nothing by playing Defect against Advance.
+F	It is not true that A gains nothing by playing Defect against Advance.
+F	That A gains nothing by playing Defect against Advance is false.
+T	A cannot gain by switching to Defect against Advance.
+F	It is not true that A cannot gain by switching to Defect against Advance.
+F	That A cannot gain by switching to Defect against Advance is false.
+T	A does not gain by switching to Defect against Advance.
+F	It is not true that A does not gain by switching to Defect against Advance.
+F	That A does not gain by switching to Defect against Advance is false.
+F	A gains nothing by switching to Defect against Retreat.
+T	It is not true that A gains nothing by switching to Defect against Retreat.
+T	That A gains nothing by switching to Defect against Retreat is false.
+F	A gains nothing by playing Defect against Retreat.
+T	It is not true that A gains nothing by playing Defect against Retreat.
+T	That A gains nothing by playing Defect against Retreat is false.
+F	A cannot gain by switching to Defect against Retreat.
+T	It is not true that A cannot gain by switching to Defect against Retreat.
+T	That A cannot gain by switching to Defect against Retreat is false.
+F	A does not gain by switching to Defect against Retreat.
+T	It is not true that A does not gain by switching to Defect against Retreat.
+T	That A does not gain by switching to Defect against Retreat is false.
+T	B gains nothing by switching to Advance against Cooperate.
+F	It is not true that B gains nothing by switching to Advance against Cooperate.
+F	That B gains nothing by switching to Advance against Cooperate is false.
+T	B gains nothing by playing Advance against Cooperate.
+F	It is not true that B gains nothing by playing Advance against Cooperate.
+F	That B gains nothing by playing Advance against Cooperate is false.
+T	B cannot gain by switching to Advance against Cooperate.
+F	It is not true that B cannot gain by switching to Advance against Cooperate.
+F	That B cannot gain by switching to Advance against Cooperate is false.
+T	B does not gain by switching to Advance against Cooperate.
+F	It is not true that B does not gain by switching to Advance against Cooperate.
+F	That B does not gain by switching to Advance against Cooperate is false.
+F	B gains nothing by switching to Advance against Defect.
+T	It is not true that B gains nothing by switching to Advance against Defect.
+T	That B gains nothing by switching to Advance against Defect is false.
+F	B gains nothing by playing Advance against Defect.
+T	It is not true that B gains nothing by playing Advance against Defect.
+T	That B gains nothing by playing Advance against Defect is false.
+F	B cannot gain by switching to Advance against Defect.
+T	It is not true that B cannot gain by switching to Advance against Defect.
+T	That B cannot gain by switching to Advance against Defect is false.
+F	B does not gain by switching to Advance against Defect.
+T	It is not true that B does not gain by switching to Advance against Defect.
+T	That B does not gain by switching to Advance against Defect is false.
+F	B gains nothing by switching to Retreat against Cooperate.
+T	It is not true that B gains nothing by switching to Retreat against Cooperate.
+T	That B gains nothing by switching to Retreat against Cooperate is false.
+F	B gains nothing by playing Retreat against Cooperate.
+T	It is not true that B gains nothing by playing Retreat against Cooperate.
+T	That B gains nothing by playing Retreat against Cooperate is false.
+F	B cannot gain by switching to Retreat against Cooperate.
+T	It is not true that B cannot gain by switching to Retreat against Cooperate.
+T	That B cannot gain by switching to Retreat against Cooperate is false.
+F	B does not gain by switching to Retreat against Cooperate.
+T	It is not true that B does not gain by switching to Retreat against Cooperate.
+T	That B does not gain by switching to Retreat against Cooperate is false.
+T	B gains nothing by switching to Retreat against Defect.
+F	It is not true that B gains nothing by switching to Retreat against Defect.
+F	That B gains nothing by switching to Retreat against Defect is false.
+T	B gains nothing by playing Retreat against Defect.
+F	It is not true that B gains nothing by playing Retreat against Defect.
+F	That B gains nothing by playing Retreat against Defect is false.
+T	B cannot gain by switching to Retreat against Defect.
+F	It is not true that B cannot gain by switching to Retreat against Defect.
+F	That B cannot gain by switching to Retreat against Defect is false.
+T	B does not gain by switching to Retreat against Defect.
+F	It is not true that B does not gain by switching to Retreat against Defect.
+F	That B does not gain by switching to Retreat against Defect is false.
+@ G 1,0,0,0,0,1,0,1
+F	A gains nothing by switching to Cooperate against Advance.
+T	It is not true that A gains nothing by switching to Cooperate against Advance.
+T	That A gains nothing by switching to Cooperate against Advance is false.
+F	A gains nothing by playing Cooperate against Advance.
+T	It is not true that A gains nothing by playing Cooperate against Advance.
+T	That A gains nothing by playing Cooperate against Advance is false.
+F	A cannot gain by switching to Cooperate against Advance.
+T	It is not true that A cannot gain by switching to Cooperate against Advance.
+T	That A cannot gain by switching to Cooperate against Advance is false.
+F	A does not gain by switching to Cooperate against Advance.
+T	It is not true that A does not gain by switching to Cooperate against Advance.
+T	That A does not gain by switching to Cooperate against Advance is false.
+T	A gains nothing by switching to Cooperate against Retreat.
+F	It is not true that A gains nothing by switching to Cooperate against Retreat.
+F	That A gains nothing by switching to Cooperate against Retreat is false.
+T	A gains nothing by playing Cooperate against Retreat.
+F	It is not true that A gains nothing by playing Cooperate against Retreat.
+F	That A gains nothing by playing Cooperate against Retreat is false.
+T	A cannot gain by switching to Cooperate against Retreat.
+F	It is not true that A cannot gain by switching to Cooperate against Retreat.
+F	That A cannot gain by switching to Cooperate against Retreat is false.
+T	A does not gain by switching to Cooperate against Retreat.
+F	It is not true that A does not gain by switching to Cooperate against Retreat.
+F	That A does not gain by switching to Cooperate against Retreat is false.
+T	A gains nothing by switching to Defect against Advance.
+F	It is not true that A gains nothing by switching to Defect against Advance.
+F	That A gains nothing by switching to Defect against Advance is false.
+T	A gains nothing by playing Defect against Advance.
+F	It is not true that A gains nothing by playing Defect against Advance.
+F	That A gains nothing by playing Defect against Advance is false.
+T	A cannot gain by switching to Defect against Advance.
+F	It is not true that A cannot gain by switching to Defect against Advance.
+F	That A cannot gain by switching to Defect against Advance is false.
+T	A does not gain by switching to Defect against Advance.
+F	It is not true that A does not gain by switching to Defect against Advance.
+F	That A does not gain by switching to Defect against Advance is false.
+T	A gains nothing by switching to Defect against Retreat.
+F	It is not true that A gains nothing by switching to Defect against Retreat.
+F	That A gains nothing by switching to Defect against Retreat is false.
+T	A gains nothing by playing Defect against Retreat.
+F	It is not true that A gains nothing by playing Defect against Retreat.
+F	That A gains nothing by playing Defect against Retreat is false.
+T	A cannot gain by switching to Defect against Retreat.
+F	It is not true that A cannot gain by switching to Defect against Retreat.
+F	That A cannot gain by switching to Defect against Retreat is false.
+T	A does not gain by switching to Defect against Retreat.
+F	It is not true that A does not gain by switching to Defect against Retreat.
+F	That A does not gain by switching to Defect against Retreat is false.
+T	B gains nothing by switching to Advance against Cooperate.
+F	It is not true that B gains nothing by switching to Advance against Cooperate.
+F	That B gains nothing by switching to Advance against Cooperate is false.
+T	B gains nothing by playing Advance against Cooperate.
+F	It is not true that B gains nothing by playing Advance against Cooperate.
+F	That B gains nothing by playing Advance against Cooperate is false.
+T	B cannot gain by switching to Advance against Cooperate.
+F	It is not true that B cannot gain by switching to Advance against Cooperate.
+F	That B cannot gain by switching to Advance against Cooperate is false.
+T	B does not gain by switching to Advance against Cooperate.
+F	It is not true that B does not gain by switching to Advance against Cooperate.
+F	That B does not gain by switching to Advance against Cooperate is false.
+T	B gains nothing by switching to Advance against Defect.
+F	It is not true that B gains nothing by switching to Advance against Defect.
+F	That B gains nothing by switching to Advance against Defect is false.
+T	B gains nothing by playing Advance against Defect.
+F	It is not true that B gains nothing by playing Advance against Defect.
+F	That B gains nothing by playing Advance against Defect is false.
+T	B cannot gain by switching to Advance against Defect.
+F	It is not true that B cannot gain by switching to Advance against Defect.
+F	That B cannot gain by switching to Advance against Defect is false.
+T	B does not gain by switching to Advance against Defect.
+F	It is not true that B does not gain by switching to Advance against Defect.
+F	That B does not gain by switching to Advance against Defect is false.
+F	B gains nothing by switching to Retreat against Cooperate.
+T	It is not true that B gains nothing by switching to Retreat against Cooperate.
+T	That B gains nothing by switching to Retreat against Cooperate is false.
+F	B gains nothing by playing Retreat against Cooperate.
+T	It is not true that B gains nothing by playing Retreat against Cooperate.
+T	That B gains nothing by playing Retreat against Cooperate is false.
+F	B cannot gain by switching to Retreat against Cooperate.
+T	It is not true that B cannot gain by switching to Retreat against Cooperate.
+T	That B cannot gain by switching to Retreat against Cooperate is false.
+F	B does not gain by switching to Retreat against Cooperate.
+T	It is not true that B does not gain by switching to Retreat against Cooperate.
+T	That B does not gain by switching to Retreat against Cooperate is false.
+F	B gains nothing by switching to Retreat against Defect.
+T	It is not true that B gains nothing by switching to Retreat against Defect.
+T	That B gains nothing by switching to Retreat against Defect is false.
+F	B gains nothing by playing Retreat against Defect.
+T	It is not true that B gains nothing by playing Retreat against Defect.
+T	That B gains nothing by playing Retreat against Defect is false.
+F	B cannot gain by switching to Retreat against Defect.
+T	It is not true that B cannot gain by switching to Retreat against Defect.
+T	That B cannot gain by switching to Retreat against Defect is false.
+F	B does not gain by switching to Retreat against Defect.
+T	It is not true that B does not gain by switching to Retreat against Defect.
+T	That B does not gain by switching to Retreat against Defect is false.
+@ G 0,0,0,0,0,0,0,0
+T	A gains nothing by switching to Cooperate against Advance.
+F	It is not true that A gains nothing by switching to Cooperate against Advance.
+F	That A gains nothing by switching to Cooperate against Advance is false.
+T	A gains nothing by playing Cooperate against Advance.
+F	It is not true that A gains nothing by playing Cooperate against Advance.
+F	That A gains nothing by playing Cooperate against Advance is false.
+T	A cannot gain by switching to Cooperate against Advance.
+F	It is not true that A cannot gain by switching to Cooperate against Advance.
+F	That A cannot gain by switching to Cooperate against Advance is false.
+T	A does not gain by switching to Cooperate against Advance.
+F	It is not true that A does not gain by switching to Cooperate against Advance.
+F	That A does not gain by switching to Cooperate against Advance is false.
+T	A gains nothing by switching to Cooperate against Retreat.
+F	It is not true that A gains nothing by switching to Cooperate against Retreat.
+F	That A gains nothing by switching to Cooperate against Retreat is false.
+T	A gains nothing by playing Cooperate against Retreat.
+F	It is not true that A gains nothing by playing Cooperate against Retreat.
+F	That A gains nothing by playing Cooperate against Retreat is false.
+T	A cannot gain by switching to Cooperate against Retreat.
+F	It is not true that A cannot gain by switching to Cooperate against Retreat.
+F	That A cannot gain by switching to Cooperate against Retreat is false.
+T	A does not gain by switching to Cooperate against Retreat.
+F	It is not true that A does not gain by switching to Cooperate against Retreat.
+F	That A does not gain by switching to Cooperate against Retreat is false.
+T	A gains nothing by switching to Defect against Advance.
+F	It is not true that A gains nothing by switching to Defect against Advance.
+F	That A gains nothing by switching to Defect against Advance is false.
+T	A gains nothing by playing Defect against Advance.
+F	It is not true that A gains nothing by playing Defect against Advance.
+F	That A gains nothing by playing Defect against Advance is false.
+T	A cannot gain by switching to Defect against Advance.
+F	It is not true that A cannot gain by switching to Defect against Advance.
+F	That A cannot gain by switching to Defect against Advance is false.
+T	A does not gain by switching to Defect against Advance.
+F	It is not true that A does not gain by switching to Defect against Advance.
+F	That A does not gain by switching to Defect against Advance is false.
+T	A gains nothing by switching to Defect against Retreat.
+F	It is not true that A gains nothing by switching to Defect against Retreat.
+F	That A gains nothing by switching to Defect against Retreat is false.
+T	A gains nothing by playing Defect against Retreat.
+F	It is not true that A gains nothing by playing Defect against Retreat.
+F	That A gains nothing by playing Defect against Retreat is false.
+T	A cannot gain by switching to Defect against Retreat.
+F	It is not true that A cannot gain by switching to Defect against Retreat.
+F	That A cannot gain by switching to Defect against Retreat is false.
+T	A does not gain by switching to Defect against Retreat.
+F	It is not true that A does not gain by switching to Defect against Retreat.
+F	That A does not gain by switching to Defect against Retreat is false.
+T	B gains nothing by switching to Advance against Cooperate.
+F	It is not true that B gains nothing by switching to Advance against Cooperate.
+F	That B gains nothing by switching to Advance against Cooperate is false.
+T	B gains nothing by playing Advance against Cooperate.
+F	It is not true that B gains nothing by playing Advance against Cooperate.
+F	That B gains nothing by playing Advance against Cooperate is false.
+T	B cannot gain by switching to Advance against Cooperate.
+F	It is not true that B cannot gain by switching to Advance against Cooperate.
+F	That B cannot gain by switching to Advance against Cooperate is false.
+T	B does not gain by switching to Advance against Cooperate.
+F	It is not true that B does not gain by switching to Advance against Cooperate.
+F	That B does not gain by switching to Advance against Cooperate is false.
+T	B gains nothing by switching to Advance against Defect.
+F	It is not true that B gains nothing by switching to Advance against Defect.
+F	That B gains nothing by switching to Advance against Defect is false.
+T	B gains nothing by playing Advance against Defect.
+F	It is not true that B gains nothing by playing Advance against Defect.
+F	That B gains nothing by playing Advance against Defect is false.
+T	B cannot gain by switching to Advance against Defect.
+F	It is not true that B cannot gain by switching to Advance against Defect.
+F	That B cannot gain by switching to Advance against Defect is false.
+T	B does not gain by switching to Advance against Defect.
+F	It is not true that B does not gain by switching to Advance against Defect.
+F	That B does not gain by switching to Advance against Defect is false.
+T	B gains nothing by switching to Retreat against Cooperate.
+F	It is not true that B gains nothing by switching to Retreat against Cooperate.
+F	That B gains nothing by switching to Retreat against Cooperate is false.
+T	B gains nothing by playing Retreat against Cooperate.
+F	It is not true that B gains nothing by playing Retreat against Cooperate.
+F	That B gains nothing by playing Retreat against Cooperate is false.
+T	B cannot gain by switching to Retreat against Cooperate.
+F	It is not true that B cannot gain by switching to Retreat against Cooperate.
+F	That B cannot gain by switching to Retreat against Cooperate is false.
+T	B does not gain by switching to Retreat against Cooperate.
+F	It is not true that B does not gain by switching to Retreat against Cooperate.
+F	That B does not gain by switching to Retreat against Cooperate is false.
+T	B gains nothing by switching to Retreat against Defect.
+F	It is not true that B gains nothing by switching to Retreat against Defect.
+F	That B gains nothing by switching to Retreat against Defect is false.
+T	B gains nothing by playing Retreat against Defect.
+F	It is not true that B gains nothing by playing Retreat against Defect.
+F	That B gains nothing by playing Retreat against Defect is false.
+T	B cannot gain by switching to Retreat against Defect.
+F	It is not true that B cannot gain by switching to Retreat against Defect.
+F	That B cannot gain by switching to Retreat against Defect is false.
+T	B does not gain by switching to Retreat against Defect.
+F	It is not true that B does not gain by switching to Retreat against Defect.
+F	That B does not gain by switching to Retreat against Defect is false.

@@ -1849,10 +1849,11 @@ T	B's strictly dominant strategy is Retreat.
 F	B's strictly dominant strategy is Advance.
 T	B's dominant strategy is not Advance.
 T	If B had a dominant strategy, B's dominant strategy would be Advance.
-T	B has no dominant strategy, and neither does A.
+# DOM has A row2 (3>1,2>0) and B col2 (3>0,2>1) strictly dominant.
+F	B has no dominant strategy, and neither does A.
 T	Whether or not A cooperates, B's dominant strategy is Retreat.
 F	Whether or not A cooperates, B's dominant strategy is Advance.
-T	B does not have a dominant strategy; A's dominant strategy is Defect.
+F	B does not have a dominant strategy; A's dominant strategy is Defect.
 F	B does not have a dominant strategy; A's dominant strategy is Cooperate.
 @ MIX
 T	If either player had a dominant strategy, it would be obvious; neither does.

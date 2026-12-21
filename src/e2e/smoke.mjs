@@ -12407,7 +12407,8 @@ const suggestedScenario = {
         const h = [...document.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Generated from the solver'));
         return { boxes: [...document.querySelectorAll('input[aria-label$="payoff"]')].map((i) => i.value),
           panel: [...document.querySelectorAll('[data-tour="ne"] li')].map((l) => l.innerText.replace(/\s+/g, ' ').trim()),
-          zA: z('E[A]'), zB: z('E[B]'), head: h?.textContent ?? null, prose: h?.nextElementSibling?.textContent ?? null };
+          zA: z('E[A]'), zB: z('E[B]'), continuumGlyphs: (gd?._fullData || []).filter(t => t.legendgroup === 'continuumNE').length,
+          head: h?.textContent ?? null, prose: h?.nextElementSibling?.textContent ?? null };
       });
       // Box DOM order a11,b11,a12,b12,a21,b21,a22,b22; a surface's corner (x,y) sits at z[28y][28x].
       const settled = (pg) => pg.waitForFunction(() => {
@@ -12421,7 +12422,7 @@ const suggestedScenario = {
       const UI = sid === '111'
         ? ['Search Game', 'Battle of the Sexes', 'Prisoners Dilemma', 'Cops & Robbers', 'Spy vs. Analyst', 'Penalty Kick'].map((preset) => ({ preset }))
         // F1/F2/the 5e-5 root are wire games above; here only what a page adds (a continuum bullet, a bound, the input door)
-        : [{ tag: 'continuum', v: [1, 1, 0, 0, 1, 0, 1, 0] },
+        : [{ tag: 'continuum', v: [1, 1, 0, 0, 1, 1, 0, 0] },
           { tag: 'y* = 1/3001', v: [3, 0, 0, 0.001, 1, 3, 3, 1] },
           { tag: 'typed past the grid and the clamp', v: ['1.23456', '-0.0004', '250', '-7.0005', '0.3333', '2.5e1', '-101', '0.0005'] }];
       let uiOk = 0;
@@ -12447,6 +12448,9 @@ const suggestedScenario = {
           d.panel.length > 0 && JSON.stringify(d.panel) === JSON.stringify(w.panel), `${JSON.stringify(d.panel)} | ${JSON.stringify(w.panel)}`);
         record(`§111 ${tag}: both surfaces are the same grid on the desktop and the web`,
           JSON.stringify([d.zA, d.zB]) === JSON.stringify([w.zA, w.zB]));
+        if (tag === 'continuum') record('§111b continuum reach: both pages draw a continuum glyph and state its whole component',
+          [d, w].every(r => r.continuumGlyphs > 0 && r.panel.includes('A continuum of equilibria: A plays Row 1 while B plays ANY mixture (y anywhere in [0, 1]).')),
+          JSON.stringify([d, w].map(r => ({ panel: r.panel, glyphs: r.continuumGlyphs }))));
         record(`§111 ${tag}: the rendered report states the same numbers under the same header`,
           !!d.prose && !!w.prose && d.head === w.head && JSON.stringify(nums(d.prose)) === JSON.stringify(nums(w.prose)), `D ${d.head} ${d.prose}\n W ${w.head} ${w.prose}`);
         uiOk += d.panel.length > 0 && !!d.prose ? 1 : 0;

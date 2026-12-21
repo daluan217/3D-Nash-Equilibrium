@@ -1,0 +1,2136 @@
+# S28w literal twins: weak preference is >=, weak dominance is >= at each option and > somewhere.
+# Expectations are cell-derived, not validator-derived; tie/win/loss and both players prevent unread false claims passing.
+# Includes sentence-final decimal/fraction mixes, recipient contrasts, interposed frames, pronouns, ellipses.
+# WEAK 2,1,2,0,1,0,0,1: A ties vs Advance (2=2), Cooperate vs Retreat (1>0). B: Advance vs Cooperate (1>0), Retreat vs Defect (1>0).
+@ G 2,1,2,0,1,0,0,1
+T	Cooperate is at least as good as Defect for A.
+T	Cooperate is at least as good for A as Defect in every column.
+F	Defect is at least as good as Cooperate for A in every column.
+T	Defect is at least as good as Cooperate for A against Advance.
+F	Defect is at least as good as Cooperate for A against Retreat.
+T	Cooperate weakly dominates Defect for A.
+F	Defect weakly dominates Cooperate for A.
+T	Cooperate is never worse than Defect for A.
+F	Defect is never worse than Cooperate for A.
+T	Defect is no worse than Cooperate for A against Advance.
+F	Defect is no worse than Cooperate for A against Retreat.
+T	Cooperate is no worse than Defect for A whatever B does.
+F	Defect is no worse than Cooperate for A whatever B does.
+T	A weakly prefers Cooperate.
+T	A weakly prefers Cooperate whatever B does.
+F	A weakly prefers Defect whatever B does.
+T	A weakly prefers Defect against Advance.
+F	A weakly prefers Defect against Retreat.
+T	Against Advance, Defect is at least as good for A.
+F	Against Retreat, Defect is at least as good for A.
+T	Against Advance, Defect does no worse than Cooperate for A.
+F	Against Retreat, Defect does no worse than Cooperate for A.
+T	Cooperate does at least as well as Defect for A in both columns.
+F	Defect does at least as well as Cooperate for A in both columns.
+T	Defect is not at least as good as Cooperate for A against Retreat.
+F	Cooperate is not at least as good as Defect for A against Retreat.
+F	Defect is not at least as good as Cooperate for A against Advance.
+T	Defect is not always at least as good as Cooperate for A.
+F	Cooperate is not always at least as good as Defect for A.
+T	Cooperate is weakly better for A in every column.
+F	Defect is weakly better for A in every column.
+T	Against Advance, Defect gives A at least as much as Cooperate.
+F	Against Retreat, Defect gives A at least as much as Cooperate.
+T	Against Advance, Defect pays A no less than Cooperate.
+F	Against Retreat, Defect pays A no less than Cooperate.
+T	Against Advance, Defect is as good as Cooperate for A.
+F	Against Retreat, Defect is as good as Cooperate for A.
+T	Against Advance, Defect is just as good for A as Cooperate.
+F	Against Retreat, Defect is just as good for A as Cooperate.
+T	Against Advance, Cooperate and Defect are equally good for A.
+F	Against Retreat, Cooperate and Defect are equally good for A.
+T	Defect is never better than Cooperate for A.
+F	Cooperate is never better than Defect for A.
+T	Cooperate is never strictly worse than Defect for A.
+F	Defect is never strictly worse than Cooperate for A.
+T	Advance is at least as good as Retreat for B against Cooperate.
+F	Advance is at least as good as Retreat for B against Defect.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	Cooperate is at least as good as Defect for A against Advance.
+F	Cooperate is at least as good as Defect for A against Retreat.
+F	Cooperate is at least as good as Defect for A in every column.
+F	Defect is at least as good as Cooperate for A in every column.
+F	Cooperate weakly dominates Defect for A.
+F	Defect weakly dominates Cooperate for A.
+F	Cooperate is never worse than Defect for A.
+F	Defect is never worse than Cooperate for A.
+T	Retreat is at least as good as Advance for B against Cooperate.
+F	Retreat is at least as good as Advance for B against Defect.
+F	Advance is no worse than Retreat for B against Cooperate.
+T	Advance is no worse than Retreat for B against Defect.
+F	A weakly prefers Cooperate whatever B does.
+F	Against Advance, Defect is as good as Cooperate for A.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	Cooperate is at least as good as Defect for A.
+T	Defect is at least as good as Cooperate for A.
+F	Cooperate is at least as good for A against Advance.
+F	Cooperate is no worse than Defect for A.
+T	Defect is no worse than Cooperate for A.
+F	A weakly prefers Cooperate.
+T	A weakly prefers Defect.
+T	Defect weakly dominates Cooperate for A.
+F	Cooperate weakly dominates Defect for A.
+F	Cooperate is never worse than Defect for A.
+T	Defect is never worse than Cooperate for A.
+F	Cooperate does no worse than Defect for A against Retreat.
+T	Defect does no worse than Cooperate for A against Retreat.
+@ G 2,1,2,0,1,0,0,1
+T	Cooperate is weakly dominant for A.
+F	Defect is weakly dominant for A.
+T	A's weakly dominant strategy is Cooperate.
+F	A's weakly dominant strategy is Defect.
+T	Defect is weakly dominated for A.
+F	Cooperate is weakly dominated for A.
+T	Defect is weakly dominated by Cooperate for A.
+F	Cooperate is weakly dominated by Defect for A.
+T	It is not true that Defect is at least as good as Cooperate for A against Retreat.
+F	It is not true that Cooperate is at least as good as Defect for A against Retreat.
+T	It is not true that Defect is no worse than Cooperate for A against Retreat.
+F	It is not true that Defect is no worse than Cooperate for A against Advance.
+T	Defect is never at least as good as Cooperate for A against Retreat.
+F	Defect is never at least as good as Cooperate for A against Advance.
+T	A does not weakly prefer Defect against Retreat.
+F	A does not weakly prefer Defect against Advance.
+T	Defect is weakly worse than Cooperate for A in every column.
+F	Cooperate is weakly worse than Defect for A in every column.
+T	Defect fares no worse than Cooperate for A against Advance.
+F	Defect fares no worse than Cooperate for A against Retreat.
+T	Defect is no better than Cooperate for A whatever B does.
+F	Cooperate is no better than Defect for A whatever B does.
+T	Against Advance, Defect is just as good for A as Cooperate.
+F	Against Retreat, Cooperate is just as good for A as Defect.
+T	Against Advance, Defect is exactly as good as Cooperate for A.
+F	Against Retreat, Defect is exactly as good as Cooperate for A.
+T	Cooperate is not always strictly better than Defect for A.
+@ G 1,0,1,0,-3,1,1,-1
+F	Cooperate is weakly dominant for A.
+F	Cooperate weakly dominates Defect for A.
+T	Cooperate is at least as good as Defect for A in every column.
+T	Defect is at least as good as Cooperate for A in every column.
+F	Cooperate is not at least as good as Defect for A against Retreat.
+T	Defect is never better than Cooperate for A.
+@ G 5,-8,8,1,-6,-9,-8,-5
+T	Cooperate is dominated for A.
+F	Defect is dominated for A.
+T	Cooperate is strictly dominated by Defect for A.
+F	Defect is dominated by Cooperate for A.
+T	Cooperate is never at least as good as Defect for A.
+F	Defect is never at least as good as Cooperate for A.
+T	Cooperate is not at least as good as Defect for A whatever B does.
+F	Defect is not at least as good as Cooperate for A whatever B does.
+
+# Cell-derived W family: each phrase is tested at a tie, win and loss, both players, framed and universal.
+@ G 2,1,2,0,1,0,0,1
+T	Cooperate is at least as good as Defect for A against Advance.
+T	Cooperate is at least as good as Defect for A against Retreat.
+T	Cooperate is at least as good as Defect for A in every case.
+T	Cooperate does at least as well as Defect for A against Advance.
+T	Cooperate does at least as well as Defect for A against Retreat.
+T	Cooperate does at least as well as Defect for A in every case.
+T	Cooperate is weakly better than Defect for A against Advance.
+T	Cooperate is weakly better than Defect for A against Retreat.
+T	Cooperate is weakly better than Defect for A in every case.
+T	Cooperate is weakly worse than Defect for A against Advance.
+F	Cooperate is weakly worse than Defect for A against Retreat.
+F	Cooperate is weakly worse than Defect for A in every case.
+T	Cooperate is no worse than Defect for A against Advance.
+T	Cooperate is no worse than Defect for A against Retreat.
+T	Cooperate is no worse than Defect for A in every case.
+T	Cooperate is no better than Defect for A against Advance.
+F	Cooperate is no better than Defect for A against Retreat.
+F	Cooperate is no better than Defect for A in every case.
+T	Cooperate fares no worse than Defect for A against Advance.
+T	Cooperate fares no worse than Defect for A against Retreat.
+T	Cooperate fares no worse than Defect for A in every case.
+T	Cooperate performs no worse than Defect for A against Advance.
+T	Cooperate performs no worse than Defect for A against Retreat.
+T	Cooperate performs no worse than Defect for A in every case.
+T	Cooperate would be no worse than Defect for A against Advance.
+T	Cooperate would be no worse than Defect for A against Retreat.
+T	Cooperate would be no worse than Defect for A in every case.
+F	Cooperate is not at least as good as Defect for A against Advance.
+F	Cooperate is not at least as good as Defect for A against Retreat.
+F	Cooperate is not at least as good as Defect for A in every case.
+F	Cooperate is never at least as good as Defect for A against Advance.
+F	Cooperate is never at least as good as Defect for A against Retreat.
+F	Cooperate is never at least as good as Defect for A in every case.
+F	Cooperate is not always at least as good as Defect for A against Advance.
+F	Cooperate is not always at least as good as Defect for A against Retreat.
+F	Cooperate is not always at least as good as Defect for A in every case.
+T	Cooperate is better than or as good as Defect for A against Advance.
+T	Cooperate is better than or as good as Defect for A against Retreat.
+T	Cooperate is better than or as good as Defect for A in every case.
+T	Cooperate gives A at least as much as Defect for A against Advance.
+T	Cooperate gives A at least as much as Defect for A against Retreat.
+T	Cooperate gives A at least as much as Defect for A in every case.
+T	Cooperate pays A no less than Defect for A against Advance.
+T	Cooperate pays A no less than Defect for A against Retreat.
+T	Cooperate pays A no less than Defect for A in every case.
+T	Cooperate gives A no more than Defect for A against Advance.
+F	Cooperate gives A no more than Defect for A against Retreat.
+F	Cooperate gives A no more than Defect for A in every case.
+T	Cooperate is weakly more profitable than Defect for A against Advance.
+T	Cooperate is weakly more profitable than Defect for A against Retreat.
+T	Cooperate is weakly more profitable than Defect for A in every case.
+T	Cooperate is weakly less profitable than Defect for A against Advance.
+F	Cooperate is weakly less profitable than Defect for A against Retreat.
+F	Cooperate is weakly less profitable than Defect for A in every case.
+T	Cooperate is no more costly than Defect for A against Advance.
+T	Cooperate is no more costly than Defect for A against Retreat.
+T	Cooperate is no more costly than Defect for A in every case.
+T	Cooperate is no less costly than Defect for A against Advance.
+F	Cooperate is no less costly than Defect for A against Retreat.
+F	Cooperate is no less costly than Defect for A in every case.
+T	Cooperate gives A no lower payoff than Defect for A against Advance.
+T	Cooperate gives A no lower payoff than Defect for A against Retreat.
+T	Cooperate gives A no lower payoff than Defect for A in every case.
+T	Cooperate gives A no higher payoff than Defect for A against Advance.
+F	Cooperate gives A no higher payoff than Defect for A against Retreat.
+F	Cooperate gives A no higher payoff than Defect for A in every case.
+T	Cooperate is at least as profitable as Defect for A against Advance.
+T	Cooperate is at least as profitable as Defect for A against Retreat.
+T	Cooperate is at least as profitable as Defect for A in every case.
+T	Cooperate does at least as well off as Defect for A against Advance.
+T	Cooperate does at least as well off as Defect for A against Retreat.
+T	Cooperate does at least as well off as Defect for A in every case.
+T	Cooperate does no worse off than Defect for A against Advance.
+T	Cooperate does no worse off than Defect for A against Retreat.
+T	Cooperate does no worse off than Defect for A in every case.
+T	A weakly prefers Cooperate against Advance.
+T	A weakly prefers Cooperate against Retreat.
+T	A weakly prefers Cooperate in every case.
+T	A weakly favors Cooperate against Advance.
+T	A weakly favors Cooperate against Retreat.
+T	A weakly favors Cooperate in every case.
+F	A does not weakly prefer Cooperate against Advance.
+F	A does not weakly prefer Cooperate against Retreat.
+F	A does not weakly prefer Cooperate in every case.
+F	A never weakly prefers Cooperate against Advance.
+F	A never weakly prefers Cooperate against Retreat.
+F	A never weakly prefers Cooperate in every case.
+T	Against Advance, Cooperate is as good as Defect for A.
+F	Against Retreat, Cooperate is as good as Defect for A.
+T	Against Advance, Cooperate is just as good as Defect for A.
+F	Against Retreat, Cooperate is just as good as Defect for A.
+T	Against Advance, Cooperate is exactly as good as Defect for A.
+F	Against Retreat, Cooperate is exactly as good as Defect for A.
+T	Against Advance, Cooperate does as well as Defect for A.
+F	Against Retreat, Cooperate does as well as Defect for A.
+T	Against Advance, Cooperate does just as well as Defect for A.
+F	Against Retreat, Cooperate does just as well as Defect for A.
+T	Defect is at least as good as Cooperate for A against Advance.
+F	Defect is at least as good as Cooperate for A against Retreat.
+F	Defect is at least as good as Cooperate for A in every case.
+T	Defect does at least as well as Cooperate for A against Advance.
+F	Defect does at least as well as Cooperate for A against Retreat.
+F	Defect does at least as well as Cooperate for A in every case.
+T	Defect is weakly better than Cooperate for A against Advance.
+F	Defect is weakly better than Cooperate for A against Retreat.
+F	Defect is weakly better than Cooperate for A in every case.
+T	Defect is weakly worse than Cooperate for A against Advance.
+T	Defect is weakly worse than Cooperate for A against Retreat.
+T	Defect is weakly worse than Cooperate for A in every case.
+T	Defect is no worse than Cooperate for A against Advance.
+F	Defect is no worse than Cooperate for A against Retreat.
+F	Defect is no worse than Cooperate for A in every case.
+T	Defect is no better than Cooperate for A against Advance.
+T	Defect is no better than Cooperate for A against Retreat.
+T	Defect is no better than Cooperate for A in every case.
+T	Defect fares no worse than Cooperate for A against Advance.
+F	Defect fares no worse than Cooperate for A against Retreat.
+F	Defect fares no worse than Cooperate for A in every case.
+T	Defect performs no worse than Cooperate for A against Advance.
+F	Defect performs no worse than Cooperate for A against Retreat.
+F	Defect performs no worse than Cooperate for A in every case.
+T	Defect would be no worse than Cooperate for A against Advance.
+F	Defect would be no worse than Cooperate for A against Retreat.
+F	Defect would be no worse than Cooperate for A in every case.
+F	Defect is not at least as good as Cooperate for A against Advance.
+T	Defect is not at least as good as Cooperate for A against Retreat.
+T	Defect is not at least as good as Cooperate for A in every case.
+F	Defect is never at least as good as Cooperate for A against Advance.
+T	Defect is never at least as good as Cooperate for A against Retreat.
+F	Defect is never at least as good as Cooperate for A in every case.
+F	Defect is not always at least as good as Cooperate for A against Advance.
+T	Defect is not always at least as good as Cooperate for A against Retreat.
+T	Defect is not always at least as good as Cooperate for A in every case.
+T	Defect is better than or as good as Cooperate for A against Advance.
+F	Defect is better than or as good as Cooperate for A against Retreat.
+F	Defect is better than or as good as Cooperate for A in every case.
+T	Defect gives A at least as much as Cooperate for A against Advance.
+F	Defect gives A at least as much as Cooperate for A against Retreat.
+F	Defect gives A at least as much as Cooperate for A in every case.
+T	Defect pays A no less than Cooperate for A against Advance.
+F	Defect pays A no less than Cooperate for A against Retreat.
+F	Defect pays A no less than Cooperate for A in every case.
+T	Defect gives A no more than Cooperate for A against Advance.
+T	Defect gives A no more than Cooperate for A against Retreat.
+T	Defect gives A no more than Cooperate for A in every case.
+T	Defect is weakly more profitable than Cooperate for A against Advance.
+F	Defect is weakly more profitable than Cooperate for A against Retreat.
+F	Defect is weakly more profitable than Cooperate for A in every case.
+T	Defect is weakly less profitable than Cooperate for A against Advance.
+T	Defect is weakly less profitable than Cooperate for A against Retreat.
+T	Defect is weakly less profitable than Cooperate for A in every case.
+T	Defect is no more costly than Cooperate for A against Advance.
+F	Defect is no more costly than Cooperate for A against Retreat.
+F	Defect is no more costly than Cooperate for A in every case.
+T	Defect is no less costly than Cooperate for A against Advance.
+T	Defect is no less costly than Cooperate for A against Retreat.
+T	Defect is no less costly than Cooperate for A in every case.
+T	Defect gives A no lower payoff than Cooperate for A against Advance.
+F	Defect gives A no lower payoff than Cooperate for A against Retreat.
+F	Defect gives A no lower payoff than Cooperate for A in every case.
+T	Defect gives A no higher payoff than Cooperate for A against Advance.
+T	Defect gives A no higher payoff than Cooperate for A against Retreat.
+T	Defect gives A no higher payoff than Cooperate for A in every case.
+T	Defect is at least as profitable as Cooperate for A against Advance.
+F	Defect is at least as profitable as Cooperate for A against Retreat.
+F	Defect is at least as profitable as Cooperate for A in every case.
+T	Defect does at least as well off as Cooperate for A against Advance.
+F	Defect does at least as well off as Cooperate for A against Retreat.
+F	Defect does at least as well off as Cooperate for A in every case.
+T	Defect does no worse off than Cooperate for A against Advance.
+F	Defect does no worse off than Cooperate for A against Retreat.
+F	Defect does no worse off than Cooperate for A in every case.
+T	A weakly prefers Defect against Advance.
+F	A weakly prefers Defect against Retreat.
+F	A weakly prefers Defect in every case.
+T	A weakly favors Defect against Advance.
+F	A weakly favors Defect against Retreat.
+F	A weakly favors Defect in every case.
+F	A does not weakly prefer Defect against Advance.
+T	A does not weakly prefer Defect against Retreat.
+T	A does not weakly prefer Defect in every case.
+F	A never weakly prefers Defect against Advance.
+T	A never weakly prefers Defect against Retreat.
+F	A never weakly prefers Defect in every case.
+T	Against Advance, Defect is as good as Cooperate for A.
+F	Against Retreat, Defect is as good as Cooperate for A.
+T	Against Advance, Defect is just as good as Cooperate for A.
+F	Against Retreat, Defect is just as good as Cooperate for A.
+T	Against Advance, Defect is exactly as good as Cooperate for A.
+F	Against Retreat, Defect is exactly as good as Cooperate for A.
+T	Against Advance, Defect does as well as Cooperate for A.
+F	Against Retreat, Defect does as well as Cooperate for A.
+T	Against Advance, Defect does just as well as Cooperate for A.
+F	Against Retreat, Defect does just as well as Cooperate for A.
+T	Advance is at least as good as Retreat for B against Cooperate.
+F	Advance is at least as good as Retreat for B against Defect.
+F	Advance is at least as good as Retreat for B in every case.
+T	Advance does at least as well as Retreat for B against Cooperate.
+F	Advance does at least as well as Retreat for B against Defect.
+F	Advance does at least as well as Retreat for B in every case.
+T	Advance is weakly better than Retreat for B against Cooperate.
+F	Advance is weakly better than Retreat for B against Defect.
+F	Advance is weakly better than Retreat for B in every case.
+F	Advance is weakly worse than Retreat for B against Cooperate.
+T	Advance is weakly worse than Retreat for B against Defect.
+F	Advance is weakly worse than Retreat for B in every case.
+T	Advance is no worse than Retreat for B against Cooperate.
+F	Advance is no worse than Retreat for B against Defect.
+F	Advance is no worse than Retreat for B in every case.
+F	Advance is no better than Retreat for B against Cooperate.
+T	Advance is no better than Retreat for B against Defect.
+F	Advance is no better than Retreat for B in every case.
+T	Advance fares no worse than Retreat for B against Cooperate.
+F	Advance fares no worse than Retreat for B against Defect.
+F	Advance fares no worse than Retreat for B in every case.
+T	Advance performs no worse than Retreat for B against Cooperate.
+F	Advance performs no worse than Retreat for B against Defect.
+F	Advance performs no worse than Retreat for B in every case.
+T	Advance would be no worse than Retreat for B against Cooperate.
+F	Advance would be no worse than Retreat for B against Defect.
+F	Advance would be no worse than Retreat for B in every case.
+F	Advance is not at least as good as Retreat for B against Cooperate.
+T	Advance is not at least as good as Retreat for B against Defect.
+T	Advance is not at least as good as Retreat for B in every case.
+F	Advance is never at least as good as Retreat for B against Cooperate.
+T	Advance is never at least as good as Retreat for B against Defect.
+F	Advance is never at least as good as Retreat for B in every case.
+F	Advance is not always at least as good as Retreat for B against Cooperate.
+T	Advance is not always at least as good as Retreat for B against Defect.
+T	Advance is not always at least as good as Retreat for B in every case.
+T	Advance is better than or as good as Retreat for B against Cooperate.
+F	Advance is better than or as good as Retreat for B against Defect.
+F	Advance is better than or as good as Retreat for B in every case.
+T	Advance gives B at least as much as Retreat for B against Cooperate.
+F	Advance gives B at least as much as Retreat for B against Defect.
+F	Advance gives B at least as much as Retreat for B in every case.
+T	Advance pays B no less than Retreat for B against Cooperate.
+F	Advance pays B no less than Retreat for B against Defect.
+F	Advance pays B no less than Retreat for B in every case.
+F	Advance gives B no more than Retreat for B against Cooperate.
+T	Advance gives B no more than Retreat for B against Defect.
+F	Advance gives B no more than Retreat for B in every case.
+T	Advance is weakly more profitable than Retreat for B against Cooperate.
+F	Advance is weakly more profitable than Retreat for B against Defect.
+F	Advance is weakly more profitable than Retreat for B in every case.
+F	Advance is weakly less profitable than Retreat for B against Cooperate.
+T	Advance is weakly less profitable than Retreat for B against Defect.
+F	Advance is weakly less profitable than Retreat for B in every case.
+T	Advance is no more costly than Retreat for B against Cooperate.
+F	Advance is no more costly than Retreat for B against Defect.
+F	Advance is no more costly than Retreat for B in every case.
+F	Advance is no less costly than Retreat for B against Cooperate.
+T	Advance is no less costly than Retreat for B against Defect.
+F	Advance is no less costly than Retreat for B in every case.
+T	Advance gives B no lower payoff than Retreat for B against Cooperate.
+F	Advance gives B no lower payoff than Retreat for B against Defect.
+F	Advance gives B no lower payoff than Retreat for B in every case.
+F	Advance gives B no higher payoff than Retreat for B against Cooperate.
+T	Advance gives B no higher payoff than Retreat for B against Defect.
+F	Advance gives B no higher payoff than Retreat for B in every case.
+T	Advance is at least as profitable as Retreat for B against Cooperate.
+F	Advance is at least as profitable as Retreat for B against Defect.
+F	Advance is at least as profitable as Retreat for B in every case.
+T	Advance does at least as well off as Retreat for B against Cooperate.
+F	Advance does at least as well off as Retreat for B against Defect.
+F	Advance does at least as well off as Retreat for B in every case.
+T	Advance does no worse off than Retreat for B against Cooperate.
+F	Advance does no worse off than Retreat for B against Defect.
+F	Advance does no worse off than Retreat for B in every case.
+T	B weakly prefers Advance against Cooperate.
+F	B weakly prefers Advance against Defect.
+F	B weakly prefers Advance in every case.
+T	B weakly favors Advance against Cooperate.
+F	B weakly favors Advance against Defect.
+F	B weakly favors Advance in every case.
+F	B does not weakly prefer Advance against Cooperate.
+T	B does not weakly prefer Advance against Defect.
+T	B does not weakly prefer Advance in every case.
+F	B never weakly prefers Advance against Cooperate.
+T	B never weakly prefers Advance against Defect.
+F	B never weakly prefers Advance in every case.
+F	Against Cooperate, Advance is as good as Retreat for B.
+F	Against Defect, Advance is as good as Retreat for B.
+F	Against Cooperate, Advance is just as good as Retreat for B.
+F	Against Defect, Advance is just as good as Retreat for B.
+F	Against Cooperate, Advance is exactly as good as Retreat for B.
+F	Against Defect, Advance is exactly as good as Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+F	Retreat is at least as good as Advance for B against Cooperate.
+T	Retreat is at least as good as Advance for B against Defect.
+F	Retreat is at least as good as Advance for B in every case.
+F	Retreat does at least as well as Advance for B against Cooperate.
+T	Retreat does at least as well as Advance for B against Defect.
+F	Retreat does at least as well as Advance for B in every case.
+F	Retreat is weakly better than Advance for B against Cooperate.
+T	Retreat is weakly better than Advance for B against Defect.
+F	Retreat is weakly better than Advance for B in every case.
+T	Retreat is weakly worse than Advance for B against Cooperate.
+F	Retreat is weakly worse than Advance for B against Defect.
+F	Retreat is weakly worse than Advance for B in every case.
+F	Retreat is no worse than Advance for B against Cooperate.
+T	Retreat is no worse than Advance for B against Defect.
+F	Retreat is no worse than Advance for B in every case.
+T	Retreat is no better than Advance for B against Cooperate.
+F	Retreat is no better than Advance for B against Defect.
+F	Retreat is no better than Advance for B in every case.
+F	Retreat fares no worse than Advance for B against Cooperate.
+T	Retreat fares no worse than Advance for B against Defect.
+F	Retreat fares no worse than Advance for B in every case.
+F	Retreat performs no worse than Advance for B against Cooperate.
+T	Retreat performs no worse than Advance for B against Defect.
+F	Retreat performs no worse than Advance for B in every case.
+F	Retreat would be no worse than Advance for B against Cooperate.
+T	Retreat would be no worse than Advance for B against Defect.
+F	Retreat would be no worse than Advance for B in every case.
+T	Retreat is not at least as good as Advance for B against Cooperate.
+F	Retreat is not at least as good as Advance for B against Defect.
+T	Retreat is not at least as good as Advance for B in every case.
+T	Retreat is never at least as good as Advance for B against Cooperate.
+F	Retreat is never at least as good as Advance for B against Defect.
+F	Retreat is never at least as good as Advance for B in every case.
+T	Retreat is not always at least as good as Advance for B against Cooperate.
+F	Retreat is not always at least as good as Advance for B against Defect.
+T	Retreat is not always at least as good as Advance for B in every case.
+F	Retreat is better than or as good as Advance for B against Cooperate.
+T	Retreat is better than or as good as Advance for B against Defect.
+F	Retreat is better than or as good as Advance for B in every case.
+F	Retreat gives B at least as much as Advance for B against Cooperate.
+T	Retreat gives B at least as much as Advance for B against Defect.
+F	Retreat gives B at least as much as Advance for B in every case.
+F	Retreat pays B no less than Advance for B against Cooperate.
+T	Retreat pays B no less than Advance for B against Defect.
+F	Retreat pays B no less than Advance for B in every case.
+T	Retreat gives B no more than Advance for B against Cooperate.
+F	Retreat gives B no more than Advance for B against Defect.
+F	Retreat gives B no more than Advance for B in every case.
+F	Retreat is weakly more profitable than Advance for B against Cooperate.
+T	Retreat is weakly more profitable than Advance for B against Defect.
+F	Retreat is weakly more profitable than Advance for B in every case.
+T	Retreat is weakly less profitable than Advance for B against Cooperate.
+F	Retreat is weakly less profitable than Advance for B against Defect.
+F	Retreat is weakly less profitable than Advance for B in every case.
+F	Retreat is no more costly than Advance for B against Cooperate.
+T	Retreat is no more costly than Advance for B against Defect.
+F	Retreat is no more costly than Advance for B in every case.
+T	Retreat is no less costly than Advance for B against Cooperate.
+F	Retreat is no less costly than Advance for B against Defect.
+F	Retreat is no less costly than Advance for B in every case.
+F	Retreat gives B no lower payoff than Advance for B against Cooperate.
+T	Retreat gives B no lower payoff than Advance for B against Defect.
+F	Retreat gives B no lower payoff than Advance for B in every case.
+T	Retreat gives B no higher payoff than Advance for B against Cooperate.
+F	Retreat gives B no higher payoff than Advance for B against Defect.
+F	Retreat gives B no higher payoff than Advance for B in every case.
+F	Retreat is at least as profitable as Advance for B against Cooperate.
+T	Retreat is at least as profitable as Advance for B against Defect.
+F	Retreat is at least as profitable as Advance for B in every case.
+F	Retreat does at least as well off as Advance for B against Cooperate.
+T	Retreat does at least as well off as Advance for B against Defect.
+F	Retreat does at least as well off as Advance for B in every case.
+F	Retreat does no worse off than Advance for B against Cooperate.
+T	Retreat does no worse off than Advance for B against Defect.
+F	Retreat does no worse off than Advance for B in every case.
+F	B weakly prefers Retreat against Cooperate.
+T	B weakly prefers Retreat against Defect.
+F	B weakly prefers Retreat in every case.
+F	B weakly favors Retreat against Cooperate.
+T	B weakly favors Retreat against Defect.
+F	B weakly favors Retreat in every case.
+T	B does not weakly prefer Retreat against Cooperate.
+F	B does not weakly prefer Retreat against Defect.
+T	B does not weakly prefer Retreat in every case.
+T	B never weakly prefers Retreat against Cooperate.
+F	B never weakly prefers Retreat against Defect.
+F	B never weakly prefers Retreat in every case.
+F	Against Cooperate, Retreat is as good as Advance for B.
+F	Against Defect, Retreat is as good as Advance for B.
+F	Against Cooperate, Retreat is just as good as Advance for B.
+F	Against Defect, Retreat is just as good as Advance for B.
+F	Against Cooperate, Retreat is exactly as good as Advance for B.
+F	Against Defect, Retreat is exactly as good as Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	Cooperate is at least as good as Defect for A against Advance.
+F	Cooperate is at least as good as Defect for A against Retreat.
+F	Cooperate is at least as good as Defect for A in every case.
+T	Cooperate does at least as well as Defect for A against Advance.
+F	Cooperate does at least as well as Defect for A against Retreat.
+F	Cooperate does at least as well as Defect for A in every case.
+T	Cooperate is weakly better than Defect for A against Advance.
+F	Cooperate is weakly better than Defect for A against Retreat.
+F	Cooperate is weakly better than Defect for A in every case.
+F	Cooperate is weakly worse than Defect for A against Advance.
+T	Cooperate is weakly worse than Defect for A against Retreat.
+F	Cooperate is weakly worse than Defect for A in every case.
+T	Cooperate is no worse than Defect for A against Advance.
+F	Cooperate is no worse than Defect for A against Retreat.
+F	Cooperate is no worse than Defect for A in every case.
+F	Cooperate is no better than Defect for A against Advance.
+T	Cooperate is no better than Defect for A against Retreat.
+F	Cooperate is no better than Defect for A in every case.
+T	Cooperate fares no worse than Defect for A against Advance.
+F	Cooperate fares no worse than Defect for A against Retreat.
+F	Cooperate fares no worse than Defect for A in every case.
+T	Cooperate performs no worse than Defect for A against Advance.
+F	Cooperate performs no worse than Defect for A against Retreat.
+F	Cooperate performs no worse than Defect for A in every case.
+T	Cooperate would be no worse than Defect for A against Advance.
+F	Cooperate would be no worse than Defect for A against Retreat.
+F	Cooperate would be no worse than Defect for A in every case.
+F	Cooperate is not at least as good as Defect for A against Advance.
+T	Cooperate is not at least as good as Defect for A against Retreat.
+T	Cooperate is not at least as good as Defect for A in every case.
+F	Cooperate is never at least as good as Defect for A against Advance.
+T	Cooperate is never at least as good as Defect for A against Retreat.
+F	Cooperate is never at least as good as Defect for A in every case.
+F	Cooperate is not always at least as good as Defect for A against Advance.
+T	Cooperate is not always at least as good as Defect for A against Retreat.
+T	Cooperate is not always at least as good as Defect for A in every case.
+T	Cooperate is better than or as good as Defect for A against Advance.
+F	Cooperate is better than or as good as Defect for A against Retreat.
+F	Cooperate is better than or as good as Defect for A in every case.
+T	Cooperate gives A at least as much as Defect for A against Advance.
+F	Cooperate gives A at least as much as Defect for A against Retreat.
+F	Cooperate gives A at least as much as Defect for A in every case.
+T	Cooperate pays A no less than Defect for A against Advance.
+F	Cooperate pays A no less than Defect for A against Retreat.
+F	Cooperate pays A no less than Defect for A in every case.
+F	Cooperate gives A no more than Defect for A against Advance.
+T	Cooperate gives A no more than Defect for A against Retreat.
+F	Cooperate gives A no more than Defect for A in every case.
+T	Cooperate is weakly more profitable than Defect for A against Advance.
+F	Cooperate is weakly more profitable than Defect for A against Retreat.
+F	Cooperate is weakly more profitable than Defect for A in every case.
+F	Cooperate is weakly less profitable than Defect for A against Advance.
+T	Cooperate is weakly less profitable than Defect for A against Retreat.
+F	Cooperate is weakly less profitable than Defect for A in every case.
+T	Cooperate is no more costly than Defect for A against Advance.
+F	Cooperate is no more costly than Defect for A against Retreat.
+F	Cooperate is no more costly than Defect for A in every case.
+F	Cooperate is no less costly than Defect for A against Advance.
+T	Cooperate is no less costly than Defect for A against Retreat.
+F	Cooperate is no less costly than Defect for A in every case.
+T	Cooperate gives A no lower payoff than Defect for A against Advance.
+F	Cooperate gives A no lower payoff than Defect for A against Retreat.
+F	Cooperate gives A no lower payoff than Defect for A in every case.
+F	Cooperate gives A no higher payoff than Defect for A against Advance.
+T	Cooperate gives A no higher payoff than Defect for A against Retreat.
+F	Cooperate gives A no higher payoff than Defect for A in every case.
+T	Cooperate is at least as profitable as Defect for A against Advance.
+F	Cooperate is at least as profitable as Defect for A against Retreat.
+F	Cooperate is at least as profitable as Defect for A in every case.
+T	Cooperate does at least as well off as Defect for A against Advance.
+F	Cooperate does at least as well off as Defect for A against Retreat.
+F	Cooperate does at least as well off as Defect for A in every case.
+T	Cooperate does no worse off than Defect for A against Advance.
+F	Cooperate does no worse off than Defect for A against Retreat.
+F	Cooperate does no worse off than Defect for A in every case.
+T	A weakly prefers Cooperate against Advance.
+F	A weakly prefers Cooperate against Retreat.
+F	A weakly prefers Cooperate in every case.
+T	A weakly favors Cooperate against Advance.
+F	A weakly favors Cooperate against Retreat.
+F	A weakly favors Cooperate in every case.
+F	A does not weakly prefer Cooperate against Advance.
+T	A does not weakly prefer Cooperate against Retreat.
+T	A does not weakly prefer Cooperate in every case.
+F	A never weakly prefers Cooperate against Advance.
+T	A never weakly prefers Cooperate against Retreat.
+F	A never weakly prefers Cooperate in every case.
+F	Against Advance, Cooperate is as good as Defect for A.
+F	Against Retreat, Cooperate is as good as Defect for A.
+F	Against Advance, Cooperate is just as good as Defect for A.
+F	Against Retreat, Cooperate is just as good as Defect for A.
+F	Against Advance, Cooperate is exactly as good as Defect for A.
+F	Against Retreat, Cooperate is exactly as good as Defect for A.
+F	Against Advance, Cooperate does as well as Defect for A.
+F	Against Retreat, Cooperate does as well as Defect for A.
+F	Against Advance, Cooperate does just as well as Defect for A.
+F	Against Retreat, Cooperate does just as well as Defect for A.
+F	Defect is at least as good as Cooperate for A against Advance.
+T	Defect is at least as good as Cooperate for A against Retreat.
+F	Defect is at least as good as Cooperate for A in every case.
+F	Defect does at least as well as Cooperate for A against Advance.
+T	Defect does at least as well as Cooperate for A against Retreat.
+F	Defect does at least as well as Cooperate for A in every case.
+F	Defect is weakly better than Cooperate for A against Advance.
+T	Defect is weakly better than Cooperate for A against Retreat.
+F	Defect is weakly better than Cooperate for A in every case.
+T	Defect is weakly worse than Cooperate for A against Advance.
+F	Defect is weakly worse than Cooperate for A against Retreat.
+F	Defect is weakly worse than Cooperate for A in every case.
+F	Defect is no worse than Cooperate for A against Advance.
+T	Defect is no worse than Cooperate for A against Retreat.
+F	Defect is no worse than Cooperate for A in every case.
+T	Defect is no better than Cooperate for A against Advance.
+F	Defect is no better than Cooperate for A against Retreat.
+F	Defect is no better than Cooperate for A in every case.
+F	Defect fares no worse than Cooperate for A against Advance.
+T	Defect fares no worse than Cooperate for A against Retreat.
+F	Defect fares no worse than Cooperate for A in every case.
+F	Defect performs no worse than Cooperate for A against Advance.
+T	Defect performs no worse than Cooperate for A against Retreat.
+F	Defect performs no worse than Cooperate for A in every case.
+F	Defect would be no worse than Cooperate for A against Advance.
+T	Defect would be no worse than Cooperate for A against Retreat.
+F	Defect would be no worse than Cooperate for A in every case.
+T	Defect is not at least as good as Cooperate for A against Advance.
+F	Defect is not at least as good as Cooperate for A against Retreat.
+T	Defect is not at least as good as Cooperate for A in every case.
+T	Defect is never at least as good as Cooperate for A against Advance.
+F	Defect is never at least as good as Cooperate for A against Retreat.
+F	Defect is never at least as good as Cooperate for A in every case.
+T	Defect is not always at least as good as Cooperate for A against Advance.
+F	Defect is not always at least as good as Cooperate for A against Retreat.
+T	Defect is not always at least as good as Cooperate for A in every case.
+F	Defect is better than or as good as Cooperate for A against Advance.
+T	Defect is better than or as good as Cooperate for A against Retreat.
+F	Defect is better than or as good as Cooperate for A in every case.
+F	Defect gives A at least as much as Cooperate for A against Advance.
+T	Defect gives A at least as much as Cooperate for A against Retreat.
+F	Defect gives A at least as much as Cooperate for A in every case.
+F	Defect pays A no less than Cooperate for A against Advance.
+T	Defect pays A no less than Cooperate for A against Retreat.
+F	Defect pays A no less than Cooperate for A in every case.
+T	Defect gives A no more than Cooperate for A against Advance.
+F	Defect gives A no more than Cooperate for A against Retreat.
+F	Defect gives A no more than Cooperate for A in every case.
+F	Defect is weakly more profitable than Cooperate for A against Advance.
+T	Defect is weakly more profitable than Cooperate for A against Retreat.
+F	Defect is weakly more profitable than Cooperate for A in every case.
+T	Defect is weakly less profitable than Cooperate for A against Advance.
+F	Defect is weakly less profitable than Cooperate for A against Retreat.
+F	Defect is weakly less profitable than Cooperate for A in every case.
+F	Defect is no more costly than Cooperate for A against Advance.
+T	Defect is no more costly than Cooperate for A against Retreat.
+F	Defect is no more costly than Cooperate for A in every case.
+T	Defect is no less costly than Cooperate for A against Advance.
+F	Defect is no less costly than Cooperate for A against Retreat.
+F	Defect is no less costly than Cooperate for A in every case.
+F	Defect gives A no lower payoff than Cooperate for A against Advance.
+T	Defect gives A no lower payoff than Cooperate for A against Retreat.
+F	Defect gives A no lower payoff than Cooperate for A in every case.
+T	Defect gives A no higher payoff than Cooperate for A against Advance.
+F	Defect gives A no higher payoff than Cooperate for A against Retreat.
+F	Defect gives A no higher payoff than Cooperate for A in every case.
+F	Defect is at least as profitable as Cooperate for A against Advance.
+T	Defect is at least as profitable as Cooperate for A against Retreat.
+F	Defect is at least as profitable as Cooperate for A in every case.
+F	Defect does at least as well off as Cooperate for A against Advance.
+T	Defect does at least as well off as Cooperate for A against Retreat.
+F	Defect does at least as well off as Cooperate for A in every case.
+F	Defect does no worse off than Cooperate for A against Advance.
+T	Defect does no worse off than Cooperate for A against Retreat.
+F	Defect does no worse off than Cooperate for A in every case.
+F	A weakly prefers Defect against Advance.
+T	A weakly prefers Defect against Retreat.
+F	A weakly prefers Defect in every case.
+F	A weakly favors Defect against Advance.
+T	A weakly favors Defect against Retreat.
+F	A weakly favors Defect in every case.
+T	A does not weakly prefer Defect against Advance.
+F	A does not weakly prefer Defect against Retreat.
+T	A does not weakly prefer Defect in every case.
+T	A never weakly prefers Defect against Advance.
+F	A never weakly prefers Defect against Retreat.
+F	A never weakly prefers Defect in every case.
+F	Against Advance, Defect is as good as Cooperate for A.
+F	Against Retreat, Defect is as good as Cooperate for A.
+F	Against Advance, Defect is just as good as Cooperate for A.
+F	Against Retreat, Defect is just as good as Cooperate for A.
+F	Against Advance, Defect is exactly as good as Cooperate for A.
+F	Against Retreat, Defect is exactly as good as Cooperate for A.
+F	Against Advance, Defect does as well as Cooperate for A.
+F	Against Retreat, Defect does as well as Cooperate for A.
+F	Against Advance, Defect does just as well as Cooperate for A.
+F	Against Retreat, Defect does just as well as Cooperate for A.
+F	Advance is at least as good as Retreat for B against Cooperate.
+T	Advance is at least as good as Retreat for B against Defect.
+F	Advance is at least as good as Retreat for B in every case.
+F	Advance does at least as well as Retreat for B against Cooperate.
+T	Advance does at least as well as Retreat for B against Defect.
+F	Advance does at least as well as Retreat for B in every case.
+F	Advance is weakly better than Retreat for B against Cooperate.
+T	Advance is weakly better than Retreat for B against Defect.
+F	Advance is weakly better than Retreat for B in every case.
+T	Advance is weakly worse than Retreat for B against Cooperate.
+F	Advance is weakly worse than Retreat for B against Defect.
+F	Advance is weakly worse than Retreat for B in every case.
+F	Advance is no worse than Retreat for B against Cooperate.
+T	Advance is no worse than Retreat for B against Defect.
+F	Advance is no worse than Retreat for B in every case.
+T	Advance is no better than Retreat for B against Cooperate.
+F	Advance is no better than Retreat for B against Defect.
+F	Advance is no better than Retreat for B in every case.
+F	Advance fares no worse than Retreat for B against Cooperate.
+T	Advance fares no worse than Retreat for B against Defect.
+F	Advance fares no worse than Retreat for B in every case.
+F	Advance performs no worse than Retreat for B against Cooperate.
+T	Advance performs no worse than Retreat for B against Defect.
+F	Advance performs no worse than Retreat for B in every case.
+F	Advance would be no worse than Retreat for B against Cooperate.
+T	Advance would be no worse than Retreat for B against Defect.
+F	Advance would be no worse than Retreat for B in every case.
+T	Advance is not at least as good as Retreat for B against Cooperate.
+F	Advance is not at least as good as Retreat for B against Defect.
+T	Advance is not at least as good as Retreat for B in every case.
+T	Advance is never at least as good as Retreat for B against Cooperate.
+F	Advance is never at least as good as Retreat for B against Defect.
+F	Advance is never at least as good as Retreat for B in every case.
+T	Advance is not always at least as good as Retreat for B against Cooperate.
+F	Advance is not always at least as good as Retreat for B against Defect.
+T	Advance is not always at least as good as Retreat for B in every case.
+F	Advance is better than or as good as Retreat for B against Cooperate.
+T	Advance is better than or as good as Retreat for B against Defect.
+F	Advance is better than or as good as Retreat for B in every case.
+F	Advance gives B at least as much as Retreat for B against Cooperate.
+T	Advance gives B at least as much as Retreat for B against Defect.
+F	Advance gives B at least as much as Retreat for B in every case.
+F	Advance pays B no less than Retreat for B against Cooperate.
+T	Advance pays B no less than Retreat for B against Defect.
+F	Advance pays B no less than Retreat for B in every case.
+T	Advance gives B no more than Retreat for B against Cooperate.
+F	Advance gives B no more than Retreat for B against Defect.
+F	Advance gives B no more than Retreat for B in every case.
+F	Advance is weakly more profitable than Retreat for B against Cooperate.
+T	Advance is weakly more profitable than Retreat for B against Defect.
+F	Advance is weakly more profitable than Retreat for B in every case.
+T	Advance is weakly less profitable than Retreat for B against Cooperate.
+F	Advance is weakly less profitable than Retreat for B against Defect.
+F	Advance is weakly less profitable than Retreat for B in every case.
+F	Advance is no more costly than Retreat for B against Cooperate.
+T	Advance is no more costly than Retreat for B against Defect.
+F	Advance is no more costly than Retreat for B in every case.
+T	Advance is no less costly than Retreat for B against Cooperate.
+F	Advance is no less costly than Retreat for B against Defect.
+F	Advance is no less costly than Retreat for B in every case.
+F	Advance gives B no lower payoff than Retreat for B against Cooperate.
+T	Advance gives B no lower payoff than Retreat for B against Defect.
+F	Advance gives B no lower payoff than Retreat for B in every case.
+T	Advance gives B no higher payoff than Retreat for B against Cooperate.
+F	Advance gives B no higher payoff than Retreat for B against Defect.
+F	Advance gives B no higher payoff than Retreat for B in every case.
+F	Advance is at least as profitable as Retreat for B against Cooperate.
+T	Advance is at least as profitable as Retreat for B against Defect.
+F	Advance is at least as profitable as Retreat for B in every case.
+F	Advance does at least as well off as Retreat for B against Cooperate.
+T	Advance does at least as well off as Retreat for B against Defect.
+F	Advance does at least as well off as Retreat for B in every case.
+F	Advance does no worse off than Retreat for B against Cooperate.
+T	Advance does no worse off than Retreat for B against Defect.
+F	Advance does no worse off than Retreat for B in every case.
+F	B weakly prefers Advance against Cooperate.
+T	B weakly prefers Advance against Defect.
+F	B weakly prefers Advance in every case.
+F	B weakly favors Advance against Cooperate.
+T	B weakly favors Advance against Defect.
+F	B weakly favors Advance in every case.
+T	B does not weakly prefer Advance against Cooperate.
+F	B does not weakly prefer Advance against Defect.
+T	B does not weakly prefer Advance in every case.
+T	B never weakly prefers Advance against Cooperate.
+F	B never weakly prefers Advance against Defect.
+F	B never weakly prefers Advance in every case.
+F	Against Cooperate, Advance is as good as Retreat for B.
+F	Against Defect, Advance is as good as Retreat for B.
+F	Against Cooperate, Advance is just as good as Retreat for B.
+F	Against Defect, Advance is just as good as Retreat for B.
+F	Against Cooperate, Advance is exactly as good as Retreat for B.
+F	Against Defect, Advance is exactly as good as Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+T	Retreat is at least as good as Advance for B against Cooperate.
+F	Retreat is at least as good as Advance for B against Defect.
+F	Retreat is at least as good as Advance for B in every case.
+T	Retreat does at least as well as Advance for B against Cooperate.
+F	Retreat does at least as well as Advance for B against Defect.
+F	Retreat does at least as well as Advance for B in every case.
+T	Retreat is weakly better than Advance for B against Cooperate.
+F	Retreat is weakly better than Advance for B against Defect.
+F	Retreat is weakly better than Advance for B in every case.
+F	Retreat is weakly worse than Advance for B against Cooperate.
+T	Retreat is weakly worse than Advance for B against Defect.
+F	Retreat is weakly worse than Advance for B in every case.
+T	Retreat is no worse than Advance for B against Cooperate.
+F	Retreat is no worse than Advance for B against Defect.
+F	Retreat is no worse than Advance for B in every case.
+F	Retreat is no better than Advance for B against Cooperate.
+T	Retreat is no better than Advance for B against Defect.
+F	Retreat is no better than Advance for B in every case.
+T	Retreat fares no worse than Advance for B against Cooperate.
+F	Retreat fares no worse than Advance for B against Defect.
+F	Retreat fares no worse than Advance for B in every case.
+T	Retreat performs no worse than Advance for B against Cooperate.
+F	Retreat performs no worse than Advance for B against Defect.
+F	Retreat performs no worse than Advance for B in every case.
+T	Retreat would be no worse than Advance for B against Cooperate.
+F	Retreat would be no worse than Advance for B against Defect.
+F	Retreat would be no worse than Advance for B in every case.
+F	Retreat is not at least as good as Advance for B against Cooperate.
+T	Retreat is not at least as good as Advance for B against Defect.
+T	Retreat is not at least as good as Advance for B in every case.
+F	Retreat is never at least as good as Advance for B against Cooperate.
+T	Retreat is never at least as good as Advance for B against Defect.
+F	Retreat is never at least as good as Advance for B in every case.
+F	Retreat is not always at least as good as Advance for B against Cooperate.
+T	Retreat is not always at least as good as Advance for B against Defect.
+T	Retreat is not always at least as good as Advance for B in every case.
+T	Retreat is better than or as good as Advance for B against Cooperate.
+F	Retreat is better than or as good as Advance for B against Defect.
+F	Retreat is better than or as good as Advance for B in every case.
+T	Retreat gives B at least as much as Advance for B against Cooperate.
+F	Retreat gives B at least as much as Advance for B against Defect.
+F	Retreat gives B at least as much as Advance for B in every case.
+T	Retreat pays B no less than Advance for B against Cooperate.
+F	Retreat pays B no less than Advance for B against Defect.
+F	Retreat pays B no less than Advance for B in every case.
+F	Retreat gives B no more than Advance for B against Cooperate.
+T	Retreat gives B no more than Advance for B against Defect.
+F	Retreat gives B no more than Advance for B in every case.
+T	Retreat is weakly more profitable than Advance for B against Cooperate.
+F	Retreat is weakly more profitable than Advance for B against Defect.
+F	Retreat is weakly more profitable than Advance for B in every case.
+F	Retreat is weakly less profitable than Advance for B against Cooperate.
+T	Retreat is weakly less profitable than Advance for B against Defect.
+F	Retreat is weakly less profitable than Advance for B in every case.
+T	Retreat is no more costly than Advance for B against Cooperate.
+F	Retreat is no more costly than Advance for B against Defect.
+F	Retreat is no more costly than Advance for B in every case.
+F	Retreat is no less costly than Advance for B against Cooperate.
+T	Retreat is no less costly than Advance for B against Defect.
+F	Retreat is no less costly than Advance for B in every case.
+T	Retreat gives B no lower payoff than Advance for B against Cooperate.
+F	Retreat gives B no lower payoff than Advance for B against Defect.
+F	Retreat gives B no lower payoff than Advance for B in every case.
+F	Retreat gives B no higher payoff than Advance for B against Cooperate.
+T	Retreat gives B no higher payoff than Advance for B against Defect.
+F	Retreat gives B no higher payoff than Advance for B in every case.
+T	Retreat is at least as profitable as Advance for B against Cooperate.
+F	Retreat is at least as profitable as Advance for B against Defect.
+F	Retreat is at least as profitable as Advance for B in every case.
+T	Retreat does at least as well off as Advance for B against Cooperate.
+F	Retreat does at least as well off as Advance for B against Defect.
+F	Retreat does at least as well off as Advance for B in every case.
+T	Retreat does no worse off than Advance for B against Cooperate.
+F	Retreat does no worse off than Advance for B against Defect.
+F	Retreat does no worse off than Advance for B in every case.
+T	B weakly prefers Retreat against Cooperate.
+F	B weakly prefers Retreat against Defect.
+F	B weakly prefers Retreat in every case.
+T	B weakly favors Retreat against Cooperate.
+F	B weakly favors Retreat against Defect.
+F	B weakly favors Retreat in every case.
+F	B does not weakly prefer Retreat against Cooperate.
+T	B does not weakly prefer Retreat against Defect.
+T	B does not weakly prefer Retreat in every case.
+F	B never weakly prefers Retreat against Cooperate.
+T	B never weakly prefers Retreat against Defect.
+F	B never weakly prefers Retreat in every case.
+F	Against Cooperate, Retreat is as good as Advance for B.
+F	Against Defect, Retreat is as good as Advance for B.
+F	Against Cooperate, Retreat is just as good as Advance for B.
+F	Against Defect, Retreat is just as good as Advance for B.
+F	Against Cooperate, Retreat is exactly as good as Advance for B.
+F	Against Defect, Retreat is exactly as good as Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	Cooperate is at least as good as Defect for A against Advance.
+F	Cooperate is at least as good as Defect for A against Retreat.
+F	Cooperate is at least as good as Defect for A in every case.
+F	Cooperate does at least as well as Defect for A against Advance.
+F	Cooperate does at least as well as Defect for A against Retreat.
+F	Cooperate does at least as well as Defect for A in every case.
+F	Cooperate is weakly better than Defect for A against Advance.
+F	Cooperate is weakly better than Defect for A against Retreat.
+F	Cooperate is weakly better than Defect for A in every case.
+T	Cooperate is weakly worse than Defect for A against Advance.
+T	Cooperate is weakly worse than Defect for A against Retreat.
+T	Cooperate is weakly worse than Defect for A in every case.
+F	Cooperate is no worse than Defect for A against Advance.
+F	Cooperate is no worse than Defect for A against Retreat.
+F	Cooperate is no worse than Defect for A in every case.
+T	Cooperate is no better than Defect for A against Advance.
+T	Cooperate is no better than Defect for A against Retreat.
+T	Cooperate is no better than Defect for A in every case.
+F	Cooperate fares no worse than Defect for A against Advance.
+F	Cooperate fares no worse than Defect for A against Retreat.
+F	Cooperate fares no worse than Defect for A in every case.
+F	Cooperate performs no worse than Defect for A against Advance.
+F	Cooperate performs no worse than Defect for A against Retreat.
+F	Cooperate performs no worse than Defect for A in every case.
+F	Cooperate would be no worse than Defect for A against Advance.
+F	Cooperate would be no worse than Defect for A against Retreat.
+F	Cooperate would be no worse than Defect for A in every case.
+T	Cooperate is not at least as good as Defect for A against Advance.
+T	Cooperate is not at least as good as Defect for A against Retreat.
+T	Cooperate is not at least as good as Defect for A in every case.
+T	Cooperate is never at least as good as Defect for A against Advance.
+T	Cooperate is never at least as good as Defect for A against Retreat.
+T	Cooperate is never at least as good as Defect for A in every case.
+T	Cooperate is not always at least as good as Defect for A against Advance.
+T	Cooperate is not always at least as good as Defect for A against Retreat.
+T	Cooperate is not always at least as good as Defect for A in every case.
+F	Cooperate is better than or as good as Defect for A against Advance.
+F	Cooperate is better than or as good as Defect for A against Retreat.
+F	Cooperate is better than or as good as Defect for A in every case.
+F	Cooperate gives A at least as much as Defect for A against Advance.
+F	Cooperate gives A at least as much as Defect for A against Retreat.
+F	Cooperate gives A at least as much as Defect for A in every case.
+F	Cooperate pays A no less than Defect for A against Advance.
+F	Cooperate pays A no less than Defect for A against Retreat.
+F	Cooperate pays A no less than Defect for A in every case.
+T	Cooperate gives A no more than Defect for A against Advance.
+T	Cooperate gives A no more than Defect for A against Retreat.
+T	Cooperate gives A no more than Defect for A in every case.
+F	Cooperate is weakly more profitable than Defect for A against Advance.
+F	Cooperate is weakly more profitable than Defect for A against Retreat.
+F	Cooperate is weakly more profitable than Defect for A in every case.
+T	Cooperate is weakly less profitable than Defect for A against Advance.
+T	Cooperate is weakly less profitable than Defect for A against Retreat.
+T	Cooperate is weakly less profitable than Defect for A in every case.
+F	Cooperate is no more costly than Defect for A against Advance.
+F	Cooperate is no more costly than Defect for A against Retreat.
+F	Cooperate is no more costly than Defect for A in every case.
+T	Cooperate is no less costly than Defect for A against Advance.
+T	Cooperate is no less costly than Defect for A against Retreat.
+T	Cooperate is no less costly than Defect for A in every case.
+F	Cooperate gives A no lower payoff than Defect for A against Advance.
+F	Cooperate gives A no lower payoff than Defect for A against Retreat.
+F	Cooperate gives A no lower payoff than Defect for A in every case.
+T	Cooperate gives A no higher payoff than Defect for A against Advance.
+T	Cooperate gives A no higher payoff than Defect for A against Retreat.
+T	Cooperate gives A no higher payoff than Defect for A in every case.
+F	Cooperate is at least as profitable as Defect for A against Advance.
+F	Cooperate is at least as profitable as Defect for A against Retreat.
+F	Cooperate is at least as profitable as Defect for A in every case.
+F	Cooperate does at least as well off as Defect for A against Advance.
+F	Cooperate does at least as well off as Defect for A against Retreat.
+F	Cooperate does at least as well off as Defect for A in every case.
+F	Cooperate does no worse off than Defect for A against Advance.
+F	Cooperate does no worse off than Defect for A against Retreat.
+F	Cooperate does no worse off than Defect for A in every case.
+F	A weakly prefers Cooperate against Advance.
+F	A weakly prefers Cooperate against Retreat.
+F	A weakly prefers Cooperate in every case.
+F	A weakly favors Cooperate against Advance.
+F	A weakly favors Cooperate against Retreat.
+F	A weakly favors Cooperate in every case.
+T	A does not weakly prefer Cooperate against Advance.
+T	A does not weakly prefer Cooperate against Retreat.
+T	A does not weakly prefer Cooperate in every case.
+T	A never weakly prefers Cooperate against Advance.
+T	A never weakly prefers Cooperate against Retreat.
+T	A never weakly prefers Cooperate in every case.
+F	Against Advance, Cooperate is as good as Defect for A.
+F	Against Retreat, Cooperate is as good as Defect for A.
+F	Against Advance, Cooperate is just as good as Defect for A.
+F	Against Retreat, Cooperate is just as good as Defect for A.
+F	Against Advance, Cooperate is exactly as good as Defect for A.
+F	Against Retreat, Cooperate is exactly as good as Defect for A.
+F	Against Advance, Cooperate does as well as Defect for A.
+F	Against Retreat, Cooperate does as well as Defect for A.
+F	Against Advance, Cooperate does just as well as Defect for A.
+F	Against Retreat, Cooperate does just as well as Defect for A.
+T	Defect is at least as good as Cooperate for A against Advance.
+T	Defect is at least as good as Cooperate for A against Retreat.
+T	Defect is at least as good as Cooperate for A in every case.
+T	Defect does at least as well as Cooperate for A against Advance.
+T	Defect does at least as well as Cooperate for A against Retreat.
+T	Defect does at least as well as Cooperate for A in every case.
+T	Defect is weakly better than Cooperate for A against Advance.
+T	Defect is weakly better than Cooperate for A against Retreat.
+T	Defect is weakly better than Cooperate for A in every case.
+F	Defect is weakly worse than Cooperate for A against Advance.
+F	Defect is weakly worse than Cooperate for A against Retreat.
+F	Defect is weakly worse than Cooperate for A in every case.
+T	Defect is no worse than Cooperate for A against Advance.
+T	Defect is no worse than Cooperate for A against Retreat.
+T	Defect is no worse than Cooperate for A in every case.
+F	Defect is no better than Cooperate for A against Advance.
+F	Defect is no better than Cooperate for A against Retreat.
+F	Defect is no better than Cooperate for A in every case.
+T	Defect fares no worse than Cooperate for A against Advance.
+T	Defect fares no worse than Cooperate for A against Retreat.
+T	Defect fares no worse than Cooperate for A in every case.
+T	Defect performs no worse than Cooperate for A against Advance.
+T	Defect performs no worse than Cooperate for A against Retreat.
+T	Defect performs no worse than Cooperate for A in every case.
+T	Defect would be no worse than Cooperate for A against Advance.
+T	Defect would be no worse than Cooperate for A against Retreat.
+T	Defect would be no worse than Cooperate for A in every case.
+F	Defect is not at least as good as Cooperate for A against Advance.
+F	Defect is not at least as good as Cooperate for A against Retreat.
+F	Defect is not at least as good as Cooperate for A in every case.
+F	Defect is never at least as good as Cooperate for A against Advance.
+F	Defect is never at least as good as Cooperate for A against Retreat.
+F	Defect is never at least as good as Cooperate for A in every case.
+F	Defect is not always at least as good as Cooperate for A against Advance.
+F	Defect is not always at least as good as Cooperate for A against Retreat.
+F	Defect is not always at least as good as Cooperate for A in every case.
+T	Defect is better than or as good as Cooperate for A against Advance.
+T	Defect is better than or as good as Cooperate for A against Retreat.
+T	Defect is better than or as good as Cooperate for A in every case.
+T	Defect gives A at least as much as Cooperate for A against Advance.
+T	Defect gives A at least as much as Cooperate for A against Retreat.
+T	Defect gives A at least as much as Cooperate for A in every case.
+T	Defect pays A no less than Cooperate for A against Advance.
+T	Defect pays A no less than Cooperate for A against Retreat.
+T	Defect pays A no less than Cooperate for A in every case.
+F	Defect gives A no more than Cooperate for A against Advance.
+F	Defect gives A no more than Cooperate for A against Retreat.
+F	Defect gives A no more than Cooperate for A in every case.
+T	Defect is weakly more profitable than Cooperate for A against Advance.
+T	Defect is weakly more profitable than Cooperate for A against Retreat.
+T	Defect is weakly more profitable than Cooperate for A in every case.
+F	Defect is weakly less profitable than Cooperate for A against Advance.
+F	Defect is weakly less profitable than Cooperate for A against Retreat.
+F	Defect is weakly less profitable than Cooperate for A in every case.
+T	Defect is no more costly than Cooperate for A against Advance.
+T	Defect is no more costly than Cooperate for A against Retreat.
+T	Defect is no more costly than Cooperate for A in every case.
+F	Defect is no less costly than Cooperate for A against Advance.
+F	Defect is no less costly than Cooperate for A against Retreat.
+F	Defect is no less costly than Cooperate for A in every case.
+T	Defect gives A no lower payoff than Cooperate for A against Advance.
+T	Defect gives A no lower payoff than Cooperate for A against Retreat.
+T	Defect gives A no lower payoff than Cooperate for A in every case.
+F	Defect gives A no higher payoff than Cooperate for A against Advance.
+F	Defect gives A no higher payoff than Cooperate for A against Retreat.
+F	Defect gives A no higher payoff than Cooperate for A in every case.
+T	Defect is at least as profitable as Cooperate for A against Advance.
+T	Defect is at least as profitable as Cooperate for A against Retreat.
+T	Defect is at least as profitable as Cooperate for A in every case.
+T	Defect does at least as well off as Cooperate for A against Advance.
+T	Defect does at least as well off as Cooperate for A against Retreat.
+T	Defect does at least as well off as Cooperate for A in every case.
+T	Defect does no worse off than Cooperate for A against Advance.
+T	Defect does no worse off than Cooperate for A against Retreat.
+T	Defect does no worse off than Cooperate for A in every case.
+T	A weakly prefers Defect against Advance.
+T	A weakly prefers Defect against Retreat.
+T	A weakly prefers Defect in every case.
+T	A weakly favors Defect against Advance.
+T	A weakly favors Defect against Retreat.
+T	A weakly favors Defect in every case.
+F	A does not weakly prefer Defect against Advance.
+F	A does not weakly prefer Defect against Retreat.
+F	A does not weakly prefer Defect in every case.
+F	A never weakly prefers Defect against Advance.
+F	A never weakly prefers Defect against Retreat.
+F	A never weakly prefers Defect in every case.
+F	Against Advance, Defect is as good as Cooperate for A.
+F	Against Retreat, Defect is as good as Cooperate for A.
+F	Against Advance, Defect is just as good as Cooperate for A.
+F	Against Retreat, Defect is just as good as Cooperate for A.
+F	Against Advance, Defect is exactly as good as Cooperate for A.
+F	Against Retreat, Defect is exactly as good as Cooperate for A.
+F	Against Advance, Defect does as well as Cooperate for A.
+F	Against Retreat, Defect does as well as Cooperate for A.
+F	Against Advance, Defect does just as well as Cooperate for A.
+F	Against Retreat, Defect does just as well as Cooperate for A.
+T	Advance is at least as good as Retreat for B against Cooperate.
+F	Advance is at least as good as Retreat for B against Defect.
+F	Advance is at least as good as Retreat for B in every case.
+T	Advance does at least as well as Retreat for B against Cooperate.
+F	Advance does at least as well as Retreat for B against Defect.
+F	Advance does at least as well as Retreat for B in every case.
+T	Advance is weakly better than Retreat for B against Cooperate.
+F	Advance is weakly better than Retreat for B against Defect.
+F	Advance is weakly better than Retreat for B in every case.
+F	Advance is weakly worse than Retreat for B against Cooperate.
+T	Advance is weakly worse than Retreat for B against Defect.
+F	Advance is weakly worse than Retreat for B in every case.
+T	Advance is no worse than Retreat for B against Cooperate.
+F	Advance is no worse than Retreat for B against Defect.
+F	Advance is no worse than Retreat for B in every case.
+F	Advance is no better than Retreat for B against Cooperate.
+T	Advance is no better than Retreat for B against Defect.
+F	Advance is no better than Retreat for B in every case.
+T	Advance fares no worse than Retreat for B against Cooperate.
+F	Advance fares no worse than Retreat for B against Defect.
+F	Advance fares no worse than Retreat for B in every case.
+T	Advance performs no worse than Retreat for B against Cooperate.
+F	Advance performs no worse than Retreat for B against Defect.
+F	Advance performs no worse than Retreat for B in every case.
+T	Advance would be no worse than Retreat for B against Cooperate.
+F	Advance would be no worse than Retreat for B against Defect.
+F	Advance would be no worse than Retreat for B in every case.
+F	Advance is not at least as good as Retreat for B against Cooperate.
+T	Advance is not at least as good as Retreat for B against Defect.
+T	Advance is not at least as good as Retreat for B in every case.
+F	Advance is never at least as good as Retreat for B against Cooperate.
+T	Advance is never at least as good as Retreat for B against Defect.
+F	Advance is never at least as good as Retreat for B in every case.
+F	Advance is not always at least as good as Retreat for B against Cooperate.
+T	Advance is not always at least as good as Retreat for B against Defect.
+T	Advance is not always at least as good as Retreat for B in every case.
+T	Advance is better than or as good as Retreat for B against Cooperate.
+F	Advance is better than or as good as Retreat for B against Defect.
+F	Advance is better than or as good as Retreat for B in every case.
+T	Advance gives B at least as much as Retreat for B against Cooperate.
+F	Advance gives B at least as much as Retreat for B against Defect.
+F	Advance gives B at least as much as Retreat for B in every case.
+T	Advance pays B no less than Retreat for B against Cooperate.
+F	Advance pays B no less than Retreat for B against Defect.
+F	Advance pays B no less than Retreat for B in every case.
+F	Advance gives B no more than Retreat for B against Cooperate.
+T	Advance gives B no more than Retreat for B against Defect.
+F	Advance gives B no more than Retreat for B in every case.
+T	Advance is weakly more profitable than Retreat for B against Cooperate.
+F	Advance is weakly more profitable than Retreat for B against Defect.
+F	Advance is weakly more profitable than Retreat for B in every case.
+F	Advance is weakly less profitable than Retreat for B against Cooperate.
+T	Advance is weakly less profitable than Retreat for B against Defect.
+F	Advance is weakly less profitable than Retreat for B in every case.
+T	Advance is no more costly than Retreat for B against Cooperate.
+F	Advance is no more costly than Retreat for B against Defect.
+F	Advance is no more costly than Retreat for B in every case.
+F	Advance is no less costly than Retreat for B against Cooperate.
+T	Advance is no less costly than Retreat for B against Defect.
+F	Advance is no less costly than Retreat for B in every case.
+T	Advance gives B no lower payoff than Retreat for B against Cooperate.
+F	Advance gives B no lower payoff than Retreat for B against Defect.
+F	Advance gives B no lower payoff than Retreat for B in every case.
+F	Advance gives B no higher payoff than Retreat for B against Cooperate.
+T	Advance gives B no higher payoff than Retreat for B against Defect.
+F	Advance gives B no higher payoff than Retreat for B in every case.
+T	Advance is at least as profitable as Retreat for B against Cooperate.
+F	Advance is at least as profitable as Retreat for B against Defect.
+F	Advance is at least as profitable as Retreat for B in every case.
+T	Advance does at least as well off as Retreat for B against Cooperate.
+F	Advance does at least as well off as Retreat for B against Defect.
+F	Advance does at least as well off as Retreat for B in every case.
+T	Advance does no worse off than Retreat for B against Cooperate.
+F	Advance does no worse off than Retreat for B against Defect.
+F	Advance does no worse off than Retreat for B in every case.
+T	B weakly prefers Advance against Cooperate.
+F	B weakly prefers Advance against Defect.
+F	B weakly prefers Advance in every case.
+T	B weakly favors Advance against Cooperate.
+F	B weakly favors Advance against Defect.
+F	B weakly favors Advance in every case.
+F	B does not weakly prefer Advance against Cooperate.
+T	B does not weakly prefer Advance against Defect.
+T	B does not weakly prefer Advance in every case.
+F	B never weakly prefers Advance against Cooperate.
+T	B never weakly prefers Advance against Defect.
+F	B never weakly prefers Advance in every case.
+F	Against Cooperate, Advance is as good as Retreat for B.
+F	Against Defect, Advance is as good as Retreat for B.
+F	Against Cooperate, Advance is just as good as Retreat for B.
+F	Against Defect, Advance is just as good as Retreat for B.
+F	Against Cooperate, Advance is exactly as good as Retreat for B.
+F	Against Defect, Advance is exactly as good as Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+F	Retreat is at least as good as Advance for B against Cooperate.
+T	Retreat is at least as good as Advance for B against Defect.
+F	Retreat is at least as good as Advance for B in every case.
+F	Retreat does at least as well as Advance for B against Cooperate.
+T	Retreat does at least as well as Advance for B against Defect.
+F	Retreat does at least as well as Advance for B in every case.
+F	Retreat is weakly better than Advance for B against Cooperate.
+T	Retreat is weakly better than Advance for B against Defect.
+F	Retreat is weakly better than Advance for B in every case.
+T	Retreat is weakly worse than Advance for B against Cooperate.
+F	Retreat is weakly worse than Advance for B against Defect.
+F	Retreat is weakly worse than Advance for B in every case.
+F	Retreat is no worse than Advance for B against Cooperate.
+T	Retreat is no worse than Advance for B against Defect.
+F	Retreat is no worse than Advance for B in every case.
+T	Retreat is no better than Advance for B against Cooperate.
+F	Retreat is no better than Advance for B against Defect.
+F	Retreat is no better than Advance for B in every case.
+F	Retreat fares no worse than Advance for B against Cooperate.
+T	Retreat fares no worse than Advance for B against Defect.
+F	Retreat fares no worse than Advance for B in every case.
+F	Retreat performs no worse than Advance for B against Cooperate.
+T	Retreat performs no worse than Advance for B against Defect.
+F	Retreat performs no worse than Advance for B in every case.
+F	Retreat would be no worse than Advance for B against Cooperate.
+T	Retreat would be no worse than Advance for B against Defect.
+F	Retreat would be no worse than Advance for B in every case.
+T	Retreat is not at least as good as Advance for B against Cooperate.
+F	Retreat is not at least as good as Advance for B against Defect.
+T	Retreat is not at least as good as Advance for B in every case.
+T	Retreat is never at least as good as Advance for B against Cooperate.
+F	Retreat is never at least as good as Advance for B against Defect.
+F	Retreat is never at least as good as Advance for B in every case.
+T	Retreat is not always at least as good as Advance for B against Cooperate.
+F	Retreat is not always at least as good as Advance for B against Defect.
+T	Retreat is not always at least as good as Advance for B in every case.
+F	Retreat is better than or as good as Advance for B against Cooperate.
+T	Retreat is better than or as good as Advance for B against Defect.
+F	Retreat is better than or as good as Advance for B in every case.
+F	Retreat gives B at least as much as Advance for B against Cooperate.
+T	Retreat gives B at least as much as Advance for B against Defect.
+F	Retreat gives B at least as much as Advance for B in every case.
+F	Retreat pays B no less than Advance for B against Cooperate.
+T	Retreat pays B no less than Advance for B against Defect.
+F	Retreat pays B no less than Advance for B in every case.
+T	Retreat gives B no more than Advance for B against Cooperate.
+F	Retreat gives B no more than Advance for B against Defect.
+F	Retreat gives B no more than Advance for B in every case.
+F	Retreat is weakly more profitable than Advance for B against Cooperate.
+T	Retreat is weakly more profitable than Advance for B against Defect.
+F	Retreat is weakly more profitable than Advance for B in every case.
+T	Retreat is weakly less profitable than Advance for B against Cooperate.
+F	Retreat is weakly less profitable than Advance for B against Defect.
+F	Retreat is weakly less profitable than Advance for B in every case.
+F	Retreat is no more costly than Advance for B against Cooperate.
+T	Retreat is no more costly than Advance for B against Defect.
+F	Retreat is no more costly than Advance for B in every case.
+T	Retreat is no less costly than Advance for B against Cooperate.
+F	Retreat is no less costly than Advance for B against Defect.
+F	Retreat is no less costly than Advance for B in every case.
+F	Retreat gives B no lower payoff than Advance for B against Cooperate.
+T	Retreat gives B no lower payoff than Advance for B against Defect.
+F	Retreat gives B no lower payoff than Advance for B in every case.
+T	Retreat gives B no higher payoff than Advance for B against Cooperate.
+F	Retreat gives B no higher payoff than Advance for B against Defect.
+F	Retreat gives B no higher payoff than Advance for B in every case.
+F	Retreat is at least as profitable as Advance for B against Cooperate.
+T	Retreat is at least as profitable as Advance for B against Defect.
+F	Retreat is at least as profitable as Advance for B in every case.
+F	Retreat does at least as well off as Advance for B against Cooperate.
+T	Retreat does at least as well off as Advance for B against Defect.
+F	Retreat does at least as well off as Advance for B in every case.
+F	Retreat does no worse off than Advance for B against Cooperate.
+T	Retreat does no worse off than Advance for B against Defect.
+F	Retreat does no worse off than Advance for B in every case.
+F	B weakly prefers Retreat against Cooperate.
+T	B weakly prefers Retreat against Defect.
+F	B weakly prefers Retreat in every case.
+F	B weakly favors Retreat against Cooperate.
+T	B weakly favors Retreat against Defect.
+F	B weakly favors Retreat in every case.
+T	B does not weakly prefer Retreat against Cooperate.
+F	B does not weakly prefer Retreat against Defect.
+T	B does not weakly prefer Retreat in every case.
+T	B never weakly prefers Retreat against Cooperate.
+F	B never weakly prefers Retreat against Defect.
+F	B never weakly prefers Retreat in every case.
+F	Against Cooperate, Retreat is as good as Advance for B.
+F	Against Defect, Retreat is as good as Advance for B.
+F	Against Cooperate, Retreat is just as good as Advance for B.
+F	Against Defect, Retreat is just as good as Advance for B.
+F	Against Cooperate, Retreat is exactly as good as Advance for B.
+F	Against Defect, Retreat is exactly as good as Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+@ G 1,0,1,0,-3,1,1,-1
+T	Cooperate is at least as good as Defect for A against Advance.
+T	Cooperate is at least as good as Defect for A against Retreat.
+T	Cooperate is at least as good as Defect for A in every case.
+T	Cooperate does at least as well as Defect for A against Advance.
+T	Cooperate does at least as well as Defect for A against Retreat.
+T	Cooperate does at least as well as Defect for A in every case.
+T	Cooperate is weakly better than Defect for A against Advance.
+T	Cooperate is weakly better than Defect for A against Retreat.
+T	Cooperate is weakly better than Defect for A in every case.
+T	Cooperate is weakly worse than Defect for A against Advance.
+T	Cooperate is weakly worse than Defect for A against Retreat.
+T	Cooperate is weakly worse than Defect for A in every case.
+T	Cooperate is no worse than Defect for A against Advance.
+T	Cooperate is no worse than Defect for A against Retreat.
+T	Cooperate is no worse than Defect for A in every case.
+T	Cooperate is no better than Defect for A against Advance.
+T	Cooperate is no better than Defect for A against Retreat.
+T	Cooperate is no better than Defect for A in every case.
+T	Cooperate fares no worse than Defect for A against Advance.
+T	Cooperate fares no worse than Defect for A against Retreat.
+T	Cooperate fares no worse than Defect for A in every case.
+T	Cooperate performs no worse than Defect for A against Advance.
+T	Cooperate performs no worse than Defect for A against Retreat.
+T	Cooperate performs no worse than Defect for A in every case.
+T	Cooperate would be no worse than Defect for A against Advance.
+T	Cooperate would be no worse than Defect for A against Retreat.
+T	Cooperate would be no worse than Defect for A in every case.
+F	Cooperate is not at least as good as Defect for A against Advance.
+F	Cooperate is not at least as good as Defect for A against Retreat.
+F	Cooperate is not at least as good as Defect for A in every case.
+F	Cooperate is never at least as good as Defect for A against Advance.
+F	Cooperate is never at least as good as Defect for A against Retreat.
+F	Cooperate is never at least as good as Defect for A in every case.
+F	Cooperate is not always at least as good as Defect for A against Advance.
+F	Cooperate is not always at least as good as Defect for A against Retreat.
+F	Cooperate is not always at least as good as Defect for A in every case.
+T	Cooperate is better than or as good as Defect for A against Advance.
+T	Cooperate is better than or as good as Defect for A against Retreat.
+T	Cooperate is better than or as good as Defect for A in every case.
+T	Cooperate gives A at least as much as Defect for A against Advance.
+T	Cooperate gives A at least as much as Defect for A against Retreat.
+T	Cooperate gives A at least as much as Defect for A in every case.
+T	Cooperate pays A no less than Defect for A against Advance.
+T	Cooperate pays A no less than Defect for A against Retreat.
+T	Cooperate pays A no less than Defect for A in every case.
+T	Cooperate gives A no more than Defect for A against Advance.
+T	Cooperate gives A no more than Defect for A against Retreat.
+T	Cooperate gives A no more than Defect for A in every case.
+T	Cooperate is weakly more profitable than Defect for A against Advance.
+T	Cooperate is weakly more profitable than Defect for A against Retreat.
+T	Cooperate is weakly more profitable than Defect for A in every case.
+T	Cooperate is weakly less profitable than Defect for A against Advance.
+T	Cooperate is weakly less profitable than Defect for A against Retreat.
+T	Cooperate is weakly less profitable than Defect for A in every case.
+T	Cooperate is no more costly than Defect for A against Advance.
+T	Cooperate is no more costly than Defect for A against Retreat.
+T	Cooperate is no more costly than Defect for A in every case.
+T	Cooperate is no less costly than Defect for A against Advance.
+T	Cooperate is no less costly than Defect for A against Retreat.
+T	Cooperate is no less costly than Defect for A in every case.
+T	Cooperate gives A no lower payoff than Defect for A against Advance.
+T	Cooperate gives A no lower payoff than Defect for A against Retreat.
+T	Cooperate gives A no lower payoff than Defect for A in every case.
+T	Cooperate gives A no higher payoff than Defect for A against Advance.
+T	Cooperate gives A no higher payoff than Defect for A against Retreat.
+T	Cooperate gives A no higher payoff than Defect for A in every case.
+T	Cooperate is at least as profitable as Defect for A against Advance.
+T	Cooperate is at least as profitable as Defect for A against Retreat.
+T	Cooperate is at least as profitable as Defect for A in every case.
+T	Cooperate does at least as well off as Defect for A against Advance.
+T	Cooperate does at least as well off as Defect for A against Retreat.
+T	Cooperate does at least as well off as Defect for A in every case.
+T	Cooperate does no worse off than Defect for A against Advance.
+T	Cooperate does no worse off than Defect for A against Retreat.
+T	Cooperate does no worse off than Defect for A in every case.
+T	A weakly prefers Cooperate against Advance.
+T	A weakly prefers Cooperate against Retreat.
+T	A weakly prefers Cooperate in every case.
+T	A weakly favors Cooperate against Advance.
+T	A weakly favors Cooperate against Retreat.
+T	A weakly favors Cooperate in every case.
+F	A does not weakly prefer Cooperate against Advance.
+F	A does not weakly prefer Cooperate against Retreat.
+F	A does not weakly prefer Cooperate in every case.
+F	A never weakly prefers Cooperate against Advance.
+F	A never weakly prefers Cooperate against Retreat.
+F	A never weakly prefers Cooperate in every case.
+T	Against Advance, Cooperate is as good as Defect for A.
+T	Against Retreat, Cooperate is as good as Defect for A.
+T	Against Advance, Cooperate is just as good as Defect for A.
+T	Against Retreat, Cooperate is just as good as Defect for A.
+T	Against Advance, Cooperate is exactly as good as Defect for A.
+T	Against Retreat, Cooperate is exactly as good as Defect for A.
+T	Against Advance, Cooperate does as well as Defect for A.
+T	Against Retreat, Cooperate does as well as Defect for A.
+T	Against Advance, Cooperate does just as well as Defect for A.
+T	Against Retreat, Cooperate does just as well as Defect for A.
+T	Defect is at least as good as Cooperate for A against Advance.
+T	Defect is at least as good as Cooperate for A against Retreat.
+T	Defect is at least as good as Cooperate for A in every case.
+T	Defect does at least as well as Cooperate for A against Advance.
+T	Defect does at least as well as Cooperate for A against Retreat.
+T	Defect does at least as well as Cooperate for A in every case.
+T	Defect is weakly better than Cooperate for A against Advance.
+T	Defect is weakly better than Cooperate for A against Retreat.
+T	Defect is weakly better than Cooperate for A in every case.
+T	Defect is weakly worse than Cooperate for A against Advance.
+T	Defect is weakly worse than Cooperate for A against Retreat.
+T	Defect is weakly worse than Cooperate for A in every case.
+T	Defect is no worse than Cooperate for A against Advance.
+T	Defect is no worse than Cooperate for A against Retreat.
+T	Defect is no worse than Cooperate for A in every case.
+T	Defect is no better than Cooperate for A against Advance.
+T	Defect is no better than Cooperate for A against Retreat.
+T	Defect is no better than Cooperate for A in every case.
+T	Defect fares no worse than Cooperate for A against Advance.
+T	Defect fares no worse than Cooperate for A against Retreat.
+T	Defect fares no worse than Cooperate for A in every case.
+T	Defect performs no worse than Cooperate for A against Advance.
+T	Defect performs no worse than Cooperate for A against Retreat.
+T	Defect performs no worse than Cooperate for A in every case.
+T	Defect would be no worse than Cooperate for A against Advance.
+T	Defect would be no worse than Cooperate for A against Retreat.
+T	Defect would be no worse than Cooperate for A in every case.
+F	Defect is not at least as good as Cooperate for A against Advance.
+F	Defect is not at least as good as Cooperate for A against Retreat.
+F	Defect is not at least as good as Cooperate for A in every case.
+F	Defect is never at least as good as Cooperate for A against Advance.
+F	Defect is never at least as good as Cooperate for A against Retreat.
+F	Defect is never at least as good as Cooperate for A in every case.
+F	Defect is not always at least as good as Cooperate for A against Advance.
+F	Defect is not always at least as good as Cooperate for A against Retreat.
+F	Defect is not always at least as good as Cooperate for A in every case.
+T	Defect is better than or as good as Cooperate for A against Advance.
+T	Defect is better than or as good as Cooperate for A against Retreat.
+T	Defect is better than or as good as Cooperate for A in every case.
+T	Defect gives A at least as much as Cooperate for A against Advance.
+T	Defect gives A at least as much as Cooperate for A against Retreat.
+T	Defect gives A at least as much as Cooperate for A in every case.
+T	Defect pays A no less than Cooperate for A against Advance.
+T	Defect pays A no less than Cooperate for A against Retreat.
+T	Defect pays A no less than Cooperate for A in every case.
+T	Defect gives A no more than Cooperate for A against Advance.
+T	Defect gives A no more than Cooperate for A against Retreat.
+T	Defect gives A no more than Cooperate for A in every case.
+T	Defect is weakly more profitable than Cooperate for A against Advance.
+T	Defect is weakly more profitable than Cooperate for A against Retreat.
+T	Defect is weakly more profitable than Cooperate for A in every case.
+T	Defect is weakly less profitable than Cooperate for A against Advance.
+T	Defect is weakly less profitable than Cooperate for A against Retreat.
+T	Defect is weakly less profitable than Cooperate for A in every case.
+T	Defect is no more costly than Cooperate for A against Advance.
+T	Defect is no more costly than Cooperate for A against Retreat.
+T	Defect is no more costly than Cooperate for A in every case.
+T	Defect is no less costly than Cooperate for A against Advance.
+T	Defect is no less costly than Cooperate for A against Retreat.
+T	Defect is no less costly than Cooperate for A in every case.
+T	Defect gives A no lower payoff than Cooperate for A against Advance.
+T	Defect gives A no lower payoff than Cooperate for A against Retreat.
+T	Defect gives A no lower payoff than Cooperate for A in every case.
+T	Defect gives A no higher payoff than Cooperate for A against Advance.
+T	Defect gives A no higher payoff than Cooperate for A against Retreat.
+T	Defect gives A no higher payoff than Cooperate for A in every case.
+T	Defect is at least as profitable as Cooperate for A against Advance.
+T	Defect is at least as profitable as Cooperate for A against Retreat.
+T	Defect is at least as profitable as Cooperate for A in every case.
+T	Defect does at least as well off as Cooperate for A against Advance.
+T	Defect does at least as well off as Cooperate for A against Retreat.
+T	Defect does at least as well off as Cooperate for A in every case.
+T	Defect does no worse off than Cooperate for A against Advance.
+T	Defect does no worse off than Cooperate for A against Retreat.
+T	Defect does no worse off than Cooperate for A in every case.
+T	A weakly prefers Defect against Advance.
+T	A weakly prefers Defect against Retreat.
+T	A weakly prefers Defect in every case.
+T	A weakly favors Defect against Advance.
+T	A weakly favors Defect against Retreat.
+T	A weakly favors Defect in every case.
+F	A does not weakly prefer Defect against Advance.
+F	A does not weakly prefer Defect against Retreat.
+F	A does not weakly prefer Defect in every case.
+F	A never weakly prefers Defect against Advance.
+F	A never weakly prefers Defect against Retreat.
+F	A never weakly prefers Defect in every case.
+T	Against Advance, Defect is as good as Cooperate for A.
+T	Against Retreat, Defect is as good as Cooperate for A.
+T	Against Advance, Defect is just as good as Cooperate for A.
+T	Against Retreat, Defect is just as good as Cooperate for A.
+T	Against Advance, Defect is exactly as good as Cooperate for A.
+T	Against Retreat, Defect is exactly as good as Cooperate for A.
+T	Against Advance, Defect does as well as Cooperate for A.
+T	Against Retreat, Defect does as well as Cooperate for A.
+T	Against Advance, Defect does just as well as Cooperate for A.
+T	Against Retreat, Defect does just as well as Cooperate for A.
+F	Advance is at least as good as Retreat for B against Cooperate.
+T	Advance is at least as good as Retreat for B against Defect.
+F	Advance is at least as good as Retreat for B in every case.
+F	Advance does at least as well as Retreat for B against Cooperate.
+T	Advance does at least as well as Retreat for B against Defect.
+F	Advance does at least as well as Retreat for B in every case.
+F	Advance is weakly better than Retreat for B against Cooperate.
+T	Advance is weakly better than Retreat for B against Defect.
+F	Advance is weakly better than Retreat for B in every case.
+T	Advance is weakly worse than Retreat for B against Cooperate.
+F	Advance is weakly worse than Retreat for B against Defect.
+F	Advance is weakly worse than Retreat for B in every case.
+F	Advance is no worse than Retreat for B against Cooperate.
+T	Advance is no worse than Retreat for B against Defect.
+F	Advance is no worse than Retreat for B in every case.
+T	Advance is no better than Retreat for B against Cooperate.
+F	Advance is no better than Retreat for B against Defect.
+F	Advance is no better than Retreat for B in every case.
+F	Advance fares no worse than Retreat for B against Cooperate.
+T	Advance fares no worse than Retreat for B against Defect.
+F	Advance fares no worse than Retreat for B in every case.
+F	Advance performs no worse than Retreat for B against Cooperate.
+T	Advance performs no worse than Retreat for B against Defect.
+F	Advance performs no worse than Retreat for B in every case.
+F	Advance would be no worse than Retreat for B against Cooperate.
+T	Advance would be no worse than Retreat for B against Defect.
+F	Advance would be no worse than Retreat for B in every case.
+T	Advance is not at least as good as Retreat for B against Cooperate.
+F	Advance is not at least as good as Retreat for B against Defect.
+T	Advance is not at least as good as Retreat for B in every case.
+T	Advance is never at least as good as Retreat for B against Cooperate.
+F	Advance is never at least as good as Retreat for B against Defect.
+F	Advance is never at least as good as Retreat for B in every case.
+T	Advance is not always at least as good as Retreat for B against Cooperate.
+F	Advance is not always at least as good as Retreat for B against Defect.
+T	Advance is not always at least as good as Retreat for B in every case.
+F	Advance is better than or as good as Retreat for B against Cooperate.
+T	Advance is better than or as good as Retreat for B against Defect.
+F	Advance is better than or as good as Retreat for B in every case.
+F	Advance gives B at least as much as Retreat for B against Cooperate.
+T	Advance gives B at least as much as Retreat for B against Defect.
+F	Advance gives B at least as much as Retreat for B in every case.
+F	Advance pays B no less than Retreat for B against Cooperate.
+T	Advance pays B no less than Retreat for B against Defect.
+F	Advance pays B no less than Retreat for B in every case.
+T	Advance gives B no more than Retreat for B against Cooperate.
+F	Advance gives B no more than Retreat for B against Defect.
+F	Advance gives B no more than Retreat for B in every case.
+F	Advance is weakly more profitable than Retreat for B against Cooperate.
+T	Advance is weakly more profitable than Retreat for B against Defect.
+F	Advance is weakly more profitable than Retreat for B in every case.
+T	Advance is weakly less profitable than Retreat for B against Cooperate.
+F	Advance is weakly less profitable than Retreat for B against Defect.
+F	Advance is weakly less profitable than Retreat for B in every case.
+F	Advance is no more costly than Retreat for B against Cooperate.
+T	Advance is no more costly than Retreat for B against Defect.
+F	Advance is no more costly than Retreat for B in every case.
+T	Advance is no less costly than Retreat for B against Cooperate.
+F	Advance is no less costly than Retreat for B against Defect.
+F	Advance is no less costly than Retreat for B in every case.
+F	Advance gives B no lower payoff than Retreat for B against Cooperate.
+T	Advance gives B no lower payoff than Retreat for B against Defect.
+F	Advance gives B no lower payoff than Retreat for B in every case.
+T	Advance gives B no higher payoff than Retreat for B against Cooperate.
+F	Advance gives B no higher payoff than Retreat for B against Defect.
+F	Advance gives B no higher payoff than Retreat for B in every case.
+F	Advance is at least as profitable as Retreat for B against Cooperate.
+T	Advance is at least as profitable as Retreat for B against Defect.
+F	Advance is at least as profitable as Retreat for B in every case.
+F	Advance does at least as well off as Retreat for B against Cooperate.
+T	Advance does at least as well off as Retreat for B against Defect.
+F	Advance does at least as well off as Retreat for B in every case.
+F	Advance does no worse off than Retreat for B against Cooperate.
+T	Advance does no worse off than Retreat for B against Defect.
+F	Advance does no worse off than Retreat for B in every case.
+F	B weakly prefers Advance against Cooperate.
+T	B weakly prefers Advance against Defect.
+F	B weakly prefers Advance in every case.
+F	B weakly favors Advance against Cooperate.
+T	B weakly favors Advance against Defect.
+F	B weakly favors Advance in every case.
+T	B does not weakly prefer Advance against Cooperate.
+F	B does not weakly prefer Advance against Defect.
+T	B does not weakly prefer Advance in every case.
+T	B never weakly prefers Advance against Cooperate.
+F	B never weakly prefers Advance against Defect.
+F	B never weakly prefers Advance in every case.
+F	Against Cooperate, Advance is as good as Retreat for B.
+F	Against Defect, Advance is as good as Retreat for B.
+F	Against Cooperate, Advance is just as good as Retreat for B.
+F	Against Defect, Advance is just as good as Retreat for B.
+F	Against Cooperate, Advance is exactly as good as Retreat for B.
+F	Against Defect, Advance is exactly as good as Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+T	Retreat is at least as good as Advance for B against Cooperate.
+F	Retreat is at least as good as Advance for B against Defect.
+F	Retreat is at least as good as Advance for B in every case.
+T	Retreat does at least as well as Advance for B against Cooperate.
+F	Retreat does at least as well as Advance for B against Defect.
+F	Retreat does at least as well as Advance for B in every case.
+T	Retreat is weakly better than Advance for B against Cooperate.
+F	Retreat is weakly better than Advance for B against Defect.
+F	Retreat is weakly better than Advance for B in every case.
+F	Retreat is weakly worse than Advance for B against Cooperate.
+T	Retreat is weakly worse than Advance for B against Defect.
+F	Retreat is weakly worse than Advance for B in every case.
+T	Retreat is no worse than Advance for B against Cooperate.
+F	Retreat is no worse than Advance for B against Defect.
+F	Retreat is no worse than Advance for B in every case.
+F	Retreat is no better than Advance for B against Cooperate.
+T	Retreat is no better than Advance for B against Defect.
+F	Retreat is no better than Advance for B in every case.
+T	Retreat fares no worse than Advance for B against Cooperate.
+F	Retreat fares no worse than Advance for B against Defect.
+F	Retreat fares no worse than Advance for B in every case.
+T	Retreat performs no worse than Advance for B against Cooperate.
+F	Retreat performs no worse than Advance for B against Defect.
+F	Retreat performs no worse than Advance for B in every case.
+T	Retreat would be no worse than Advance for B against Cooperate.
+F	Retreat would be no worse than Advance for B against Defect.
+F	Retreat would be no worse than Advance for B in every case.
+F	Retreat is not at least as good as Advance for B against Cooperate.
+T	Retreat is not at least as good as Advance for B against Defect.
+T	Retreat is not at least as good as Advance for B in every case.
+F	Retreat is never at least as good as Advance for B against Cooperate.
+T	Retreat is never at least as good as Advance for B against Defect.
+F	Retreat is never at least as good as Advance for B in every case.
+F	Retreat is not always at least as good as Advance for B against Cooperate.
+T	Retreat is not always at least as good as Advance for B against Defect.
+T	Retreat is not always at least as good as Advance for B in every case.
+T	Retreat is better than or as good as Advance for B against Cooperate.
+F	Retreat is better than or as good as Advance for B against Defect.
+F	Retreat is better than or as good as Advance for B in every case.
+T	Retreat gives B at least as much as Advance for B against Cooperate.
+F	Retreat gives B at least as much as Advance for B against Defect.
+F	Retreat gives B at least as much as Advance for B in every case.
+T	Retreat pays B no less than Advance for B against Cooperate.
+F	Retreat pays B no less than Advance for B against Defect.
+F	Retreat pays B no less than Advance for B in every case.
+F	Retreat gives B no more than Advance for B against Cooperate.
+T	Retreat gives B no more than Advance for B against Defect.
+F	Retreat gives B no more than Advance for B in every case.
+T	Retreat is weakly more profitable than Advance for B against Cooperate.
+F	Retreat is weakly more profitable than Advance for B against Defect.
+F	Retreat is weakly more profitable than Advance for B in every case.
+F	Retreat is weakly less profitable than Advance for B against Cooperate.
+T	Retreat is weakly less profitable than Advance for B against Defect.
+F	Retreat is weakly less profitable than Advance for B in every case.
+T	Retreat is no more costly than Advance for B against Cooperate.
+F	Retreat is no more costly than Advance for B against Defect.
+F	Retreat is no more costly than Advance for B in every case.
+F	Retreat is no less costly than Advance for B against Cooperate.
+T	Retreat is no less costly than Advance for B against Defect.
+F	Retreat is no less costly than Advance for B in every case.
+T	Retreat gives B no lower payoff than Advance for B against Cooperate.
+F	Retreat gives B no lower payoff than Advance for B against Defect.
+F	Retreat gives B no lower payoff than Advance for B in every case.
+F	Retreat gives B no higher payoff than Advance for B against Cooperate.
+T	Retreat gives B no higher payoff than Advance for B against Defect.
+F	Retreat gives B no higher payoff than Advance for B in every case.
+T	Retreat is at least as profitable as Advance for B against Cooperate.
+F	Retreat is at least as profitable as Advance for B against Defect.
+F	Retreat is at least as profitable as Advance for B in every case.
+T	Retreat does at least as well off as Advance for B against Cooperate.
+F	Retreat does at least as well off as Advance for B against Defect.
+F	Retreat does at least as well off as Advance for B in every case.
+T	Retreat does no worse off than Advance for B against Cooperate.
+F	Retreat does no worse off than Advance for B against Defect.
+F	Retreat does no worse off than Advance for B in every case.
+T	B weakly prefers Retreat against Cooperate.
+F	B weakly prefers Retreat against Defect.
+F	B weakly prefers Retreat in every case.
+T	B weakly favors Retreat against Cooperate.
+F	B weakly favors Retreat against Defect.
+F	B weakly favors Retreat in every case.
+F	B does not weakly prefer Retreat against Cooperate.
+T	B does not weakly prefer Retreat against Defect.
+T	B does not weakly prefer Retreat in every case.
+F	B never weakly prefers Retreat against Cooperate.
+T	B never weakly prefers Retreat against Defect.
+F	B never weakly prefers Retreat in every case.
+F	Against Cooperate, Retreat is as good as Advance for B.
+F	Against Defect, Retreat is as good as Advance for B.
+F	Against Cooperate, Retreat is just as good as Advance for B.
+F	Against Defect, Retreat is just as good as Advance for B.
+F	Against Cooperate, Retreat is exactly as good as Advance for B.
+F	Against Defect, Retreat is exactly as good as Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+
+# Matrix-derived W regression family: ties, wins, losses; opponent mixes, recipients, pronouns, interposed frames and ellipses.
+@ G 2,1,2,0,1,0,0,1
+T	Cooperate, against Advance, is no worse than Defect for A.
+T	A weakly prefers Cooperate against Advance.
+F	A does not weakly prefer Cooperate against Advance.
+T	Cooperate against Advance: it is no worse than Defect for A.
+T	Against Advance, Cooperate does as well as Defect for A.
+T	Against Advance, Cooperate does just as well as Defect for A.
+T	Cooperate gives A at least as much as Defect against Advance.
+T	Cooperate gives B at least as much as Defect against Advance.
+T	Cooperate, against Retreat, is no worse than Defect for A.
+T	A weakly prefers Cooperate against Retreat.
+F	A does not weakly prefer Cooperate against Retreat.
+T	Cooperate against Retreat: it is no worse than Defect for A.
+F	Against Retreat, Cooperate does as well as Defect for A.
+F	Against Retreat, Cooperate does just as well as Defect for A.
+T	Cooperate gives A at least as much as Defect against Retreat.
+F	Cooperate gives B at least as much as Defect against Retreat.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.25.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.25.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.25.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.5.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.5.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.5.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.75.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.75.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.75.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 1.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 1.
+T	A weakly prefers Cooperate when B plays Advance with probability 1.
+T	Cooperate is no worse than Defect for A against Advance and against Retreat.
+F	Cooperate is no worse for A against Advance, and Defect against Retreat.
+T	Defect, against Advance, is no worse than Cooperate for A.
+T	A weakly prefers Defect against Advance.
+F	A does not weakly prefer Defect against Advance.
+T	Defect against Advance: it is no worse than Cooperate for A.
+T	Against Advance, Defect does as well as Cooperate for A.
+T	Against Advance, Defect does just as well as Cooperate for A.
+T	Defect gives A at least as much as Cooperate against Advance.
+F	Defect gives B at least as much as Cooperate against Advance.
+F	Defect, against Retreat, is no worse than Cooperate for A.
+F	A weakly prefers Defect against Retreat.
+T	A does not weakly prefer Defect against Retreat.
+F	Defect against Retreat: it is no worse than Cooperate for A.
+F	Against Retreat, Defect does as well as Cooperate for A.
+F	Against Retreat, Defect does just as well as Cooperate for A.
+F	Defect gives A at least as much as Cooperate against Retreat.
+T	Defect gives B at least as much as Cooperate against Retreat.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.
+F	A weakly prefers Defect when B plays Advance with probability 0.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.25.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.25.
+F	A weakly prefers Defect when B plays Advance with probability 0.25.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.5.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.5.
+F	A weakly prefers Defect when B plays Advance with probability 0.5.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.75.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.75.
+F	A weakly prefers Defect when B plays Advance with probability 0.75.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 1.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 1.
+T	A weakly prefers Defect when B plays Advance with probability 1.
+F	Defect is no worse than Cooperate for A against Advance and against Retreat.
+T	Defect is no worse for A against Advance, and Cooperate against Retreat.
+T	Advance, against Cooperate, is no worse than Retreat for B.
+T	B weakly prefers Advance against Cooperate.
+F	B does not weakly prefer Advance against Cooperate.
+T	Advance against Cooperate: it is no worse than Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+T	Advance gives B at least as much as Retreat against Cooperate.
+T	Advance gives A at least as much as Retreat against Cooperate.
+F	Advance, against Defect, is no worse than Retreat for B.
+F	B weakly prefers Advance against Defect.
+T	B does not weakly prefer Advance against Defect.
+F	Advance against Defect: it is no worse than Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+F	Advance gives B at least as much as Retreat against Defect.
+T	Advance gives A at least as much as Retreat against Defect.
+F	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.
+T	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.
+F	B weakly prefers Advance when A plays Cooperate with probability 0.
+F	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.25.
+T	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.25.
+F	B weakly prefers Advance when A plays Cooperate with probability 0.25.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.5.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.5.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.5.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.75.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.75.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.75.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 1.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 1.
+T	B weakly prefers Advance when A plays Cooperate with probability 1.
+F	Advance is no worse than Retreat for B against Cooperate and against Defect.
+T	Advance is no worse for B against Cooperate, and Retreat against Defect.
+F	Retreat, against Cooperate, is no worse than Advance for B.
+F	B weakly prefers Retreat against Cooperate.
+T	B does not weakly prefer Retreat against Cooperate.
+F	Retreat against Cooperate: it is no worse than Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+F	Retreat gives B at least as much as Advance against Cooperate.
+F	Retreat gives A at least as much as Advance against Cooperate.
+T	Retreat, against Defect, is no worse than Advance for B.
+T	B weakly prefers Retreat against Defect.
+F	B does not weakly prefer Retreat against Defect.
+T	Retreat against Defect: it is no worse than Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+T	Retreat gives B at least as much as Advance against Defect.
+F	Retreat gives A at least as much as Advance against Defect.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.25.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.25.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.25.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.5.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.5.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.5.
+F	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.75.
+T	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.75.
+F	B weakly prefers Retreat when A plays Cooperate with probability 0.75.
+F	Retreat is no worse than Advance for B when A plays Cooperate with probability 1.
+T	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 1.
+F	B weakly prefers Retreat when A plays Cooperate with probability 1.
+F	Retreat is no worse than Advance for B against Cooperate and against Defect.
+F	Retreat is no worse for B against Cooperate, and Advance against Defect.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	Cooperate, against Advance, is no worse than Defect for A.
+T	A weakly prefers Cooperate against Advance.
+F	A does not weakly prefer Cooperate against Advance.
+T	Cooperate against Advance: it is no worse than Defect for A.
+F	Against Advance, Cooperate does as well as Defect for A.
+F	Against Advance, Cooperate does just as well as Defect for A.
+T	Cooperate gives A at least as much as Defect against Advance.
+F	Cooperate gives B at least as much as Defect against Advance.
+F	Cooperate, against Retreat, is no worse than Defect for A.
+F	A weakly prefers Cooperate against Retreat.
+T	A does not weakly prefer Cooperate against Retreat.
+F	Cooperate against Retreat: it is no worse than Defect for A.
+F	Against Retreat, Cooperate does as well as Defect for A.
+F	Against Retreat, Cooperate does just as well as Defect for A.
+F	Cooperate gives A at least as much as Defect against Retreat.
+T	Cooperate gives B at least as much as Defect against Retreat.
+F	Cooperate is no worse than Defect for A when B plays Advance with probability 0.
+T	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.
+F	A weakly prefers Cooperate when B plays Advance with probability 0.
+F	Cooperate is no worse than Defect for A when B plays Advance with probability 0.25.
+T	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.25.
+F	A weakly prefers Cooperate when B plays Advance with probability 0.25.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.5.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.5.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.5.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.75.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.75.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.75.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 1.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 1.
+T	A weakly prefers Cooperate when B plays Advance with probability 1.
+F	Cooperate is no worse than Defect for A against Advance and against Retreat.
+T	Cooperate is no worse for A against Advance, and Defect against Retreat.
+F	Defect, against Advance, is no worse than Cooperate for A.
+F	A weakly prefers Defect against Advance.
+T	A does not weakly prefer Defect against Advance.
+F	Defect against Advance: it is no worse than Cooperate for A.
+F	Against Advance, Defect does as well as Cooperate for A.
+F	Against Advance, Defect does just as well as Cooperate for A.
+F	Defect gives A at least as much as Cooperate against Advance.
+T	Defect gives B at least as much as Cooperate against Advance.
+T	Defect, against Retreat, is no worse than Cooperate for A.
+T	A weakly prefers Defect against Retreat.
+F	A does not weakly prefer Defect against Retreat.
+T	Defect against Retreat: it is no worse than Cooperate for A.
+F	Against Retreat, Defect does as well as Cooperate for A.
+F	Against Retreat, Defect does just as well as Cooperate for A.
+T	Defect gives A at least as much as Cooperate against Retreat.
+F	Defect gives B at least as much as Cooperate against Retreat.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.
+T	A weakly prefers Defect when B plays Advance with probability 0.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.25.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.25.
+T	A weakly prefers Defect when B plays Advance with probability 0.25.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.5.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.5.
+F	A weakly prefers Defect when B plays Advance with probability 0.5.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.75.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.75.
+F	A weakly prefers Defect when B plays Advance with probability 0.75.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 1.
+T	Defect is not at least as good as Cooperate for A when B plays Advance with probability 1.
+F	A weakly prefers Defect when B plays Advance with probability 1.
+F	Defect is no worse than Cooperate for A against Advance and against Retreat.
+F	Defect is no worse for A against Advance, and Cooperate against Retreat.
+F	Advance, against Cooperate, is no worse than Retreat for B.
+F	B weakly prefers Advance against Cooperate.
+T	B does not weakly prefer Advance against Cooperate.
+F	Advance against Cooperate: it is no worse than Retreat for B.
+F	Against Cooperate, Advance does as well as Retreat for B.
+F	Against Cooperate, Advance does just as well as Retreat for B.
+F	Advance gives B at least as much as Retreat against Cooperate.
+T	Advance gives A at least as much as Retreat against Cooperate.
+T	Advance, against Defect, is no worse than Retreat for B.
+T	B weakly prefers Advance against Defect.
+F	B does not weakly prefer Advance against Defect.
+T	Advance against Defect: it is no worse than Retreat for B.
+F	Against Defect, Advance does as well as Retreat for B.
+F	Against Defect, Advance does just as well as Retreat for B.
+T	Advance gives B at least as much as Retreat against Defect.
+F	Advance gives A at least as much as Retreat against Defect.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.25.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.25.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.25.
+F	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.5.
+T	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.5.
+F	B weakly prefers Advance when A plays Cooperate with probability 0.5.
+F	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.75.
+T	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.75.
+F	B weakly prefers Advance when A plays Cooperate with probability 0.75.
+F	Advance is no worse than Retreat for B when A plays Cooperate with probability 1.
+T	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 1.
+F	B weakly prefers Advance when A plays Cooperate with probability 1.
+F	Advance is no worse than Retreat for B against Cooperate and against Defect.
+F	Advance is no worse for B against Cooperate, and Retreat against Defect.
+T	Retreat, against Cooperate, is no worse than Advance for B.
+T	B weakly prefers Retreat against Cooperate.
+F	B does not weakly prefer Retreat against Cooperate.
+T	Retreat against Cooperate: it is no worse than Advance for B.
+F	Against Cooperate, Retreat does as well as Advance for B.
+F	Against Cooperate, Retreat does just as well as Advance for B.
+T	Retreat gives B at least as much as Advance against Cooperate.
+F	Retreat gives A at least as much as Advance against Cooperate.
+F	Retreat, against Defect, is no worse than Advance for B.
+F	B weakly prefers Retreat against Defect.
+T	B does not weakly prefer Retreat against Defect.
+F	Retreat against Defect: it is no worse than Advance for B.
+F	Against Defect, Retreat does as well as Advance for B.
+F	Against Defect, Retreat does just as well as Advance for B.
+F	Retreat gives B at least as much as Advance against Defect.
+T	Retreat gives A at least as much as Advance against Defect.
+F	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.
+T	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.
+F	B weakly prefers Retreat when A plays Cooperate with probability 0.
+F	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.25.
+T	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.25.
+F	B weakly prefers Retreat when A plays Cooperate with probability 0.25.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.5.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.5.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.5.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.75.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.75.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.75.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 1.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 1.
+T	B weakly prefers Retreat when A plays Cooperate with probability 1.
+F	Retreat is no worse than Advance for B against Cooperate and against Defect.
+T	Retreat is no worse for B against Cooperate, and Advance against Defect.
+@ G 1,0,1,0,0,0,0,0
+T	Cooperate, against Advance, is no worse than Defect for A.
+T	A weakly prefers Cooperate against Advance.
+F	A does not weakly prefer Cooperate against Advance.
+T	Cooperate against Advance: it is no worse than Defect for A.
+T	Against Advance, Cooperate does as well as Defect for A.
+T	Against Advance, Cooperate does just as well as Defect for A.
+T	Cooperate gives A at least as much as Defect against Advance.
+T	Cooperate gives B at least as much as Defect against Advance.
+T	Cooperate, against Retreat, is no worse than Defect for A.
+T	A weakly prefers Cooperate against Retreat.
+F	A does not weakly prefer Cooperate against Retreat.
+T	Cooperate against Retreat: it is no worse than Defect for A.
+T	Against Retreat, Cooperate does as well as Defect for A.
+T	Against Retreat, Cooperate does just as well as Defect for A.
+T	Cooperate gives A at least as much as Defect against Retreat.
+T	Cooperate gives B at least as much as Defect against Retreat.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.25.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.25.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.25.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.5.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.5.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.5.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.75.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.75.
+T	A weakly prefers Cooperate when B plays Advance with probability 0.75.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 1.
+F	Cooperate is not at least as good as Defect for A when B plays Advance with probability 1.
+T	A weakly prefers Cooperate when B plays Advance with probability 1.
+T	Cooperate is no worse than Defect for A against Advance and against Retreat.
+T	Cooperate is no worse for A against Advance, and Defect against Retreat.
+T	Defect, against Advance, is no worse than Cooperate for A.
+T	A weakly prefers Defect against Advance.
+F	A does not weakly prefer Defect against Advance.
+T	Defect against Advance: it is no worse than Cooperate for A.
+T	Against Advance, Defect does as well as Cooperate for A.
+T	Against Advance, Defect does just as well as Cooperate for A.
+T	Defect gives A at least as much as Cooperate against Advance.
+T	Defect gives B at least as much as Cooperate against Advance.
+T	Defect, against Retreat, is no worse than Cooperate for A.
+T	A weakly prefers Defect against Retreat.
+F	A does not weakly prefer Defect against Retreat.
+T	Defect against Retreat: it is no worse than Cooperate for A.
+T	Against Retreat, Defect does as well as Cooperate for A.
+T	Against Retreat, Defect does just as well as Cooperate for A.
+T	Defect gives A at least as much as Cooperate against Retreat.
+T	Defect gives B at least as much as Cooperate against Retreat.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.
+T	A weakly prefers Defect when B plays Advance with probability 0.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.25.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.25.
+T	A weakly prefers Defect when B plays Advance with probability 0.25.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.5.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.5.
+T	A weakly prefers Defect when B plays Advance with probability 0.5.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.75.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.75.
+T	A weakly prefers Defect when B plays Advance with probability 0.75.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 1.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 1.
+T	A weakly prefers Defect when B plays Advance with probability 1.
+T	Defect is no worse than Cooperate for A against Advance and against Retreat.
+T	Defect is no worse for A against Advance, and Cooperate against Retreat.
+T	Advance, against Cooperate, is no worse than Retreat for B.
+T	B weakly prefers Advance against Cooperate.
+F	B does not weakly prefer Advance against Cooperate.
+T	Advance against Cooperate: it is no worse than Retreat for B.
+T	Against Cooperate, Advance does as well as Retreat for B.
+T	Against Cooperate, Advance does just as well as Retreat for B.
+T	Advance gives B at least as much as Retreat against Cooperate.
+T	Advance gives A at least as much as Retreat against Cooperate.
+T	Advance, against Defect, is no worse than Retreat for B.
+T	B weakly prefers Advance against Defect.
+F	B does not weakly prefer Advance against Defect.
+T	Advance against Defect: it is no worse than Retreat for B.
+T	Against Defect, Advance does as well as Retreat for B.
+T	Against Defect, Advance does just as well as Retreat for B.
+T	Advance gives B at least as much as Retreat against Defect.
+T	Advance gives A at least as much as Retreat against Defect.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.25.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.25.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.25.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.5.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.5.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.5.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 0.75.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 0.75.
+T	B weakly prefers Advance when A plays Cooperate with probability 0.75.
+T	Advance is no worse than Retreat for B when A plays Cooperate with probability 1.
+F	Advance is not at least as good as Retreat for B when A plays Cooperate with probability 1.
+T	B weakly prefers Advance when A plays Cooperate with probability 1.
+T	Advance is no worse than Retreat for B against Cooperate and against Defect.
+T	Advance is no worse for B against Cooperate, and Retreat against Defect.
+T	Retreat, against Cooperate, is no worse than Advance for B.
+T	B weakly prefers Retreat against Cooperate.
+F	B does not weakly prefer Retreat against Cooperate.
+T	Retreat against Cooperate: it is no worse than Advance for B.
+T	Against Cooperate, Retreat does as well as Advance for B.
+T	Against Cooperate, Retreat does just as well as Advance for B.
+T	Retreat gives B at least as much as Advance against Cooperate.
+F	Retreat gives A at least as much as Advance against Cooperate.
+T	Retreat, against Defect, is no worse than Advance for B.
+T	B weakly prefers Retreat against Defect.
+F	B does not weakly prefer Retreat against Defect.
+T	Retreat against Defect: it is no worse than Advance for B.
+T	Against Defect, Retreat does as well as Advance for B.
+T	Against Defect, Retreat does just as well as Advance for B.
+T	Retreat gives B at least as much as Advance against Defect.
+F	Retreat gives A at least as much as Advance against Defect.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.25.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.25.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.25.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.5.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.5.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.5.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 0.75.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 0.75.
+T	B weakly prefers Retreat when A plays Cooperate with probability 0.75.
+T	Retreat is no worse than Advance for B when A plays Cooperate with probability 1.
+F	Retreat is not at least as good as Advance for B when A plays Cooperate with probability 1.
+T	B weakly prefers Retreat when A plays Cooperate with probability 1.
+T	Retreat is no worse than Advance for B against Cooperate and against Defect.
+T	Retreat is no worse for B against Cooperate, and Advance against Defect.
+
+# Hand-worked regression controls: strict comparisons stay strict; malformed recipient frames remain rejected.
+@ G 2,1,2,0,1,0,0,1
+F	Defect is strictly better than Cooperate for A against Advance.
+F	Defect against Advance: it is strictly better than Cooperate for A.
+F	Defect gives B at least as much as Cooperate against Defect.
+F	Cooperate gives B at least as much as Defect when A plays Cooperate.
+F	Advance gives A at least as much as Retreat against Advance.
+F	Retreat gives A at least as much as Advance when B plays Retreat.
+T	Cooperate gives B at least as much as Defect against Advance.
+F	Cooperate gives B at least as much as Defect against Retreat.
+F	Defect is better than Cooperate for A when B plays Advance with probability 0.25.
+T	Defect is not better than Cooperate for A when B plays Advance with probability 0.25.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 1/4.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 1/4
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.25
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 1.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 1.
+T	Defect against Advance: it is no worse than Cooperate for A.
+F	Defect against Retreat: it is no worse than Cooperate for A.
+F	Defect is no worse for A against Advance and against Retreat.
+T	Cooperate is no worse for A against Advance and against Retreat.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 0.5.
+F	Defect is no worse than Cooperate for A when B plays Advance with probability 0.5.
+F	Cooperate is no worse than Defect for A when B plays Advance with probability 0.25.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 0.25.
+T	Cooperate is not at least as good as Defect for A when B plays Advance with probability 0.25.
+F	Defect is not at least as good as Cooperate for A when B plays Advance with probability 0.25.
+T	Cooperate is no worse than Defect for A when B plays Advance with probability 1/3.
+T	Defect is no worse than Cooperate for A when B plays Advance with probability 1/3.
+T	Cooperate against Advance: it is no worse than Defect for A, and Defect against Retreat.
+F	Defect against Advance: it is no worse than Cooperate for A, and Cooperate against Retreat.
+
+# W19: both columns tie, so a weak preference holds even without a frame; its denial is false.
+@ G 1,0,1,0,0,0,0,0
+T	A weakly prefers Cooperate.
+T	A weakly prefers Defect.
+F	A does not weakly prefer Cooperate.
+F	A never weakly prefers Defect.
+T	Cooperate is no worse than Defect for A.
+F	Cooperate is not at least as good as Defect for A.
+T	B weakly prefers Advance.
+F	B does not weakly prefer Advance.
+F	B never weakly prefers Retreat.
+T	Retreat is no worse than Advance for B.
+# Unframed claims may hold at the one tying column; denials need not hold at each column.
+@ G 2,1,2,0,1,0,0,1
+T	A weakly prefers Defect.
+T	A does not weakly prefer Defect.
+F	A never weakly prefers Defect.

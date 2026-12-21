@@ -1,0 +1,3013 @@
+# A is indifferent in every cell; B prefers Advance at each row: two nonstrict pure equilibria.
+@ G 0,0,0,0,1,-2,3,1
+T	No pure equilibrium is strict.
+T	No pure equilibrium here is strict.
+T	No pure equilibrium gives A more than 0.
+T	No pure equilibrium is unique.
+F	It is not true that no pure equilibrium is strict.
+F	Some pure equilibrium is strict.
+F	A pure equilibrium is strict.
+T	It is not true that a pure equilibrium is strict.
+F	There is no pure equilibrium.
+F	No pure equilibrium exists.
+F	No pure equilibrium exists here.
+F	No pure-strategy Nash equilibrium exists in this game.
+F	No pure equilibrium is available.
+F	A game without a pure equilibrium.
+T	No pure equilibrium is absent.
+# Defect/Retreat is the only equilibrium, and both deviations strictly lose.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	No pure equilibrium is strict.
+F	No pure equilibrium here is strict.
+T	Some pure equilibrium is strict.
+T	A pure equilibrium is strict.
+T	It is not true that no pure equilibrium is strict.
+F	It is not true that a pure equilibrium is strict.
+F	No pure equilibrium is unique.
+T	A pure equilibrium is unique.
+T	Every pure equilibrium is strict.
+# Matching pennies: no pure equilibrium; universal strictness vacuously true.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	No pure equilibrium exists.
+T	No pure equilibrium is strict.
+F	Some pure equilibrium is strict.
+F	A pure equilibrium is strict.
+F	It is not true that no pure equilibrium is strict.
+T	Every pure equilibrium is strict.
+
+# Coordination has two strict pure equilibria; all are strict, none nonstrict.
+@ G 2,0,0,1,2,0,0,1
+F	No pure equilibrium is strict.
+T	No pure equilibrium is unique.
+T	Some pure equilibrium is strict.
+T	Every pure equilibrium is strict.
+F	It is not true that every pure equilibrium is strict.
+F	Every pure equilibrium is not strict.
+T	Some pure equilibrium is not unique.
+T	It is not true that a pure equilibrium is unique.
+F	No pure equilibrium exists.
+# One strict pure corner and one nonstrict one: a denied universal is existential, not all-not.
+@ G 1,0,0,0,1,0,0,1
+F	No pure equilibrium is strict.
+T	A pure equilibrium is strict.
+F	Every pure equilibrium is strict.
+T	It is not true that every pure equilibrium is strict.
+F	Every pure equilibrium is not strict.
+T	Some pure equilibrium is not strict.
+F	No pure equilibrium is not strict.
+T	It is not true that no pure equilibrium is strict.
+F	It is not true that some pure equilibrium is strict.
+T	No pure equilibrium is unique.
+# Negative predicate and existential polarity must not collapse into existence.
+@ G 0,0,0,0,1,-2,3,1
+F	No pure equilibrium is not strict.
+T	Every pure equilibrium is not strict.
+T	Some pure equilibrium is not strict.
+T	It is not true that every pure equilibrium is strict.
+F	It is not true that some pure equilibrium is not strict.
+T	Some pure equilibrium exists.
+F	Some pure equilibrium is absent.
+
+# Two nonstrict pure corners at (Cooperate,Advance) and (Defect,Advance), A=0, B=1/3.
+@ G 0,0,0,0,1,-2,3,1
+T	No pure equilibrium remains strict.
+T	No pure equilibrium is a strict equilibrium.
+T	No pure equilibrium gives A more than 0.
+F	No pure equilibrium gives A more than -1.
+T	No pure equilibrium pays B more than 3.
+F	No pure equilibrium pays B more than 2.
+T	Every pure equilibrium pays A 0.
+F	Every pure equilibrium pays A 1.
+T	Some pure equilibrium pays B 3.
+F	Some pure equilibrium pays B 2.
+F	No pure equilibrium is present.
+F	No pure equilibrium can be found.
+F	No pure equilibrium can exist.
+T	No pure equilibrium remains absent.
+F	A pure equilibrium exists in this game? No.
+T	There is a pure equilibrium.
+# One strict corner Defect/Retreat: A=1, B=-5.
+@ G 5,-8,8,1,-6,-9,-8,-5
+F	No pure equilibrium remains strict.
+F	No pure equilibrium is a strict equilibrium.
+F	No pure equilibrium pays A 1.
+T	No pure equilibrium pays A 0.
+T	Every pure equilibrium pays B -5.
+F	Every pure equilibrium pays B -6.
+T	Some pure equilibrium pays A 1.
+F	Some pure equilibrium pays A 0.
+
+# Quantified equilibrium payoff predicates: corner payoffs are derived independently from integer cell regrets.
+@ G 0,0,0,0,1,-2,3,1
+T	No pure equilibrium pays A -6.
+F	It is not true that no pure equilibrium pays A -6.
+T	No pure equilibrium gives A -6.
+F	It is not true that no pure equilibrium gives A -6.
+F	No pure equilibrium pays A more than -6.
+T	It is not true that no pure equilibrium pays A more than -6.
+F	No pure equilibrium gives A more than -6.
+T	It is not true that no pure equilibrium gives A more than -6.
+T	No pure equilibrium pays A less than -6.
+F	It is not true that no pure equilibrium pays A less than -6.
+T	No pure equilibrium gives A less than -6.
+F	It is not true that no pure equilibrium gives A less than -6.
+F	No pure equilibrium pays A at least -6.
+T	It is not true that no pure equilibrium pays A at least -6.
+F	No pure equilibrium gives A at least -6.
+T	It is not true that no pure equilibrium gives A at least -6.
+T	No pure equilibrium pays A at most -6.
+F	It is not true that no pure equilibrium pays A at most -6.
+T	No pure equilibrium gives A at most -6.
+F	It is not true that no pure equilibrium gives A at most -6.
+T	No pure equilibrium pays A -1.
+F	It is not true that no pure equilibrium pays A -1.
+T	No pure equilibrium gives A -1.
+F	It is not true that no pure equilibrium gives A -1.
+F	No pure equilibrium pays A more than -1.
+T	It is not true that no pure equilibrium pays A more than -1.
+F	No pure equilibrium gives A more than -1.
+T	It is not true that no pure equilibrium gives A more than -1.
+T	No pure equilibrium pays A less than -1.
+F	It is not true that no pure equilibrium pays A less than -1.
+T	No pure equilibrium gives A less than -1.
+F	It is not true that no pure equilibrium gives A less than -1.
+F	No pure equilibrium pays A at least -1.
+T	It is not true that no pure equilibrium pays A at least -1.
+F	No pure equilibrium gives A at least -1.
+T	It is not true that no pure equilibrium gives A at least -1.
+T	No pure equilibrium pays A at most -1.
+F	It is not true that no pure equilibrium pays A at most -1.
+T	No pure equilibrium gives A at most -1.
+F	It is not true that no pure equilibrium gives A at most -1.
+F	No pure equilibrium pays A 0.
+T	It is not true that no pure equilibrium pays A 0.
+F	No pure equilibrium gives A 0.
+T	It is not true that no pure equilibrium gives A 0.
+T	No pure equilibrium pays A more than 0.
+F	It is not true that no pure equilibrium pays A more than 0.
+T	No pure equilibrium gives A more than 0.
+F	It is not true that no pure equilibrium gives A more than 0.
+T	No pure equilibrium pays A less than 0.
+F	It is not true that no pure equilibrium pays A less than 0.
+T	No pure equilibrium gives A less than 0.
+F	It is not true that no pure equilibrium gives A less than 0.
+F	No pure equilibrium pays A at least 0.
+T	It is not true that no pure equilibrium pays A at least 0.
+F	No pure equilibrium gives A at least 0.
+T	It is not true that no pure equilibrium gives A at least 0.
+F	No pure equilibrium pays A at most 0.
+T	It is not true that no pure equilibrium pays A at most 0.
+F	No pure equilibrium gives A at most 0.
+T	It is not true that no pure equilibrium gives A at most 0.
+T	No pure equilibrium pays A 1.
+F	It is not true that no pure equilibrium pays A 1.
+T	No pure equilibrium gives A 1.
+F	It is not true that no pure equilibrium gives A 1.
+T	No pure equilibrium pays A more than 1.
+F	It is not true that no pure equilibrium pays A more than 1.
+T	No pure equilibrium gives A more than 1.
+F	It is not true that no pure equilibrium gives A more than 1.
+F	No pure equilibrium pays A less than 1.
+T	It is not true that no pure equilibrium pays A less than 1.
+F	No pure equilibrium gives A less than 1.
+T	It is not true that no pure equilibrium gives A less than 1.
+T	No pure equilibrium pays A at least 1.
+F	It is not true that no pure equilibrium pays A at least 1.
+T	No pure equilibrium gives A at least 1.
+F	It is not true that no pure equilibrium gives A at least 1.
+F	No pure equilibrium pays A at most 1.
+T	It is not true that no pure equilibrium pays A at most 1.
+F	No pure equilibrium gives A at most 1.
+T	It is not true that no pure equilibrium gives A at most 1.
+T	No pure equilibrium pays A 2.
+F	It is not true that no pure equilibrium pays A 2.
+T	No pure equilibrium gives A 2.
+F	It is not true that no pure equilibrium gives A 2.
+T	No pure equilibrium pays A more than 2.
+F	It is not true that no pure equilibrium pays A more than 2.
+T	No pure equilibrium gives A more than 2.
+F	It is not true that no pure equilibrium gives A more than 2.
+F	No pure equilibrium pays A less than 2.
+T	It is not true that no pure equilibrium pays A less than 2.
+F	No pure equilibrium gives A less than 2.
+T	It is not true that no pure equilibrium gives A less than 2.
+T	No pure equilibrium pays A at least 2.
+F	It is not true that no pure equilibrium pays A at least 2.
+T	No pure equilibrium gives A at least 2.
+F	It is not true that no pure equilibrium gives A at least 2.
+F	No pure equilibrium pays A at most 2.
+T	It is not true that no pure equilibrium pays A at most 2.
+F	No pure equilibrium gives A at most 2.
+T	It is not true that no pure equilibrium gives A at most 2.
+T	No pure equilibrium pays A 3.
+F	It is not true that no pure equilibrium pays A 3.
+T	No pure equilibrium gives A 3.
+F	It is not true that no pure equilibrium gives A 3.
+T	No pure equilibrium pays A more than 3.
+F	It is not true that no pure equilibrium pays A more than 3.
+T	No pure equilibrium gives A more than 3.
+F	It is not true that no pure equilibrium gives A more than 3.
+F	No pure equilibrium pays A less than 3.
+T	It is not true that no pure equilibrium pays A less than 3.
+F	No pure equilibrium gives A less than 3.
+T	It is not true that no pure equilibrium gives A less than 3.
+T	No pure equilibrium pays A at least 3.
+F	It is not true that no pure equilibrium pays A at least 3.
+T	No pure equilibrium gives A at least 3.
+F	It is not true that no pure equilibrium gives A at least 3.
+F	No pure equilibrium pays A at most 3.
+T	It is not true that no pure equilibrium pays A at most 3.
+F	No pure equilibrium gives A at most 3.
+T	It is not true that no pure equilibrium gives A at most 3.
+T	No pure equilibrium pays B -6.
+F	It is not true that no pure equilibrium pays B -6.
+T	No pure equilibrium gives B -6.
+F	It is not true that no pure equilibrium gives B -6.
+F	No pure equilibrium pays B more than -6.
+T	It is not true that no pure equilibrium pays B more than -6.
+F	No pure equilibrium gives B more than -6.
+T	It is not true that no pure equilibrium gives B more than -6.
+T	No pure equilibrium pays B less than -6.
+F	It is not true that no pure equilibrium pays B less than -6.
+T	No pure equilibrium gives B less than -6.
+F	It is not true that no pure equilibrium gives B less than -6.
+F	No pure equilibrium pays B at least -6.
+T	It is not true that no pure equilibrium pays B at least -6.
+F	No pure equilibrium gives B at least -6.
+T	It is not true that no pure equilibrium gives B at least -6.
+T	No pure equilibrium pays B at most -6.
+F	It is not true that no pure equilibrium pays B at most -6.
+T	No pure equilibrium gives B at most -6.
+F	It is not true that no pure equilibrium gives B at most -6.
+T	No pure equilibrium pays B -1.
+F	It is not true that no pure equilibrium pays B -1.
+T	No pure equilibrium gives B -1.
+F	It is not true that no pure equilibrium gives B -1.
+F	No pure equilibrium pays B more than -1.
+T	It is not true that no pure equilibrium pays B more than -1.
+F	No pure equilibrium gives B more than -1.
+T	It is not true that no pure equilibrium gives B more than -1.
+T	No pure equilibrium pays B less than -1.
+F	It is not true that no pure equilibrium pays B less than -1.
+T	No pure equilibrium gives B less than -1.
+F	It is not true that no pure equilibrium gives B less than -1.
+F	No pure equilibrium pays B at least -1.
+T	It is not true that no pure equilibrium pays B at least -1.
+F	No pure equilibrium gives B at least -1.
+T	It is not true that no pure equilibrium gives B at least -1.
+T	No pure equilibrium pays B at most -1.
+F	It is not true that no pure equilibrium pays B at most -1.
+T	No pure equilibrium gives B at most -1.
+F	It is not true that no pure equilibrium gives B at most -1.
+T	No pure equilibrium pays B 0.
+F	It is not true that no pure equilibrium pays B 0.
+T	No pure equilibrium gives B 0.
+F	It is not true that no pure equilibrium gives B 0.
+F	No pure equilibrium pays B more than 0.
+T	It is not true that no pure equilibrium pays B more than 0.
+F	No pure equilibrium gives B more than 0.
+T	It is not true that no pure equilibrium gives B more than 0.
+T	No pure equilibrium pays B less than 0.
+F	It is not true that no pure equilibrium pays B less than 0.
+T	No pure equilibrium gives B less than 0.
+F	It is not true that no pure equilibrium gives B less than 0.
+F	No pure equilibrium pays B at least 0.
+T	It is not true that no pure equilibrium pays B at least 0.
+F	No pure equilibrium gives B at least 0.
+T	It is not true that no pure equilibrium gives B at least 0.
+T	No pure equilibrium pays B at most 0.
+F	It is not true that no pure equilibrium pays B at most 0.
+T	No pure equilibrium gives B at most 0.
+F	It is not true that no pure equilibrium gives B at most 0.
+F	No pure equilibrium pays B 1.
+T	It is not true that no pure equilibrium pays B 1.
+F	No pure equilibrium gives B 1.
+T	It is not true that no pure equilibrium gives B 1.
+F	No pure equilibrium pays B more than 1.
+T	It is not true that no pure equilibrium pays B more than 1.
+F	No pure equilibrium gives B more than 1.
+T	It is not true that no pure equilibrium gives B more than 1.
+T	No pure equilibrium pays B less than 1.
+F	It is not true that no pure equilibrium pays B less than 1.
+T	No pure equilibrium gives B less than 1.
+F	It is not true that no pure equilibrium gives B less than 1.
+F	No pure equilibrium pays B at least 1.
+T	It is not true that no pure equilibrium pays B at least 1.
+F	No pure equilibrium gives B at least 1.
+T	It is not true that no pure equilibrium gives B at least 1.
+F	No pure equilibrium pays B at most 1.
+T	It is not true that no pure equilibrium pays B at most 1.
+F	No pure equilibrium gives B at most 1.
+T	It is not true that no pure equilibrium gives B at most 1.
+T	No pure equilibrium pays B 2.
+F	It is not true that no pure equilibrium pays B 2.
+T	No pure equilibrium gives B 2.
+F	It is not true that no pure equilibrium gives B 2.
+F	No pure equilibrium pays B more than 2.
+T	It is not true that no pure equilibrium pays B more than 2.
+F	No pure equilibrium gives B more than 2.
+T	It is not true that no pure equilibrium gives B more than 2.
+F	No pure equilibrium pays B less than 2.
+T	It is not true that no pure equilibrium pays B less than 2.
+F	No pure equilibrium gives B less than 2.
+T	It is not true that no pure equilibrium gives B less than 2.
+F	No pure equilibrium pays B at least 2.
+T	It is not true that no pure equilibrium pays B at least 2.
+F	No pure equilibrium gives B at least 2.
+T	It is not true that no pure equilibrium gives B at least 2.
+F	No pure equilibrium pays B at most 2.
+T	It is not true that no pure equilibrium pays B at most 2.
+F	No pure equilibrium gives B at most 2.
+T	It is not true that no pure equilibrium gives B at most 2.
+F	No pure equilibrium pays B 3.
+T	It is not true that no pure equilibrium pays B 3.
+F	No pure equilibrium gives B 3.
+T	It is not true that no pure equilibrium gives B 3.
+T	No pure equilibrium pays B more than 3.
+F	It is not true that no pure equilibrium pays B more than 3.
+T	No pure equilibrium gives B more than 3.
+F	It is not true that no pure equilibrium gives B more than 3.
+F	No pure equilibrium pays B less than 3.
+T	It is not true that no pure equilibrium pays B less than 3.
+F	No pure equilibrium gives B less than 3.
+T	It is not true that no pure equilibrium gives B less than 3.
+F	No pure equilibrium pays B at least 3.
+T	It is not true that no pure equilibrium pays B at least 3.
+F	No pure equilibrium gives B at least 3.
+T	It is not true that no pure equilibrium gives B at least 3.
+F	No pure equilibrium pays B at most 3.
+T	It is not true that no pure equilibrium pays B at most 3.
+F	No pure equilibrium gives B at most 3.
+T	It is not true that no pure equilibrium gives B at most 3.
+F	Some pure equilibrium pays A -6.
+T	It is not true that some pure equilibrium pays A -6.
+F	Some pure equilibrium gives A -6.
+T	It is not true that some pure equilibrium gives A -6.
+T	Some pure equilibrium pays A more than -6.
+F	It is not true that some pure equilibrium pays A more than -6.
+T	Some pure equilibrium gives A more than -6.
+F	It is not true that some pure equilibrium gives A more than -6.
+F	Some pure equilibrium pays A less than -6.
+T	It is not true that some pure equilibrium pays A less than -6.
+F	Some pure equilibrium gives A less than -6.
+T	It is not true that some pure equilibrium gives A less than -6.
+T	Some pure equilibrium pays A at least -6.
+F	It is not true that some pure equilibrium pays A at least -6.
+T	Some pure equilibrium gives A at least -6.
+F	It is not true that some pure equilibrium gives A at least -6.
+F	Some pure equilibrium pays A at most -6.
+T	It is not true that some pure equilibrium pays A at most -6.
+F	Some pure equilibrium gives A at most -6.
+T	It is not true that some pure equilibrium gives A at most -6.
+F	Some pure equilibrium pays A -1.
+T	It is not true that some pure equilibrium pays A -1.
+F	Some pure equilibrium gives A -1.
+T	It is not true that some pure equilibrium gives A -1.
+T	Some pure equilibrium pays A more than -1.
+F	It is not true that some pure equilibrium pays A more than -1.
+T	Some pure equilibrium gives A more than -1.
+F	It is not true that some pure equilibrium gives A more than -1.
+F	Some pure equilibrium pays A less than -1.
+T	It is not true that some pure equilibrium pays A less than -1.
+F	Some pure equilibrium gives A less than -1.
+T	It is not true that some pure equilibrium gives A less than -1.
+T	Some pure equilibrium pays A at least -1.
+F	It is not true that some pure equilibrium pays A at least -1.
+T	Some pure equilibrium gives A at least -1.
+F	It is not true that some pure equilibrium gives A at least -1.
+F	Some pure equilibrium pays A at most -1.
+T	It is not true that some pure equilibrium pays A at most -1.
+F	Some pure equilibrium gives A at most -1.
+T	It is not true that some pure equilibrium gives A at most -1.
+T	Some pure equilibrium pays A 0.
+F	It is not true that some pure equilibrium pays A 0.
+T	Some pure equilibrium gives A 0.
+F	It is not true that some pure equilibrium gives A 0.
+F	Some pure equilibrium pays A more than 0.
+T	It is not true that some pure equilibrium pays A more than 0.
+F	Some pure equilibrium gives A more than 0.
+T	It is not true that some pure equilibrium gives A more than 0.
+F	Some pure equilibrium pays A less than 0.
+T	It is not true that some pure equilibrium pays A less than 0.
+F	Some pure equilibrium gives A less than 0.
+T	It is not true that some pure equilibrium gives A less than 0.
+T	Some pure equilibrium pays A at least 0.
+F	It is not true that some pure equilibrium pays A at least 0.
+T	Some pure equilibrium gives A at least 0.
+F	It is not true that some pure equilibrium gives A at least 0.
+T	Some pure equilibrium pays A at most 0.
+F	It is not true that some pure equilibrium pays A at most 0.
+T	Some pure equilibrium gives A at most 0.
+F	It is not true that some pure equilibrium gives A at most 0.
+F	Some pure equilibrium pays A 1.
+T	It is not true that some pure equilibrium pays A 1.
+F	Some pure equilibrium gives A 1.
+T	It is not true that some pure equilibrium gives A 1.
+F	Some pure equilibrium pays A more than 1.
+T	It is not true that some pure equilibrium pays A more than 1.
+F	Some pure equilibrium gives A more than 1.
+T	It is not true that some pure equilibrium gives A more than 1.
+T	Some pure equilibrium pays A less than 1.
+F	It is not true that some pure equilibrium pays A less than 1.
+T	Some pure equilibrium gives A less than 1.
+F	It is not true that some pure equilibrium gives A less than 1.
+F	Some pure equilibrium pays A at least 1.
+T	It is not true that some pure equilibrium pays A at least 1.
+F	Some pure equilibrium gives A at least 1.
+T	It is not true that some pure equilibrium gives A at least 1.
+T	Some pure equilibrium pays A at most 1.
+F	It is not true that some pure equilibrium pays A at most 1.
+T	Some pure equilibrium gives A at most 1.
+F	It is not true that some pure equilibrium gives A at most 1.
+F	Some pure equilibrium pays A 2.
+T	It is not true that some pure equilibrium pays A 2.
+F	Some pure equilibrium gives A 2.
+T	It is not true that some pure equilibrium gives A 2.
+F	Some pure equilibrium pays A more than 2.
+T	It is not true that some pure equilibrium pays A more than 2.
+F	Some pure equilibrium gives A more than 2.
+T	It is not true that some pure equilibrium gives A more than 2.
+T	Some pure equilibrium pays A less than 2.
+F	It is not true that some pure equilibrium pays A less than 2.
+T	Some pure equilibrium gives A less than 2.
+F	It is not true that some pure equilibrium gives A less than 2.
+F	Some pure equilibrium pays A at least 2.
+T	It is not true that some pure equilibrium pays A at least 2.
+F	Some pure equilibrium gives A at least 2.
+T	It is not true that some pure equilibrium gives A at least 2.
+T	Some pure equilibrium pays A at most 2.
+F	It is not true that some pure equilibrium pays A at most 2.
+T	Some pure equilibrium gives A at most 2.
+F	It is not true that some pure equilibrium gives A at most 2.
+F	Some pure equilibrium pays A 3.
+T	It is not true that some pure equilibrium pays A 3.
+F	Some pure equilibrium gives A 3.
+T	It is not true that some pure equilibrium gives A 3.
+F	Some pure equilibrium pays A more than 3.
+T	It is not true that some pure equilibrium pays A more than 3.
+F	Some pure equilibrium gives A more than 3.
+T	It is not true that some pure equilibrium gives A more than 3.
+T	Some pure equilibrium pays A less than 3.
+F	It is not true that some pure equilibrium pays A less than 3.
+T	Some pure equilibrium gives A less than 3.
+F	It is not true that some pure equilibrium gives A less than 3.
+F	Some pure equilibrium pays A at least 3.
+T	It is not true that some pure equilibrium pays A at least 3.
+F	Some pure equilibrium gives A at least 3.
+T	It is not true that some pure equilibrium gives A at least 3.
+T	Some pure equilibrium pays A at most 3.
+F	It is not true that some pure equilibrium pays A at most 3.
+T	Some pure equilibrium gives A at most 3.
+F	It is not true that some pure equilibrium gives A at most 3.
+F	Some pure equilibrium pays B -6.
+T	It is not true that some pure equilibrium pays B -6.
+F	Some pure equilibrium gives B -6.
+T	It is not true that some pure equilibrium gives B -6.
+T	Some pure equilibrium pays B more than -6.
+F	It is not true that some pure equilibrium pays B more than -6.
+T	Some pure equilibrium gives B more than -6.
+F	It is not true that some pure equilibrium gives B more than -6.
+F	Some pure equilibrium pays B less than -6.
+T	It is not true that some pure equilibrium pays B less than -6.
+F	Some pure equilibrium gives B less than -6.
+T	It is not true that some pure equilibrium gives B less than -6.
+T	Some pure equilibrium pays B at least -6.
+F	It is not true that some pure equilibrium pays B at least -6.
+T	Some pure equilibrium gives B at least -6.
+F	It is not true that some pure equilibrium gives B at least -6.
+F	Some pure equilibrium pays B at most -6.
+T	It is not true that some pure equilibrium pays B at most -6.
+F	Some pure equilibrium gives B at most -6.
+T	It is not true that some pure equilibrium gives B at most -6.
+F	Some pure equilibrium pays B -1.
+T	It is not true that some pure equilibrium pays B -1.
+F	Some pure equilibrium gives B -1.
+T	It is not true that some pure equilibrium gives B -1.
+T	Some pure equilibrium pays B more than -1.
+F	It is not true that some pure equilibrium pays B more than -1.
+T	Some pure equilibrium gives B more than -1.
+F	It is not true that some pure equilibrium gives B more than -1.
+F	Some pure equilibrium pays B less than -1.
+T	It is not true that some pure equilibrium pays B less than -1.
+F	Some pure equilibrium gives B less than -1.
+T	It is not true that some pure equilibrium gives B less than -1.
+T	Some pure equilibrium pays B at least -1.
+F	It is not true that some pure equilibrium pays B at least -1.
+T	Some pure equilibrium gives B at least -1.
+F	It is not true that some pure equilibrium gives B at least -1.
+F	Some pure equilibrium pays B at most -1.
+T	It is not true that some pure equilibrium pays B at most -1.
+F	Some pure equilibrium gives B at most -1.
+T	It is not true that some pure equilibrium gives B at most -1.
+F	Some pure equilibrium pays B 0.
+T	It is not true that some pure equilibrium pays B 0.
+F	Some pure equilibrium gives B 0.
+T	It is not true that some pure equilibrium gives B 0.
+T	Some pure equilibrium pays B more than 0.
+F	It is not true that some pure equilibrium pays B more than 0.
+T	Some pure equilibrium gives B more than 0.
+F	It is not true that some pure equilibrium gives B more than 0.
+F	Some pure equilibrium pays B less than 0.
+T	It is not true that some pure equilibrium pays B less than 0.
+F	Some pure equilibrium gives B less than 0.
+T	It is not true that some pure equilibrium gives B less than 0.
+T	Some pure equilibrium pays B at least 0.
+F	It is not true that some pure equilibrium pays B at least 0.
+T	Some pure equilibrium gives B at least 0.
+F	It is not true that some pure equilibrium gives B at least 0.
+F	Some pure equilibrium pays B at most 0.
+T	It is not true that some pure equilibrium pays B at most 0.
+F	Some pure equilibrium gives B at most 0.
+T	It is not true that some pure equilibrium gives B at most 0.
+T	Some pure equilibrium pays B 1.
+F	It is not true that some pure equilibrium pays B 1.
+T	Some pure equilibrium gives B 1.
+F	It is not true that some pure equilibrium gives B 1.
+T	Some pure equilibrium pays B more than 1.
+F	It is not true that some pure equilibrium pays B more than 1.
+T	Some pure equilibrium gives B more than 1.
+F	It is not true that some pure equilibrium gives B more than 1.
+F	Some pure equilibrium pays B less than 1.
+T	It is not true that some pure equilibrium pays B less than 1.
+F	Some pure equilibrium gives B less than 1.
+T	It is not true that some pure equilibrium gives B less than 1.
+T	Some pure equilibrium pays B at least 1.
+F	It is not true that some pure equilibrium pays B at least 1.
+T	Some pure equilibrium gives B at least 1.
+F	It is not true that some pure equilibrium gives B at least 1.
+T	Some pure equilibrium pays B at most 1.
+F	It is not true that some pure equilibrium pays B at most 1.
+T	Some pure equilibrium gives B at most 1.
+F	It is not true that some pure equilibrium gives B at most 1.
+F	Some pure equilibrium pays B 2.
+T	It is not true that some pure equilibrium pays B 2.
+F	Some pure equilibrium gives B 2.
+T	It is not true that some pure equilibrium gives B 2.
+T	Some pure equilibrium pays B more than 2.
+F	It is not true that some pure equilibrium pays B more than 2.
+T	Some pure equilibrium gives B more than 2.
+F	It is not true that some pure equilibrium gives B more than 2.
+T	Some pure equilibrium pays B less than 2.
+F	It is not true that some pure equilibrium pays B less than 2.
+T	Some pure equilibrium gives B less than 2.
+F	It is not true that some pure equilibrium gives B less than 2.
+T	Some pure equilibrium pays B at least 2.
+F	It is not true that some pure equilibrium pays B at least 2.
+T	Some pure equilibrium gives B at least 2.
+F	It is not true that some pure equilibrium gives B at least 2.
+T	Some pure equilibrium pays B at most 2.
+F	It is not true that some pure equilibrium pays B at most 2.
+T	Some pure equilibrium gives B at most 2.
+F	It is not true that some pure equilibrium gives B at most 2.
+T	Some pure equilibrium pays B 3.
+F	It is not true that some pure equilibrium pays B 3.
+T	Some pure equilibrium gives B 3.
+F	It is not true that some pure equilibrium gives B 3.
+F	Some pure equilibrium pays B more than 3.
+T	It is not true that some pure equilibrium pays B more than 3.
+F	Some pure equilibrium gives B more than 3.
+T	It is not true that some pure equilibrium gives B more than 3.
+T	Some pure equilibrium pays B less than 3.
+F	It is not true that some pure equilibrium pays B less than 3.
+T	Some pure equilibrium gives B less than 3.
+F	It is not true that some pure equilibrium gives B less than 3.
+T	Some pure equilibrium pays B at least 3.
+F	It is not true that some pure equilibrium pays B at least 3.
+T	Some pure equilibrium gives B at least 3.
+F	It is not true that some pure equilibrium gives B at least 3.
+T	Some pure equilibrium pays B at most 3.
+F	It is not true that some pure equilibrium pays B at most 3.
+T	Some pure equilibrium gives B at most 3.
+F	It is not true that some pure equilibrium gives B at most 3.
+F	Every pure equilibrium pays A -6.
+T	It is not true that every pure equilibrium pays A -6.
+F	Every pure equilibrium gives A -6.
+T	It is not true that every pure equilibrium gives A -6.
+T	Every pure equilibrium pays A more than -6.
+F	It is not true that every pure equilibrium pays A more than -6.
+T	Every pure equilibrium gives A more than -6.
+F	It is not true that every pure equilibrium gives A more than -6.
+F	Every pure equilibrium pays A less than -6.
+T	It is not true that every pure equilibrium pays A less than -6.
+F	Every pure equilibrium gives A less than -6.
+T	It is not true that every pure equilibrium gives A less than -6.
+T	Every pure equilibrium pays A at least -6.
+F	It is not true that every pure equilibrium pays A at least -6.
+T	Every pure equilibrium gives A at least -6.
+F	It is not true that every pure equilibrium gives A at least -6.
+F	Every pure equilibrium pays A at most -6.
+T	It is not true that every pure equilibrium pays A at most -6.
+F	Every pure equilibrium gives A at most -6.
+T	It is not true that every pure equilibrium gives A at most -6.
+F	Every pure equilibrium pays A -1.
+T	It is not true that every pure equilibrium pays A -1.
+F	Every pure equilibrium gives A -1.
+T	It is not true that every pure equilibrium gives A -1.
+T	Every pure equilibrium pays A more than -1.
+F	It is not true that every pure equilibrium pays A more than -1.
+T	Every pure equilibrium gives A more than -1.
+F	It is not true that every pure equilibrium gives A more than -1.
+F	Every pure equilibrium pays A less than -1.
+T	It is not true that every pure equilibrium pays A less than -1.
+F	Every pure equilibrium gives A less than -1.
+T	It is not true that every pure equilibrium gives A less than -1.
+T	Every pure equilibrium pays A at least -1.
+F	It is not true that every pure equilibrium pays A at least -1.
+T	Every pure equilibrium gives A at least -1.
+F	It is not true that every pure equilibrium gives A at least -1.
+F	Every pure equilibrium pays A at most -1.
+T	It is not true that every pure equilibrium pays A at most -1.
+F	Every pure equilibrium gives A at most -1.
+T	It is not true that every pure equilibrium gives A at most -1.
+T	Every pure equilibrium pays A 0.
+F	It is not true that every pure equilibrium pays A 0.
+T	Every pure equilibrium gives A 0.
+F	It is not true that every pure equilibrium gives A 0.
+F	Every pure equilibrium pays A more than 0.
+T	It is not true that every pure equilibrium pays A more than 0.
+F	Every pure equilibrium gives A more than 0.
+T	It is not true that every pure equilibrium gives A more than 0.
+F	Every pure equilibrium pays A less than 0.
+T	It is not true that every pure equilibrium pays A less than 0.
+F	Every pure equilibrium gives A less than 0.
+T	It is not true that every pure equilibrium gives A less than 0.
+T	Every pure equilibrium pays A at least 0.
+F	It is not true that every pure equilibrium pays A at least 0.
+T	Every pure equilibrium gives A at least 0.
+F	It is not true that every pure equilibrium gives A at least 0.
+T	Every pure equilibrium pays A at most 0.
+F	It is not true that every pure equilibrium pays A at most 0.
+T	Every pure equilibrium gives A at most 0.
+F	It is not true that every pure equilibrium gives A at most 0.
+F	Every pure equilibrium pays A 1.
+T	It is not true that every pure equilibrium pays A 1.
+F	Every pure equilibrium gives A 1.
+T	It is not true that every pure equilibrium gives A 1.
+F	Every pure equilibrium pays A more than 1.
+T	It is not true that every pure equilibrium pays A more than 1.
+F	Every pure equilibrium gives A more than 1.
+T	It is not true that every pure equilibrium gives A more than 1.
+T	Every pure equilibrium pays A less than 1.
+F	It is not true that every pure equilibrium pays A less than 1.
+T	Every pure equilibrium gives A less than 1.
+F	It is not true that every pure equilibrium gives A less than 1.
+F	Every pure equilibrium pays A at least 1.
+T	It is not true that every pure equilibrium pays A at least 1.
+F	Every pure equilibrium gives A at least 1.
+T	It is not true that every pure equilibrium gives A at least 1.
+T	Every pure equilibrium pays A at most 1.
+F	It is not true that every pure equilibrium pays A at most 1.
+T	Every pure equilibrium gives A at most 1.
+F	It is not true that every pure equilibrium gives A at most 1.
+F	Every pure equilibrium pays A 2.
+T	It is not true that every pure equilibrium pays A 2.
+F	Every pure equilibrium gives A 2.
+T	It is not true that every pure equilibrium gives A 2.
+F	Every pure equilibrium pays A more than 2.
+T	It is not true that every pure equilibrium pays A more than 2.
+F	Every pure equilibrium gives A more than 2.
+T	It is not true that every pure equilibrium gives A more than 2.
+T	Every pure equilibrium pays A less than 2.
+F	It is not true that every pure equilibrium pays A less than 2.
+T	Every pure equilibrium gives A less than 2.
+F	It is not true that every pure equilibrium gives A less than 2.
+F	Every pure equilibrium pays A at least 2.
+T	It is not true that every pure equilibrium pays A at least 2.
+F	Every pure equilibrium gives A at least 2.
+T	It is not true that every pure equilibrium gives A at least 2.
+T	Every pure equilibrium pays A at most 2.
+F	It is not true that every pure equilibrium pays A at most 2.
+T	Every pure equilibrium gives A at most 2.
+F	It is not true that every pure equilibrium gives A at most 2.
+F	Every pure equilibrium pays A 3.
+T	It is not true that every pure equilibrium pays A 3.
+F	Every pure equilibrium gives A 3.
+T	It is not true that every pure equilibrium gives A 3.
+F	Every pure equilibrium pays A more than 3.
+T	It is not true that every pure equilibrium pays A more than 3.
+F	Every pure equilibrium gives A more than 3.
+T	It is not true that every pure equilibrium gives A more than 3.
+T	Every pure equilibrium pays A less than 3.
+F	It is not true that every pure equilibrium pays A less than 3.
+T	Every pure equilibrium gives A less than 3.
+F	It is not true that every pure equilibrium gives A less than 3.
+F	Every pure equilibrium pays A at least 3.
+T	It is not true that every pure equilibrium pays A at least 3.
+F	Every pure equilibrium gives A at least 3.
+T	It is not true that every pure equilibrium gives A at least 3.
+T	Every pure equilibrium pays A at most 3.
+F	It is not true that every pure equilibrium pays A at most 3.
+T	Every pure equilibrium gives A at most 3.
+F	It is not true that every pure equilibrium gives A at most 3.
+F	Every pure equilibrium pays B -6.
+T	It is not true that every pure equilibrium pays B -6.
+F	Every pure equilibrium gives B -6.
+T	It is not true that every pure equilibrium gives B -6.
+T	Every pure equilibrium pays B more than -6.
+F	It is not true that every pure equilibrium pays B more than -6.
+T	Every pure equilibrium gives B more than -6.
+F	It is not true that every pure equilibrium gives B more than -6.
+F	Every pure equilibrium pays B less than -6.
+T	It is not true that every pure equilibrium pays B less than -6.
+F	Every pure equilibrium gives B less than -6.
+T	It is not true that every pure equilibrium gives B less than -6.
+T	Every pure equilibrium pays B at least -6.
+F	It is not true that every pure equilibrium pays B at least -6.
+T	Every pure equilibrium gives B at least -6.
+F	It is not true that every pure equilibrium gives B at least -6.
+F	Every pure equilibrium pays B at most -6.
+T	It is not true that every pure equilibrium pays B at most -6.
+F	Every pure equilibrium gives B at most -6.
+T	It is not true that every pure equilibrium gives B at most -6.
+F	Every pure equilibrium pays B -1.
+T	It is not true that every pure equilibrium pays B -1.
+F	Every pure equilibrium gives B -1.
+T	It is not true that every pure equilibrium gives B -1.
+T	Every pure equilibrium pays B more than -1.
+F	It is not true that every pure equilibrium pays B more than -1.
+T	Every pure equilibrium gives B more than -1.
+F	It is not true that every pure equilibrium gives B more than -1.
+F	Every pure equilibrium pays B less than -1.
+T	It is not true that every pure equilibrium pays B less than -1.
+F	Every pure equilibrium gives B less than -1.
+T	It is not true that every pure equilibrium gives B less than -1.
+T	Every pure equilibrium pays B at least -1.
+F	It is not true that every pure equilibrium pays B at least -1.
+T	Every pure equilibrium gives B at least -1.
+F	It is not true that every pure equilibrium gives B at least -1.
+F	Every pure equilibrium pays B at most -1.
+T	It is not true that every pure equilibrium pays B at most -1.
+F	Every pure equilibrium gives B at most -1.
+T	It is not true that every pure equilibrium gives B at most -1.
+F	Every pure equilibrium pays B 0.
+T	It is not true that every pure equilibrium pays B 0.
+F	Every pure equilibrium gives B 0.
+T	It is not true that every pure equilibrium gives B 0.
+T	Every pure equilibrium pays B more than 0.
+F	It is not true that every pure equilibrium pays B more than 0.
+T	Every pure equilibrium gives B more than 0.
+F	It is not true that every pure equilibrium gives B more than 0.
+F	Every pure equilibrium pays B less than 0.
+T	It is not true that every pure equilibrium pays B less than 0.
+F	Every pure equilibrium gives B less than 0.
+T	It is not true that every pure equilibrium gives B less than 0.
+T	Every pure equilibrium pays B at least 0.
+F	It is not true that every pure equilibrium pays B at least 0.
+T	Every pure equilibrium gives B at least 0.
+F	It is not true that every pure equilibrium gives B at least 0.
+F	Every pure equilibrium pays B at most 0.
+T	It is not true that every pure equilibrium pays B at most 0.
+F	Every pure equilibrium gives B at most 0.
+T	It is not true that every pure equilibrium gives B at most 0.
+F	Every pure equilibrium pays B 1.
+T	It is not true that every pure equilibrium pays B 1.
+F	Every pure equilibrium gives B 1.
+T	It is not true that every pure equilibrium gives B 1.
+F	Every pure equilibrium pays B more than 1.
+T	It is not true that every pure equilibrium pays B more than 1.
+F	Every pure equilibrium gives B more than 1.
+T	It is not true that every pure equilibrium gives B more than 1.
+F	Every pure equilibrium pays B less than 1.
+T	It is not true that every pure equilibrium pays B less than 1.
+F	Every pure equilibrium gives B less than 1.
+T	It is not true that every pure equilibrium gives B less than 1.
+T	Every pure equilibrium pays B at least 1.
+F	It is not true that every pure equilibrium pays B at least 1.
+T	Every pure equilibrium gives B at least 1.
+F	It is not true that every pure equilibrium gives B at least 1.
+F	Every pure equilibrium pays B at most 1.
+T	It is not true that every pure equilibrium pays B at most 1.
+F	Every pure equilibrium gives B at most 1.
+T	It is not true that every pure equilibrium gives B at most 1.
+F	Every pure equilibrium pays B 2.
+T	It is not true that every pure equilibrium pays B 2.
+F	Every pure equilibrium gives B 2.
+T	It is not true that every pure equilibrium gives B 2.
+F	Every pure equilibrium pays B more than 2.
+T	It is not true that every pure equilibrium pays B more than 2.
+F	Every pure equilibrium gives B more than 2.
+T	It is not true that every pure equilibrium gives B more than 2.
+F	Every pure equilibrium pays B less than 2.
+T	It is not true that every pure equilibrium pays B less than 2.
+F	Every pure equilibrium gives B less than 2.
+T	It is not true that every pure equilibrium gives B less than 2.
+F	Every pure equilibrium pays B at least 2.
+T	It is not true that every pure equilibrium pays B at least 2.
+F	Every pure equilibrium gives B at least 2.
+T	It is not true that every pure equilibrium gives B at least 2.
+F	Every pure equilibrium pays B at most 2.
+T	It is not true that every pure equilibrium pays B at most 2.
+F	Every pure equilibrium gives B at most 2.
+T	It is not true that every pure equilibrium gives B at most 2.
+F	Every pure equilibrium pays B 3.
+T	It is not true that every pure equilibrium pays B 3.
+F	Every pure equilibrium gives B 3.
+T	It is not true that every pure equilibrium gives B 3.
+F	Every pure equilibrium pays B more than 3.
+T	It is not true that every pure equilibrium pays B more than 3.
+F	Every pure equilibrium gives B more than 3.
+T	It is not true that every pure equilibrium gives B more than 3.
+F	Every pure equilibrium pays B less than 3.
+T	It is not true that every pure equilibrium pays B less than 3.
+F	Every pure equilibrium gives B less than 3.
+T	It is not true that every pure equilibrium gives B less than 3.
+F	Every pure equilibrium pays B at least 3.
+T	It is not true that every pure equilibrium pays B at least 3.
+F	Every pure equilibrium gives B at least 3.
+T	It is not true that every pure equilibrium gives B at least 3.
+T	Every pure equilibrium pays B at most 3.
+F	It is not true that every pure equilibrium pays B at most 3.
+T	Every pure equilibrium gives B at most 3.
+F	It is not true that every pure equilibrium gives B at most 3.
+@ G 5,-8,8,1,-6,-9,-8,-5
+T	No pure equilibrium pays A -6.
+F	It is not true that no pure equilibrium pays A -6.
+T	No pure equilibrium gives A -6.
+F	It is not true that no pure equilibrium gives A -6.
+F	No pure equilibrium pays A more than -6.
+T	It is not true that no pure equilibrium pays A more than -6.
+F	No pure equilibrium gives A more than -6.
+T	It is not true that no pure equilibrium gives A more than -6.
+T	No pure equilibrium pays A less than -6.
+F	It is not true that no pure equilibrium pays A less than -6.
+T	No pure equilibrium gives A less than -6.
+F	It is not true that no pure equilibrium gives A less than -6.
+F	No pure equilibrium pays A at least -6.
+T	It is not true that no pure equilibrium pays A at least -6.
+F	No pure equilibrium gives A at least -6.
+T	It is not true that no pure equilibrium gives A at least -6.
+T	No pure equilibrium pays A at most -6.
+F	It is not true that no pure equilibrium pays A at most -6.
+T	No pure equilibrium gives A at most -6.
+F	It is not true that no pure equilibrium gives A at most -6.
+T	No pure equilibrium pays A -1.
+F	It is not true that no pure equilibrium pays A -1.
+T	No pure equilibrium gives A -1.
+F	It is not true that no pure equilibrium gives A -1.
+F	No pure equilibrium pays A more than -1.
+T	It is not true that no pure equilibrium pays A more than -1.
+F	No pure equilibrium gives A more than -1.
+T	It is not true that no pure equilibrium gives A more than -1.
+T	No pure equilibrium pays A less than -1.
+F	It is not true that no pure equilibrium pays A less than -1.
+T	No pure equilibrium gives A less than -1.
+F	It is not true that no pure equilibrium gives A less than -1.
+F	No pure equilibrium pays A at least -1.
+T	It is not true that no pure equilibrium pays A at least -1.
+F	No pure equilibrium gives A at least -1.
+T	It is not true that no pure equilibrium gives A at least -1.
+T	No pure equilibrium pays A at most -1.
+F	It is not true that no pure equilibrium pays A at most -1.
+T	No pure equilibrium gives A at most -1.
+F	It is not true that no pure equilibrium gives A at most -1.
+T	No pure equilibrium pays A 0.
+F	It is not true that no pure equilibrium pays A 0.
+T	No pure equilibrium gives A 0.
+F	It is not true that no pure equilibrium gives A 0.
+F	No pure equilibrium pays A more than 0.
+T	It is not true that no pure equilibrium pays A more than 0.
+F	No pure equilibrium gives A more than 0.
+T	It is not true that no pure equilibrium gives A more than 0.
+T	No pure equilibrium pays A less than 0.
+F	It is not true that no pure equilibrium pays A less than 0.
+T	No pure equilibrium gives A less than 0.
+F	It is not true that no pure equilibrium gives A less than 0.
+F	No pure equilibrium pays A at least 0.
+T	It is not true that no pure equilibrium pays A at least 0.
+F	No pure equilibrium gives A at least 0.
+T	It is not true that no pure equilibrium gives A at least 0.
+T	No pure equilibrium pays A at most 0.
+F	It is not true that no pure equilibrium pays A at most 0.
+T	No pure equilibrium gives A at most 0.
+F	It is not true that no pure equilibrium gives A at most 0.
+F	No pure equilibrium pays A 1.
+T	It is not true that no pure equilibrium pays A 1.
+F	No pure equilibrium gives A 1.
+T	It is not true that no pure equilibrium gives A 1.
+T	No pure equilibrium pays A more than 1.
+F	It is not true that no pure equilibrium pays A more than 1.
+T	No pure equilibrium gives A more than 1.
+F	It is not true that no pure equilibrium gives A more than 1.
+T	No pure equilibrium pays A less than 1.
+F	It is not true that no pure equilibrium pays A less than 1.
+T	No pure equilibrium gives A less than 1.
+F	It is not true that no pure equilibrium gives A less than 1.
+F	No pure equilibrium pays A at least 1.
+T	It is not true that no pure equilibrium pays A at least 1.
+F	No pure equilibrium gives A at least 1.
+T	It is not true that no pure equilibrium gives A at least 1.
+F	No pure equilibrium pays A at most 1.
+T	It is not true that no pure equilibrium pays A at most 1.
+F	No pure equilibrium gives A at most 1.
+T	It is not true that no pure equilibrium gives A at most 1.
+T	No pure equilibrium pays A 2.
+F	It is not true that no pure equilibrium pays A 2.
+T	No pure equilibrium gives A 2.
+F	It is not true that no pure equilibrium gives A 2.
+T	No pure equilibrium pays A more than 2.
+F	It is not true that no pure equilibrium pays A more than 2.
+T	No pure equilibrium gives A more than 2.
+F	It is not true that no pure equilibrium gives A more than 2.
+F	No pure equilibrium pays A less than 2.
+T	It is not true that no pure equilibrium pays A less than 2.
+F	No pure equilibrium gives A less than 2.
+T	It is not true that no pure equilibrium gives A less than 2.
+T	No pure equilibrium pays A at least 2.
+F	It is not true that no pure equilibrium pays A at least 2.
+T	No pure equilibrium gives A at least 2.
+F	It is not true that no pure equilibrium gives A at least 2.
+F	No pure equilibrium pays A at most 2.
+T	It is not true that no pure equilibrium pays A at most 2.
+F	No pure equilibrium gives A at most 2.
+T	It is not true that no pure equilibrium gives A at most 2.
+T	No pure equilibrium pays A 3.
+F	It is not true that no pure equilibrium pays A 3.
+T	No pure equilibrium gives A 3.
+F	It is not true that no pure equilibrium gives A 3.
+T	No pure equilibrium pays A more than 3.
+F	It is not true that no pure equilibrium pays A more than 3.
+T	No pure equilibrium gives A more than 3.
+F	It is not true that no pure equilibrium gives A more than 3.
+F	No pure equilibrium pays A less than 3.
+T	It is not true that no pure equilibrium pays A less than 3.
+F	No pure equilibrium gives A less than 3.
+T	It is not true that no pure equilibrium gives A less than 3.
+T	No pure equilibrium pays A at least 3.
+F	It is not true that no pure equilibrium pays A at least 3.
+T	No pure equilibrium gives A at least 3.
+F	It is not true that no pure equilibrium gives A at least 3.
+F	No pure equilibrium pays A at most 3.
+T	It is not true that no pure equilibrium pays A at most 3.
+F	No pure equilibrium gives A at most 3.
+T	It is not true that no pure equilibrium gives A at most 3.
+T	No pure equilibrium pays B -6.
+F	It is not true that no pure equilibrium pays B -6.
+T	No pure equilibrium gives B -6.
+F	It is not true that no pure equilibrium gives B -6.
+F	No pure equilibrium pays B more than -6.
+T	It is not true that no pure equilibrium pays B more than -6.
+F	No pure equilibrium gives B more than -6.
+T	It is not true that no pure equilibrium gives B more than -6.
+T	No pure equilibrium pays B less than -6.
+F	It is not true that no pure equilibrium pays B less than -6.
+T	No pure equilibrium gives B less than -6.
+F	It is not true that no pure equilibrium gives B less than -6.
+F	No pure equilibrium pays B at least -6.
+T	It is not true that no pure equilibrium pays B at least -6.
+F	No pure equilibrium gives B at least -6.
+T	It is not true that no pure equilibrium gives B at least -6.
+T	No pure equilibrium pays B at most -6.
+F	It is not true that no pure equilibrium pays B at most -6.
+T	No pure equilibrium gives B at most -6.
+F	It is not true that no pure equilibrium gives B at most -6.
+T	No pure equilibrium pays B -1.
+F	It is not true that no pure equilibrium pays B -1.
+T	No pure equilibrium gives B -1.
+F	It is not true that no pure equilibrium gives B -1.
+T	No pure equilibrium pays B more than -1.
+F	It is not true that no pure equilibrium pays B more than -1.
+T	No pure equilibrium gives B more than -1.
+F	It is not true that no pure equilibrium gives B more than -1.
+F	No pure equilibrium pays B less than -1.
+T	It is not true that no pure equilibrium pays B less than -1.
+F	No pure equilibrium gives B less than -1.
+T	It is not true that no pure equilibrium gives B less than -1.
+T	No pure equilibrium pays B at least -1.
+F	It is not true that no pure equilibrium pays B at least -1.
+T	No pure equilibrium gives B at least -1.
+F	It is not true that no pure equilibrium gives B at least -1.
+F	No pure equilibrium pays B at most -1.
+T	It is not true that no pure equilibrium pays B at most -1.
+F	No pure equilibrium gives B at most -1.
+T	It is not true that no pure equilibrium gives B at most -1.
+T	No pure equilibrium pays B 0.
+F	It is not true that no pure equilibrium pays B 0.
+T	No pure equilibrium gives B 0.
+F	It is not true that no pure equilibrium gives B 0.
+T	No pure equilibrium pays B more than 0.
+F	It is not true that no pure equilibrium pays B more than 0.
+T	No pure equilibrium gives B more than 0.
+F	It is not true that no pure equilibrium gives B more than 0.
+F	No pure equilibrium pays B less than 0.
+T	It is not true that no pure equilibrium pays B less than 0.
+F	No pure equilibrium gives B less than 0.
+T	It is not true that no pure equilibrium gives B less than 0.
+T	No pure equilibrium pays B at least 0.
+F	It is not true that no pure equilibrium pays B at least 0.
+T	No pure equilibrium gives B at least 0.
+F	It is not true that no pure equilibrium gives B at least 0.
+F	No pure equilibrium pays B at most 0.
+T	It is not true that no pure equilibrium pays B at most 0.
+F	No pure equilibrium gives B at most 0.
+T	It is not true that no pure equilibrium gives B at most 0.
+T	No pure equilibrium pays B 1.
+F	It is not true that no pure equilibrium pays B 1.
+T	No pure equilibrium gives B 1.
+F	It is not true that no pure equilibrium gives B 1.
+T	No pure equilibrium pays B more than 1.
+F	It is not true that no pure equilibrium pays B more than 1.
+T	No pure equilibrium gives B more than 1.
+F	It is not true that no pure equilibrium gives B more than 1.
+F	No pure equilibrium pays B less than 1.
+T	It is not true that no pure equilibrium pays B less than 1.
+F	No pure equilibrium gives B less than 1.
+T	It is not true that no pure equilibrium gives B less than 1.
+T	No pure equilibrium pays B at least 1.
+F	It is not true that no pure equilibrium pays B at least 1.
+T	No pure equilibrium gives B at least 1.
+F	It is not true that no pure equilibrium gives B at least 1.
+F	No pure equilibrium pays B at most 1.
+T	It is not true that no pure equilibrium pays B at most 1.
+F	No pure equilibrium gives B at most 1.
+T	It is not true that no pure equilibrium gives B at most 1.
+T	No pure equilibrium pays B 2.
+F	It is not true that no pure equilibrium pays B 2.
+T	No pure equilibrium gives B 2.
+F	It is not true that no pure equilibrium gives B 2.
+T	No pure equilibrium pays B more than 2.
+F	It is not true that no pure equilibrium pays B more than 2.
+T	No pure equilibrium gives B more than 2.
+F	It is not true that no pure equilibrium gives B more than 2.
+F	No pure equilibrium pays B less than 2.
+T	It is not true that no pure equilibrium pays B less than 2.
+F	No pure equilibrium gives B less than 2.
+T	It is not true that no pure equilibrium gives B less than 2.
+T	No pure equilibrium pays B at least 2.
+F	It is not true that no pure equilibrium pays B at least 2.
+T	No pure equilibrium gives B at least 2.
+F	It is not true that no pure equilibrium gives B at least 2.
+F	No pure equilibrium pays B at most 2.
+T	It is not true that no pure equilibrium pays B at most 2.
+F	No pure equilibrium gives B at most 2.
+T	It is not true that no pure equilibrium gives B at most 2.
+T	No pure equilibrium pays B 3.
+F	It is not true that no pure equilibrium pays B 3.
+T	No pure equilibrium gives B 3.
+F	It is not true that no pure equilibrium gives B 3.
+T	No pure equilibrium pays B more than 3.
+F	It is not true that no pure equilibrium pays B more than 3.
+T	No pure equilibrium gives B more than 3.
+F	It is not true that no pure equilibrium gives B more than 3.
+F	No pure equilibrium pays B less than 3.
+T	It is not true that no pure equilibrium pays B less than 3.
+F	No pure equilibrium gives B less than 3.
+T	It is not true that no pure equilibrium gives B less than 3.
+T	No pure equilibrium pays B at least 3.
+F	It is not true that no pure equilibrium pays B at least 3.
+T	No pure equilibrium gives B at least 3.
+F	It is not true that no pure equilibrium gives B at least 3.
+F	No pure equilibrium pays B at most 3.
+T	It is not true that no pure equilibrium pays B at most 3.
+F	No pure equilibrium gives B at most 3.
+T	It is not true that no pure equilibrium gives B at most 3.
+F	Some pure equilibrium pays A -6.
+T	It is not true that some pure equilibrium pays A -6.
+F	Some pure equilibrium gives A -6.
+T	It is not true that some pure equilibrium gives A -6.
+T	Some pure equilibrium pays A more than -6.
+F	It is not true that some pure equilibrium pays A more than -6.
+T	Some pure equilibrium gives A more than -6.
+F	It is not true that some pure equilibrium gives A more than -6.
+F	Some pure equilibrium pays A less than -6.
+T	It is not true that some pure equilibrium pays A less than -6.
+F	Some pure equilibrium gives A less than -6.
+T	It is not true that some pure equilibrium gives A less than -6.
+T	Some pure equilibrium pays A at least -6.
+F	It is not true that some pure equilibrium pays A at least -6.
+T	Some pure equilibrium gives A at least -6.
+F	It is not true that some pure equilibrium gives A at least -6.
+F	Some pure equilibrium pays A at most -6.
+T	It is not true that some pure equilibrium pays A at most -6.
+F	Some pure equilibrium gives A at most -6.
+T	It is not true that some pure equilibrium gives A at most -6.
+F	Some pure equilibrium pays A -1.
+T	It is not true that some pure equilibrium pays A -1.
+F	Some pure equilibrium gives A -1.
+T	It is not true that some pure equilibrium gives A -1.
+T	Some pure equilibrium pays A more than -1.
+F	It is not true that some pure equilibrium pays A more than -1.
+T	Some pure equilibrium gives A more than -1.
+F	It is not true that some pure equilibrium gives A more than -1.
+F	Some pure equilibrium pays A less than -1.
+T	It is not true that some pure equilibrium pays A less than -1.
+F	Some pure equilibrium gives A less than -1.
+T	It is not true that some pure equilibrium gives A less than -1.
+T	Some pure equilibrium pays A at least -1.
+F	It is not true that some pure equilibrium pays A at least -1.
+T	Some pure equilibrium gives A at least -1.
+F	It is not true that some pure equilibrium gives A at least -1.
+F	Some pure equilibrium pays A at most -1.
+T	It is not true that some pure equilibrium pays A at most -1.
+F	Some pure equilibrium gives A at most -1.
+T	It is not true that some pure equilibrium gives A at most -1.
+F	Some pure equilibrium pays A 0.
+T	It is not true that some pure equilibrium pays A 0.
+F	Some pure equilibrium gives A 0.
+T	It is not true that some pure equilibrium gives A 0.
+T	Some pure equilibrium pays A more than 0.
+F	It is not true that some pure equilibrium pays A more than 0.
+T	Some pure equilibrium gives A more than 0.
+F	It is not true that some pure equilibrium gives A more than 0.
+F	Some pure equilibrium pays A less than 0.
+T	It is not true that some pure equilibrium pays A less than 0.
+F	Some pure equilibrium gives A less than 0.
+T	It is not true that some pure equilibrium gives A less than 0.
+T	Some pure equilibrium pays A at least 0.
+F	It is not true that some pure equilibrium pays A at least 0.
+T	Some pure equilibrium gives A at least 0.
+F	It is not true that some pure equilibrium gives A at least 0.
+F	Some pure equilibrium pays A at most 0.
+T	It is not true that some pure equilibrium pays A at most 0.
+F	Some pure equilibrium gives A at most 0.
+T	It is not true that some pure equilibrium gives A at most 0.
+T	Some pure equilibrium pays A 1.
+F	It is not true that some pure equilibrium pays A 1.
+T	Some pure equilibrium gives A 1.
+F	It is not true that some pure equilibrium gives A 1.
+F	Some pure equilibrium pays A more than 1.
+T	It is not true that some pure equilibrium pays A more than 1.
+F	Some pure equilibrium gives A more than 1.
+T	It is not true that some pure equilibrium gives A more than 1.
+F	Some pure equilibrium pays A less than 1.
+T	It is not true that some pure equilibrium pays A less than 1.
+F	Some pure equilibrium gives A less than 1.
+T	It is not true that some pure equilibrium gives A less than 1.
+T	Some pure equilibrium pays A at least 1.
+F	It is not true that some pure equilibrium pays A at least 1.
+T	Some pure equilibrium gives A at least 1.
+F	It is not true that some pure equilibrium gives A at least 1.
+T	Some pure equilibrium pays A at most 1.
+F	It is not true that some pure equilibrium pays A at most 1.
+T	Some pure equilibrium gives A at most 1.
+F	It is not true that some pure equilibrium gives A at most 1.
+F	Some pure equilibrium pays A 2.
+T	It is not true that some pure equilibrium pays A 2.
+F	Some pure equilibrium gives A 2.
+T	It is not true that some pure equilibrium gives A 2.
+F	Some pure equilibrium pays A more than 2.
+T	It is not true that some pure equilibrium pays A more than 2.
+F	Some pure equilibrium gives A more than 2.
+T	It is not true that some pure equilibrium gives A more than 2.
+T	Some pure equilibrium pays A less than 2.
+F	It is not true that some pure equilibrium pays A less than 2.
+T	Some pure equilibrium gives A less than 2.
+F	It is not true that some pure equilibrium gives A less than 2.
+F	Some pure equilibrium pays A at least 2.
+T	It is not true that some pure equilibrium pays A at least 2.
+F	Some pure equilibrium gives A at least 2.
+T	It is not true that some pure equilibrium gives A at least 2.
+T	Some pure equilibrium pays A at most 2.
+F	It is not true that some pure equilibrium pays A at most 2.
+T	Some pure equilibrium gives A at most 2.
+F	It is not true that some pure equilibrium gives A at most 2.
+F	Some pure equilibrium pays A 3.
+T	It is not true that some pure equilibrium pays A 3.
+F	Some pure equilibrium gives A 3.
+T	It is not true that some pure equilibrium gives A 3.
+F	Some pure equilibrium pays A more than 3.
+T	It is not true that some pure equilibrium pays A more than 3.
+F	Some pure equilibrium gives A more than 3.
+T	It is not true that some pure equilibrium gives A more than 3.
+T	Some pure equilibrium pays A less than 3.
+F	It is not true that some pure equilibrium pays A less than 3.
+T	Some pure equilibrium gives A less than 3.
+F	It is not true that some pure equilibrium gives A less than 3.
+F	Some pure equilibrium pays A at least 3.
+T	It is not true that some pure equilibrium pays A at least 3.
+F	Some pure equilibrium gives A at least 3.
+T	It is not true that some pure equilibrium gives A at least 3.
+T	Some pure equilibrium pays A at most 3.
+F	It is not true that some pure equilibrium pays A at most 3.
+T	Some pure equilibrium gives A at most 3.
+F	It is not true that some pure equilibrium gives A at most 3.
+F	Some pure equilibrium pays B -6.
+T	It is not true that some pure equilibrium pays B -6.
+F	Some pure equilibrium gives B -6.
+T	It is not true that some pure equilibrium gives B -6.
+T	Some pure equilibrium pays B more than -6.
+F	It is not true that some pure equilibrium pays B more than -6.
+T	Some pure equilibrium gives B more than -6.
+F	It is not true that some pure equilibrium gives B more than -6.
+F	Some pure equilibrium pays B less than -6.
+T	It is not true that some pure equilibrium pays B less than -6.
+F	Some pure equilibrium gives B less than -6.
+T	It is not true that some pure equilibrium gives B less than -6.
+T	Some pure equilibrium pays B at least -6.
+F	It is not true that some pure equilibrium pays B at least -6.
+T	Some pure equilibrium gives B at least -6.
+F	It is not true that some pure equilibrium gives B at least -6.
+F	Some pure equilibrium pays B at most -6.
+T	It is not true that some pure equilibrium pays B at most -6.
+F	Some pure equilibrium gives B at most -6.
+T	It is not true that some pure equilibrium gives B at most -6.
+F	Some pure equilibrium pays B -1.
+T	It is not true that some pure equilibrium pays B -1.
+F	Some pure equilibrium gives B -1.
+T	It is not true that some pure equilibrium gives B -1.
+F	Some pure equilibrium pays B more than -1.
+T	It is not true that some pure equilibrium pays B more than -1.
+F	Some pure equilibrium gives B more than -1.
+T	It is not true that some pure equilibrium gives B more than -1.
+T	Some pure equilibrium pays B less than -1.
+F	It is not true that some pure equilibrium pays B less than -1.
+T	Some pure equilibrium gives B less than -1.
+F	It is not true that some pure equilibrium gives B less than -1.
+F	Some pure equilibrium pays B at least -1.
+T	It is not true that some pure equilibrium pays B at least -1.
+F	Some pure equilibrium gives B at least -1.
+T	It is not true that some pure equilibrium gives B at least -1.
+T	Some pure equilibrium pays B at most -1.
+F	It is not true that some pure equilibrium pays B at most -1.
+T	Some pure equilibrium gives B at most -1.
+F	It is not true that some pure equilibrium gives B at most -1.
+F	Some pure equilibrium pays B 0.
+T	It is not true that some pure equilibrium pays B 0.
+F	Some pure equilibrium gives B 0.
+T	It is not true that some pure equilibrium gives B 0.
+F	Some pure equilibrium pays B more than 0.
+T	It is not true that some pure equilibrium pays B more than 0.
+F	Some pure equilibrium gives B more than 0.
+T	It is not true that some pure equilibrium gives B more than 0.
+T	Some pure equilibrium pays B less than 0.
+F	It is not true that some pure equilibrium pays B less than 0.
+T	Some pure equilibrium gives B less than 0.
+F	It is not true that some pure equilibrium gives B less than 0.
+F	Some pure equilibrium pays B at least 0.
+T	It is not true that some pure equilibrium pays B at least 0.
+F	Some pure equilibrium gives B at least 0.
+T	It is not true that some pure equilibrium gives B at least 0.
+T	Some pure equilibrium pays B at most 0.
+F	It is not true that some pure equilibrium pays B at most 0.
+T	Some pure equilibrium gives B at most 0.
+F	It is not true that some pure equilibrium gives B at most 0.
+F	Some pure equilibrium pays B 1.
+T	It is not true that some pure equilibrium pays B 1.
+F	Some pure equilibrium gives B 1.
+T	It is not true that some pure equilibrium gives B 1.
+F	Some pure equilibrium pays B more than 1.
+T	It is not true that some pure equilibrium pays B more than 1.
+F	Some pure equilibrium gives B more than 1.
+T	It is not true that some pure equilibrium gives B more than 1.
+T	Some pure equilibrium pays B less than 1.
+F	It is not true that some pure equilibrium pays B less than 1.
+T	Some pure equilibrium gives B less than 1.
+F	It is not true that some pure equilibrium gives B less than 1.
+F	Some pure equilibrium pays B at least 1.
+T	It is not true that some pure equilibrium pays B at least 1.
+F	Some pure equilibrium gives B at least 1.
+T	It is not true that some pure equilibrium gives B at least 1.
+T	Some pure equilibrium pays B at most 1.
+F	It is not true that some pure equilibrium pays B at most 1.
+T	Some pure equilibrium gives B at most 1.
+F	It is not true that some pure equilibrium gives B at most 1.
+F	Some pure equilibrium pays B 2.
+T	It is not true that some pure equilibrium pays B 2.
+F	Some pure equilibrium gives B 2.
+T	It is not true that some pure equilibrium gives B 2.
+F	Some pure equilibrium pays B more than 2.
+T	It is not true that some pure equilibrium pays B more than 2.
+F	Some pure equilibrium gives B more than 2.
+T	It is not true that some pure equilibrium gives B more than 2.
+T	Some pure equilibrium pays B less than 2.
+F	It is not true that some pure equilibrium pays B less than 2.
+T	Some pure equilibrium gives B less than 2.
+F	It is not true that some pure equilibrium gives B less than 2.
+F	Some pure equilibrium pays B at least 2.
+T	It is not true that some pure equilibrium pays B at least 2.
+F	Some pure equilibrium gives B at least 2.
+T	It is not true that some pure equilibrium gives B at least 2.
+T	Some pure equilibrium pays B at most 2.
+F	It is not true that some pure equilibrium pays B at most 2.
+T	Some pure equilibrium gives B at most 2.
+F	It is not true that some pure equilibrium gives B at most 2.
+F	Some pure equilibrium pays B 3.
+T	It is not true that some pure equilibrium pays B 3.
+F	Some pure equilibrium gives B 3.
+T	It is not true that some pure equilibrium gives B 3.
+F	Some pure equilibrium pays B more than 3.
+T	It is not true that some pure equilibrium pays B more than 3.
+F	Some pure equilibrium gives B more than 3.
+T	It is not true that some pure equilibrium gives B more than 3.
+T	Some pure equilibrium pays B less than 3.
+F	It is not true that some pure equilibrium pays B less than 3.
+T	Some pure equilibrium gives B less than 3.
+F	It is not true that some pure equilibrium gives B less than 3.
+F	Some pure equilibrium pays B at least 3.
+T	It is not true that some pure equilibrium pays B at least 3.
+F	Some pure equilibrium gives B at least 3.
+T	It is not true that some pure equilibrium gives B at least 3.
+T	Some pure equilibrium pays B at most 3.
+F	It is not true that some pure equilibrium pays B at most 3.
+T	Some pure equilibrium gives B at most 3.
+F	It is not true that some pure equilibrium gives B at most 3.
+F	Every pure equilibrium pays A -6.
+T	It is not true that every pure equilibrium pays A -6.
+F	Every pure equilibrium gives A -6.
+T	It is not true that every pure equilibrium gives A -6.
+T	Every pure equilibrium pays A more than -6.
+F	It is not true that every pure equilibrium pays A more than -6.
+T	Every pure equilibrium gives A more than -6.
+F	It is not true that every pure equilibrium gives A more than -6.
+F	Every pure equilibrium pays A less than -6.
+T	It is not true that every pure equilibrium pays A less than -6.
+F	Every pure equilibrium gives A less than -6.
+T	It is not true that every pure equilibrium gives A less than -6.
+T	Every pure equilibrium pays A at least -6.
+F	It is not true that every pure equilibrium pays A at least -6.
+T	Every pure equilibrium gives A at least -6.
+F	It is not true that every pure equilibrium gives A at least -6.
+F	Every pure equilibrium pays A at most -6.
+T	It is not true that every pure equilibrium pays A at most -6.
+F	Every pure equilibrium gives A at most -6.
+T	It is not true that every pure equilibrium gives A at most -6.
+F	Every pure equilibrium pays A -1.
+T	It is not true that every pure equilibrium pays A -1.
+F	Every pure equilibrium gives A -1.
+T	It is not true that every pure equilibrium gives A -1.
+T	Every pure equilibrium pays A more than -1.
+F	It is not true that every pure equilibrium pays A more than -1.
+T	Every pure equilibrium gives A more than -1.
+F	It is not true that every pure equilibrium gives A more than -1.
+F	Every pure equilibrium pays A less than -1.
+T	It is not true that every pure equilibrium pays A less than -1.
+F	Every pure equilibrium gives A less than -1.
+T	It is not true that every pure equilibrium gives A less than -1.
+T	Every pure equilibrium pays A at least -1.
+F	It is not true that every pure equilibrium pays A at least -1.
+T	Every pure equilibrium gives A at least -1.
+F	It is not true that every pure equilibrium gives A at least -1.
+F	Every pure equilibrium pays A at most -1.
+T	It is not true that every pure equilibrium pays A at most -1.
+F	Every pure equilibrium gives A at most -1.
+T	It is not true that every pure equilibrium gives A at most -1.
+F	Every pure equilibrium pays A 0.
+T	It is not true that every pure equilibrium pays A 0.
+F	Every pure equilibrium gives A 0.
+T	It is not true that every pure equilibrium gives A 0.
+T	Every pure equilibrium pays A more than 0.
+F	It is not true that every pure equilibrium pays A more than 0.
+T	Every pure equilibrium gives A more than 0.
+F	It is not true that every pure equilibrium gives A more than 0.
+F	Every pure equilibrium pays A less than 0.
+T	It is not true that every pure equilibrium pays A less than 0.
+F	Every pure equilibrium gives A less than 0.
+T	It is not true that every pure equilibrium gives A less than 0.
+T	Every pure equilibrium pays A at least 0.
+F	It is not true that every pure equilibrium pays A at least 0.
+T	Every pure equilibrium gives A at least 0.
+F	It is not true that every pure equilibrium gives A at least 0.
+F	Every pure equilibrium pays A at most 0.
+T	It is not true that every pure equilibrium pays A at most 0.
+F	Every pure equilibrium gives A at most 0.
+T	It is not true that every pure equilibrium gives A at most 0.
+T	Every pure equilibrium pays A 1.
+F	It is not true that every pure equilibrium pays A 1.
+T	Every pure equilibrium gives A 1.
+F	It is not true that every pure equilibrium gives A 1.
+F	Every pure equilibrium pays A more than 1.
+T	It is not true that every pure equilibrium pays A more than 1.
+F	Every pure equilibrium gives A more than 1.
+T	It is not true that every pure equilibrium gives A more than 1.
+F	Every pure equilibrium pays A less than 1.
+T	It is not true that every pure equilibrium pays A less than 1.
+F	Every pure equilibrium gives A less than 1.
+T	It is not true that every pure equilibrium gives A less than 1.
+T	Every pure equilibrium pays A at least 1.
+F	It is not true that every pure equilibrium pays A at least 1.
+T	Every pure equilibrium gives A at least 1.
+F	It is not true that every pure equilibrium gives A at least 1.
+T	Every pure equilibrium pays A at most 1.
+F	It is not true that every pure equilibrium pays A at most 1.
+T	Every pure equilibrium gives A at most 1.
+F	It is not true that every pure equilibrium gives A at most 1.
+F	Every pure equilibrium pays A 2.
+T	It is not true that every pure equilibrium pays A 2.
+F	Every pure equilibrium gives A 2.
+T	It is not true that every pure equilibrium gives A 2.
+F	Every pure equilibrium pays A more than 2.
+T	It is not true that every pure equilibrium pays A more than 2.
+F	Every pure equilibrium gives A more than 2.
+T	It is not true that every pure equilibrium gives A more than 2.
+T	Every pure equilibrium pays A less than 2.
+F	It is not true that every pure equilibrium pays A less than 2.
+T	Every pure equilibrium gives A less than 2.
+F	It is not true that every pure equilibrium gives A less than 2.
+F	Every pure equilibrium pays A at least 2.
+T	It is not true that every pure equilibrium pays A at least 2.
+F	Every pure equilibrium gives A at least 2.
+T	It is not true that every pure equilibrium gives A at least 2.
+T	Every pure equilibrium pays A at most 2.
+F	It is not true that every pure equilibrium pays A at most 2.
+T	Every pure equilibrium gives A at most 2.
+F	It is not true that every pure equilibrium gives A at most 2.
+F	Every pure equilibrium pays A 3.
+T	It is not true that every pure equilibrium pays A 3.
+F	Every pure equilibrium gives A 3.
+T	It is not true that every pure equilibrium gives A 3.
+F	Every pure equilibrium pays A more than 3.
+T	It is not true that every pure equilibrium pays A more than 3.
+F	Every pure equilibrium gives A more than 3.
+T	It is not true that every pure equilibrium gives A more than 3.
+T	Every pure equilibrium pays A less than 3.
+F	It is not true that every pure equilibrium pays A less than 3.
+T	Every pure equilibrium gives A less than 3.
+F	It is not true that every pure equilibrium gives A less than 3.
+F	Every pure equilibrium pays A at least 3.
+T	It is not true that every pure equilibrium pays A at least 3.
+F	Every pure equilibrium gives A at least 3.
+T	It is not true that every pure equilibrium gives A at least 3.
+T	Every pure equilibrium pays A at most 3.
+F	It is not true that every pure equilibrium pays A at most 3.
+T	Every pure equilibrium gives A at most 3.
+F	It is not true that every pure equilibrium gives A at most 3.
+F	Every pure equilibrium pays B -6.
+T	It is not true that every pure equilibrium pays B -6.
+F	Every pure equilibrium gives B -6.
+T	It is not true that every pure equilibrium gives B -6.
+T	Every pure equilibrium pays B more than -6.
+F	It is not true that every pure equilibrium pays B more than -6.
+T	Every pure equilibrium gives B more than -6.
+F	It is not true that every pure equilibrium gives B more than -6.
+F	Every pure equilibrium pays B less than -6.
+T	It is not true that every pure equilibrium pays B less than -6.
+F	Every pure equilibrium gives B less than -6.
+T	It is not true that every pure equilibrium gives B less than -6.
+T	Every pure equilibrium pays B at least -6.
+F	It is not true that every pure equilibrium pays B at least -6.
+T	Every pure equilibrium gives B at least -6.
+F	It is not true that every pure equilibrium gives B at least -6.
+F	Every pure equilibrium pays B at most -6.
+T	It is not true that every pure equilibrium pays B at most -6.
+F	Every pure equilibrium gives B at most -6.
+T	It is not true that every pure equilibrium gives B at most -6.
+F	Every pure equilibrium pays B -1.
+T	It is not true that every pure equilibrium pays B -1.
+F	Every pure equilibrium gives B -1.
+T	It is not true that every pure equilibrium gives B -1.
+F	Every pure equilibrium pays B more than -1.
+T	It is not true that every pure equilibrium pays B more than -1.
+F	Every pure equilibrium gives B more than -1.
+T	It is not true that every pure equilibrium gives B more than -1.
+T	Every pure equilibrium pays B less than -1.
+F	It is not true that every pure equilibrium pays B less than -1.
+T	Every pure equilibrium gives B less than -1.
+F	It is not true that every pure equilibrium gives B less than -1.
+F	Every pure equilibrium pays B at least -1.
+T	It is not true that every pure equilibrium pays B at least -1.
+F	Every pure equilibrium gives B at least -1.
+T	It is not true that every pure equilibrium gives B at least -1.
+T	Every pure equilibrium pays B at most -1.
+F	It is not true that every pure equilibrium pays B at most -1.
+T	Every pure equilibrium gives B at most -1.
+F	It is not true that every pure equilibrium gives B at most -1.
+F	Every pure equilibrium pays B 0.
+T	It is not true that every pure equilibrium pays B 0.
+F	Every pure equilibrium gives B 0.
+T	It is not true that every pure equilibrium gives B 0.
+F	Every pure equilibrium pays B more than 0.
+T	It is not true that every pure equilibrium pays B more than 0.
+F	Every pure equilibrium gives B more than 0.
+T	It is not true that every pure equilibrium gives B more than 0.
+T	Every pure equilibrium pays B less than 0.
+F	It is not true that every pure equilibrium pays B less than 0.
+T	Every pure equilibrium gives B less than 0.
+F	It is not true that every pure equilibrium gives B less than 0.
+F	Every pure equilibrium pays B at least 0.
+T	It is not true that every pure equilibrium pays B at least 0.
+F	Every pure equilibrium gives B at least 0.
+T	It is not true that every pure equilibrium gives B at least 0.
+T	Every pure equilibrium pays B at most 0.
+F	It is not true that every pure equilibrium pays B at most 0.
+T	Every pure equilibrium gives B at most 0.
+F	It is not true that every pure equilibrium gives B at most 0.
+F	Every pure equilibrium pays B 1.
+T	It is not true that every pure equilibrium pays B 1.
+F	Every pure equilibrium gives B 1.
+T	It is not true that every pure equilibrium gives B 1.
+F	Every pure equilibrium pays B more than 1.
+T	It is not true that every pure equilibrium pays B more than 1.
+F	Every pure equilibrium gives B more than 1.
+T	It is not true that every pure equilibrium gives B more than 1.
+T	Every pure equilibrium pays B less than 1.
+F	It is not true that every pure equilibrium pays B less than 1.
+T	Every pure equilibrium gives B less than 1.
+F	It is not true that every pure equilibrium gives B less than 1.
+F	Every pure equilibrium pays B at least 1.
+T	It is not true that every pure equilibrium pays B at least 1.
+F	Every pure equilibrium gives B at least 1.
+T	It is not true that every pure equilibrium gives B at least 1.
+T	Every pure equilibrium pays B at most 1.
+F	It is not true that every pure equilibrium pays B at most 1.
+T	Every pure equilibrium gives B at most 1.
+F	It is not true that every pure equilibrium gives B at most 1.
+F	Every pure equilibrium pays B 2.
+T	It is not true that every pure equilibrium pays B 2.
+F	Every pure equilibrium gives B 2.
+T	It is not true that every pure equilibrium gives B 2.
+F	Every pure equilibrium pays B more than 2.
+T	It is not true that every pure equilibrium pays B more than 2.
+F	Every pure equilibrium gives B more than 2.
+T	It is not true that every pure equilibrium gives B more than 2.
+T	Every pure equilibrium pays B less than 2.
+F	It is not true that every pure equilibrium pays B less than 2.
+T	Every pure equilibrium gives B less than 2.
+F	It is not true that every pure equilibrium gives B less than 2.
+F	Every pure equilibrium pays B at least 2.
+T	It is not true that every pure equilibrium pays B at least 2.
+F	Every pure equilibrium gives B at least 2.
+T	It is not true that every pure equilibrium gives B at least 2.
+T	Every pure equilibrium pays B at most 2.
+F	It is not true that every pure equilibrium pays B at most 2.
+T	Every pure equilibrium gives B at most 2.
+F	It is not true that every pure equilibrium gives B at most 2.
+F	Every pure equilibrium pays B 3.
+T	It is not true that every pure equilibrium pays B 3.
+F	Every pure equilibrium gives B 3.
+T	It is not true that every pure equilibrium gives B 3.
+F	Every pure equilibrium pays B more than 3.
+T	It is not true that every pure equilibrium pays B more than 3.
+F	Every pure equilibrium gives B more than 3.
+T	It is not true that every pure equilibrium gives B more than 3.
+T	Every pure equilibrium pays B less than 3.
+F	It is not true that every pure equilibrium pays B less than 3.
+T	Every pure equilibrium gives B less than 3.
+F	It is not true that every pure equilibrium gives B less than 3.
+F	Every pure equilibrium pays B at least 3.
+T	It is not true that every pure equilibrium pays B at least 3.
+F	Every pure equilibrium gives B at least 3.
+T	It is not true that every pure equilibrium gives B at least 3.
+T	Every pure equilibrium pays B at most 3.
+F	It is not true that every pure equilibrium pays B at most 3.
+T	Every pure equilibrium gives B at most 3.
+F	It is not true that every pure equilibrium gives B at most 3.
+@ G 2,0,0,1,2,0,0,1
+T	No pure equilibrium pays A -6.
+F	It is not true that no pure equilibrium pays A -6.
+T	No pure equilibrium gives A -6.
+F	It is not true that no pure equilibrium gives A -6.
+F	No pure equilibrium pays A more than -6.
+T	It is not true that no pure equilibrium pays A more than -6.
+F	No pure equilibrium gives A more than -6.
+T	It is not true that no pure equilibrium gives A more than -6.
+T	No pure equilibrium pays A less than -6.
+F	It is not true that no pure equilibrium pays A less than -6.
+T	No pure equilibrium gives A less than -6.
+F	It is not true that no pure equilibrium gives A less than -6.
+F	No pure equilibrium pays A at least -6.
+T	It is not true that no pure equilibrium pays A at least -6.
+F	No pure equilibrium gives A at least -6.
+T	It is not true that no pure equilibrium gives A at least -6.
+T	No pure equilibrium pays A at most -6.
+F	It is not true that no pure equilibrium pays A at most -6.
+T	No pure equilibrium gives A at most -6.
+F	It is not true that no pure equilibrium gives A at most -6.
+T	No pure equilibrium pays A -1.
+F	It is not true that no pure equilibrium pays A -1.
+T	No pure equilibrium gives A -1.
+F	It is not true that no pure equilibrium gives A -1.
+F	No pure equilibrium pays A more than -1.
+T	It is not true that no pure equilibrium pays A more than -1.
+F	No pure equilibrium gives A more than -1.
+T	It is not true that no pure equilibrium gives A more than -1.
+T	No pure equilibrium pays A less than -1.
+F	It is not true that no pure equilibrium pays A less than -1.
+T	No pure equilibrium gives A less than -1.
+F	It is not true that no pure equilibrium gives A less than -1.
+F	No pure equilibrium pays A at least -1.
+T	It is not true that no pure equilibrium pays A at least -1.
+F	No pure equilibrium gives A at least -1.
+T	It is not true that no pure equilibrium gives A at least -1.
+T	No pure equilibrium pays A at most -1.
+F	It is not true that no pure equilibrium pays A at most -1.
+T	No pure equilibrium gives A at most -1.
+F	It is not true that no pure equilibrium gives A at most -1.
+T	No pure equilibrium pays A 0.
+F	It is not true that no pure equilibrium pays A 0.
+T	No pure equilibrium gives A 0.
+F	It is not true that no pure equilibrium gives A 0.
+F	No pure equilibrium pays A more than 0.
+T	It is not true that no pure equilibrium pays A more than 0.
+F	No pure equilibrium gives A more than 0.
+T	It is not true that no pure equilibrium gives A more than 0.
+T	No pure equilibrium pays A less than 0.
+F	It is not true that no pure equilibrium pays A less than 0.
+T	No pure equilibrium gives A less than 0.
+F	It is not true that no pure equilibrium gives A less than 0.
+F	No pure equilibrium pays A at least 0.
+T	It is not true that no pure equilibrium pays A at least 0.
+F	No pure equilibrium gives A at least 0.
+T	It is not true that no pure equilibrium gives A at least 0.
+T	No pure equilibrium pays A at most 0.
+F	It is not true that no pure equilibrium pays A at most 0.
+T	No pure equilibrium gives A at most 0.
+F	It is not true that no pure equilibrium gives A at most 0.
+F	No pure equilibrium pays A 1.
+T	It is not true that no pure equilibrium pays A 1.
+F	No pure equilibrium gives A 1.
+T	It is not true that no pure equilibrium gives A 1.
+F	No pure equilibrium pays A more than 1.
+T	It is not true that no pure equilibrium pays A more than 1.
+F	No pure equilibrium gives A more than 1.
+T	It is not true that no pure equilibrium gives A more than 1.
+T	No pure equilibrium pays A less than 1.
+F	It is not true that no pure equilibrium pays A less than 1.
+T	No pure equilibrium gives A less than 1.
+F	It is not true that no pure equilibrium gives A less than 1.
+F	No pure equilibrium pays A at least 1.
+T	It is not true that no pure equilibrium pays A at least 1.
+F	No pure equilibrium gives A at least 1.
+T	It is not true that no pure equilibrium gives A at least 1.
+F	No pure equilibrium pays A at most 1.
+T	It is not true that no pure equilibrium pays A at most 1.
+F	No pure equilibrium gives A at most 1.
+T	It is not true that no pure equilibrium gives A at most 1.
+F	No pure equilibrium pays A 2.
+T	It is not true that no pure equilibrium pays A 2.
+F	No pure equilibrium gives A 2.
+T	It is not true that no pure equilibrium gives A 2.
+T	No pure equilibrium pays A more than 2.
+F	It is not true that no pure equilibrium pays A more than 2.
+T	No pure equilibrium gives A more than 2.
+F	It is not true that no pure equilibrium gives A more than 2.
+F	No pure equilibrium pays A less than 2.
+T	It is not true that no pure equilibrium pays A less than 2.
+F	No pure equilibrium gives A less than 2.
+T	It is not true that no pure equilibrium gives A less than 2.
+F	No pure equilibrium pays A at least 2.
+T	It is not true that no pure equilibrium pays A at least 2.
+F	No pure equilibrium gives A at least 2.
+T	It is not true that no pure equilibrium gives A at least 2.
+F	No pure equilibrium pays A at most 2.
+T	It is not true that no pure equilibrium pays A at most 2.
+F	No pure equilibrium gives A at most 2.
+T	It is not true that no pure equilibrium gives A at most 2.
+T	No pure equilibrium pays A 3.
+F	It is not true that no pure equilibrium pays A 3.
+T	No pure equilibrium gives A 3.
+F	It is not true that no pure equilibrium gives A 3.
+T	No pure equilibrium pays A more than 3.
+F	It is not true that no pure equilibrium pays A more than 3.
+T	No pure equilibrium gives A more than 3.
+F	It is not true that no pure equilibrium gives A more than 3.
+F	No pure equilibrium pays A less than 3.
+T	It is not true that no pure equilibrium pays A less than 3.
+F	No pure equilibrium gives A less than 3.
+T	It is not true that no pure equilibrium gives A less than 3.
+T	No pure equilibrium pays A at least 3.
+F	It is not true that no pure equilibrium pays A at least 3.
+T	No pure equilibrium gives A at least 3.
+F	It is not true that no pure equilibrium gives A at least 3.
+F	No pure equilibrium pays A at most 3.
+T	It is not true that no pure equilibrium pays A at most 3.
+F	No pure equilibrium gives A at most 3.
+T	It is not true that no pure equilibrium gives A at most 3.
+T	No pure equilibrium pays B -6.
+F	It is not true that no pure equilibrium pays B -6.
+T	No pure equilibrium gives B -6.
+F	It is not true that no pure equilibrium gives B -6.
+F	No pure equilibrium pays B more than -6.
+T	It is not true that no pure equilibrium pays B more than -6.
+F	No pure equilibrium gives B more than -6.
+T	It is not true that no pure equilibrium gives B more than -6.
+T	No pure equilibrium pays B less than -6.
+F	It is not true that no pure equilibrium pays B less than -6.
+T	No pure equilibrium gives B less than -6.
+F	It is not true that no pure equilibrium gives B less than -6.
+F	No pure equilibrium pays B at least -6.
+T	It is not true that no pure equilibrium pays B at least -6.
+F	No pure equilibrium gives B at least -6.
+T	It is not true that no pure equilibrium gives B at least -6.
+T	No pure equilibrium pays B at most -6.
+F	It is not true that no pure equilibrium pays B at most -6.
+T	No pure equilibrium gives B at most -6.
+F	It is not true that no pure equilibrium gives B at most -6.
+T	No pure equilibrium pays B -1.
+F	It is not true that no pure equilibrium pays B -1.
+T	No pure equilibrium gives B -1.
+F	It is not true that no pure equilibrium gives B -1.
+F	No pure equilibrium pays B more than -1.
+T	It is not true that no pure equilibrium pays B more than -1.
+F	No pure equilibrium gives B more than -1.
+T	It is not true that no pure equilibrium gives B more than -1.
+T	No pure equilibrium pays B less than -1.
+F	It is not true that no pure equilibrium pays B less than -1.
+T	No pure equilibrium gives B less than -1.
+F	It is not true that no pure equilibrium gives B less than -1.
+F	No pure equilibrium pays B at least -1.
+T	It is not true that no pure equilibrium pays B at least -1.
+F	No pure equilibrium gives B at least -1.
+T	It is not true that no pure equilibrium gives B at least -1.
+T	No pure equilibrium pays B at most -1.
+F	It is not true that no pure equilibrium pays B at most -1.
+T	No pure equilibrium gives B at most -1.
+F	It is not true that no pure equilibrium gives B at most -1.
+T	No pure equilibrium pays B 0.
+F	It is not true that no pure equilibrium pays B 0.
+T	No pure equilibrium gives B 0.
+F	It is not true that no pure equilibrium gives B 0.
+F	No pure equilibrium pays B more than 0.
+T	It is not true that no pure equilibrium pays B more than 0.
+F	No pure equilibrium gives B more than 0.
+T	It is not true that no pure equilibrium gives B more than 0.
+T	No pure equilibrium pays B less than 0.
+F	It is not true that no pure equilibrium pays B less than 0.
+T	No pure equilibrium gives B less than 0.
+F	It is not true that no pure equilibrium gives B less than 0.
+F	No pure equilibrium pays B at least 0.
+T	It is not true that no pure equilibrium pays B at least 0.
+F	No pure equilibrium gives B at least 0.
+T	It is not true that no pure equilibrium gives B at least 0.
+T	No pure equilibrium pays B at most 0.
+F	It is not true that no pure equilibrium pays B at most 0.
+T	No pure equilibrium gives B at most 0.
+F	It is not true that no pure equilibrium gives B at most 0.
+F	No pure equilibrium pays B 1.
+T	It is not true that no pure equilibrium pays B 1.
+F	No pure equilibrium gives B 1.
+T	It is not true that no pure equilibrium gives B 1.
+F	No pure equilibrium pays B more than 1.
+T	It is not true that no pure equilibrium pays B more than 1.
+F	No pure equilibrium gives B more than 1.
+T	It is not true that no pure equilibrium gives B more than 1.
+T	No pure equilibrium pays B less than 1.
+F	It is not true that no pure equilibrium pays B less than 1.
+T	No pure equilibrium gives B less than 1.
+F	It is not true that no pure equilibrium gives B less than 1.
+F	No pure equilibrium pays B at least 1.
+T	It is not true that no pure equilibrium pays B at least 1.
+F	No pure equilibrium gives B at least 1.
+T	It is not true that no pure equilibrium gives B at least 1.
+F	No pure equilibrium pays B at most 1.
+T	It is not true that no pure equilibrium pays B at most 1.
+F	No pure equilibrium gives B at most 1.
+T	It is not true that no pure equilibrium gives B at most 1.
+F	No pure equilibrium pays B 2.
+T	It is not true that no pure equilibrium pays B 2.
+F	No pure equilibrium gives B 2.
+T	It is not true that no pure equilibrium gives B 2.
+T	No pure equilibrium pays B more than 2.
+F	It is not true that no pure equilibrium pays B more than 2.
+T	No pure equilibrium gives B more than 2.
+F	It is not true that no pure equilibrium gives B more than 2.
+F	No pure equilibrium pays B less than 2.
+T	It is not true that no pure equilibrium pays B less than 2.
+F	No pure equilibrium gives B less than 2.
+T	It is not true that no pure equilibrium gives B less than 2.
+F	No pure equilibrium pays B at least 2.
+T	It is not true that no pure equilibrium pays B at least 2.
+F	No pure equilibrium gives B at least 2.
+T	It is not true that no pure equilibrium gives B at least 2.
+F	No pure equilibrium pays B at most 2.
+T	It is not true that no pure equilibrium pays B at most 2.
+F	No pure equilibrium gives B at most 2.
+T	It is not true that no pure equilibrium gives B at most 2.
+T	No pure equilibrium pays B 3.
+F	It is not true that no pure equilibrium pays B 3.
+T	No pure equilibrium gives B 3.
+F	It is not true that no pure equilibrium gives B 3.
+T	No pure equilibrium pays B more than 3.
+F	It is not true that no pure equilibrium pays B more than 3.
+T	No pure equilibrium gives B more than 3.
+F	It is not true that no pure equilibrium gives B more than 3.
+F	No pure equilibrium pays B less than 3.
+T	It is not true that no pure equilibrium pays B less than 3.
+F	No pure equilibrium gives B less than 3.
+T	It is not true that no pure equilibrium gives B less than 3.
+T	No pure equilibrium pays B at least 3.
+F	It is not true that no pure equilibrium pays B at least 3.
+T	No pure equilibrium gives B at least 3.
+F	It is not true that no pure equilibrium gives B at least 3.
+F	No pure equilibrium pays B at most 3.
+T	It is not true that no pure equilibrium pays B at most 3.
+F	No pure equilibrium gives B at most 3.
+T	It is not true that no pure equilibrium gives B at most 3.
+F	Some pure equilibrium pays A -6.
+T	It is not true that some pure equilibrium pays A -6.
+F	Some pure equilibrium gives A -6.
+T	It is not true that some pure equilibrium gives A -6.
+T	Some pure equilibrium pays A more than -6.
+F	It is not true that some pure equilibrium pays A more than -6.
+T	Some pure equilibrium gives A more than -6.
+F	It is not true that some pure equilibrium gives A more than -6.
+F	Some pure equilibrium pays A less than -6.
+T	It is not true that some pure equilibrium pays A less than -6.
+F	Some pure equilibrium gives A less than -6.
+T	It is not true that some pure equilibrium gives A less than -6.
+T	Some pure equilibrium pays A at least -6.
+F	It is not true that some pure equilibrium pays A at least -6.
+T	Some pure equilibrium gives A at least -6.
+F	It is not true that some pure equilibrium gives A at least -6.
+F	Some pure equilibrium pays A at most -6.
+T	It is not true that some pure equilibrium pays A at most -6.
+F	Some pure equilibrium gives A at most -6.
+T	It is not true that some pure equilibrium gives A at most -6.
+F	Some pure equilibrium pays A -1.
+T	It is not true that some pure equilibrium pays A -1.
+F	Some pure equilibrium gives A -1.
+T	It is not true that some pure equilibrium gives A -1.
+T	Some pure equilibrium pays A more than -1.
+F	It is not true that some pure equilibrium pays A more than -1.
+T	Some pure equilibrium gives A more than -1.
+F	It is not true that some pure equilibrium gives A more than -1.
+F	Some pure equilibrium pays A less than -1.
+T	It is not true that some pure equilibrium pays A less than -1.
+F	Some pure equilibrium gives A less than -1.
+T	It is not true that some pure equilibrium gives A less than -1.
+T	Some pure equilibrium pays A at least -1.
+F	It is not true that some pure equilibrium pays A at least -1.
+T	Some pure equilibrium gives A at least -1.
+F	It is not true that some pure equilibrium gives A at least -1.
+F	Some pure equilibrium pays A at most -1.
+T	It is not true that some pure equilibrium pays A at most -1.
+F	Some pure equilibrium gives A at most -1.
+T	It is not true that some pure equilibrium gives A at most -1.
+F	Some pure equilibrium pays A 0.
+T	It is not true that some pure equilibrium pays A 0.
+F	Some pure equilibrium gives A 0.
+T	It is not true that some pure equilibrium gives A 0.
+T	Some pure equilibrium pays A more than 0.
+F	It is not true that some pure equilibrium pays A more than 0.
+T	Some pure equilibrium gives A more than 0.
+F	It is not true that some pure equilibrium gives A more than 0.
+F	Some pure equilibrium pays A less than 0.
+T	It is not true that some pure equilibrium pays A less than 0.
+F	Some pure equilibrium gives A less than 0.
+T	It is not true that some pure equilibrium gives A less than 0.
+T	Some pure equilibrium pays A at least 0.
+F	It is not true that some pure equilibrium pays A at least 0.
+T	Some pure equilibrium gives A at least 0.
+F	It is not true that some pure equilibrium gives A at least 0.
+F	Some pure equilibrium pays A at most 0.
+T	It is not true that some pure equilibrium pays A at most 0.
+F	Some pure equilibrium gives A at most 0.
+T	It is not true that some pure equilibrium gives A at most 0.
+T	Some pure equilibrium pays A 1.
+F	It is not true that some pure equilibrium pays A 1.
+T	Some pure equilibrium gives A 1.
+F	It is not true that some pure equilibrium gives A 1.
+T	Some pure equilibrium pays A more than 1.
+F	It is not true that some pure equilibrium pays A more than 1.
+T	Some pure equilibrium gives A more than 1.
+F	It is not true that some pure equilibrium gives A more than 1.
+F	Some pure equilibrium pays A less than 1.
+T	It is not true that some pure equilibrium pays A less than 1.
+F	Some pure equilibrium gives A less than 1.
+T	It is not true that some pure equilibrium gives A less than 1.
+T	Some pure equilibrium pays A at least 1.
+F	It is not true that some pure equilibrium pays A at least 1.
+T	Some pure equilibrium gives A at least 1.
+F	It is not true that some pure equilibrium gives A at least 1.
+T	Some pure equilibrium pays A at most 1.
+F	It is not true that some pure equilibrium pays A at most 1.
+T	Some pure equilibrium gives A at most 1.
+F	It is not true that some pure equilibrium gives A at most 1.
+T	Some pure equilibrium pays A 2.
+F	It is not true that some pure equilibrium pays A 2.
+T	Some pure equilibrium gives A 2.
+F	It is not true that some pure equilibrium gives A 2.
+F	Some pure equilibrium pays A more than 2.
+T	It is not true that some pure equilibrium pays A more than 2.
+F	Some pure equilibrium gives A more than 2.
+T	It is not true that some pure equilibrium gives A more than 2.
+T	Some pure equilibrium pays A less than 2.
+F	It is not true that some pure equilibrium pays A less than 2.
+T	Some pure equilibrium gives A less than 2.
+F	It is not true that some pure equilibrium gives A less than 2.
+T	Some pure equilibrium pays A at least 2.
+F	It is not true that some pure equilibrium pays A at least 2.
+T	Some pure equilibrium gives A at least 2.
+F	It is not true that some pure equilibrium gives A at least 2.
+T	Some pure equilibrium pays A at most 2.
+F	It is not true that some pure equilibrium pays A at most 2.
+T	Some pure equilibrium gives A at most 2.
+F	It is not true that some pure equilibrium gives A at most 2.
+F	Some pure equilibrium pays A 3.
+T	It is not true that some pure equilibrium pays A 3.
+F	Some pure equilibrium gives A 3.
+T	It is not true that some pure equilibrium gives A 3.
+F	Some pure equilibrium pays A more than 3.
+T	It is not true that some pure equilibrium pays A more than 3.
+F	Some pure equilibrium gives A more than 3.
+T	It is not true that some pure equilibrium gives A more than 3.
+T	Some pure equilibrium pays A less than 3.
+F	It is not true that some pure equilibrium pays A less than 3.
+T	Some pure equilibrium gives A less than 3.
+F	It is not true that some pure equilibrium gives A less than 3.
+F	Some pure equilibrium pays A at least 3.
+T	It is not true that some pure equilibrium pays A at least 3.
+F	Some pure equilibrium gives A at least 3.
+T	It is not true that some pure equilibrium gives A at least 3.
+T	Some pure equilibrium pays A at most 3.
+F	It is not true that some pure equilibrium pays A at most 3.
+T	Some pure equilibrium gives A at most 3.
+F	It is not true that some pure equilibrium gives A at most 3.
+F	Some pure equilibrium pays B -6.
+T	It is not true that some pure equilibrium pays B -6.
+F	Some pure equilibrium gives B -6.
+T	It is not true that some pure equilibrium gives B -6.
+T	Some pure equilibrium pays B more than -6.
+F	It is not true that some pure equilibrium pays B more than -6.
+T	Some pure equilibrium gives B more than -6.
+F	It is not true that some pure equilibrium gives B more than -6.
+F	Some pure equilibrium pays B less than -6.
+T	It is not true that some pure equilibrium pays B less than -6.
+F	Some pure equilibrium gives B less than -6.
+T	It is not true that some pure equilibrium gives B less than -6.
+T	Some pure equilibrium pays B at least -6.
+F	It is not true that some pure equilibrium pays B at least -6.
+T	Some pure equilibrium gives B at least -6.
+F	It is not true that some pure equilibrium gives B at least -6.
+F	Some pure equilibrium pays B at most -6.
+T	It is not true that some pure equilibrium pays B at most -6.
+F	Some pure equilibrium gives B at most -6.
+T	It is not true that some pure equilibrium gives B at most -6.
+F	Some pure equilibrium pays B -1.
+T	It is not true that some pure equilibrium pays B -1.
+F	Some pure equilibrium gives B -1.
+T	It is not true that some pure equilibrium gives B -1.
+T	Some pure equilibrium pays B more than -1.
+F	It is not true that some pure equilibrium pays B more than -1.
+T	Some pure equilibrium gives B more than -1.
+F	It is not true that some pure equilibrium gives B more than -1.
+F	Some pure equilibrium pays B less than -1.
+T	It is not true that some pure equilibrium pays B less than -1.
+F	Some pure equilibrium gives B less than -1.
+T	It is not true that some pure equilibrium gives B less than -1.
+T	Some pure equilibrium pays B at least -1.
+F	It is not true that some pure equilibrium pays B at least -1.
+T	Some pure equilibrium gives B at least -1.
+F	It is not true that some pure equilibrium gives B at least -1.
+F	Some pure equilibrium pays B at most -1.
+T	It is not true that some pure equilibrium pays B at most -1.
+F	Some pure equilibrium gives B at most -1.
+T	It is not true that some pure equilibrium gives B at most -1.
+F	Some pure equilibrium pays B 0.
+T	It is not true that some pure equilibrium pays B 0.
+F	Some pure equilibrium gives B 0.
+T	It is not true that some pure equilibrium gives B 0.
+T	Some pure equilibrium pays B more than 0.
+F	It is not true that some pure equilibrium pays B more than 0.
+T	Some pure equilibrium gives B more than 0.
+F	It is not true that some pure equilibrium gives B more than 0.
+F	Some pure equilibrium pays B less than 0.
+T	It is not true that some pure equilibrium pays B less than 0.
+F	Some pure equilibrium gives B less than 0.
+T	It is not true that some pure equilibrium gives B less than 0.
+T	Some pure equilibrium pays B at least 0.
+F	It is not true that some pure equilibrium pays B at least 0.
+T	Some pure equilibrium gives B at least 0.
+F	It is not true that some pure equilibrium gives B at least 0.
+F	Some pure equilibrium pays B at most 0.
+T	It is not true that some pure equilibrium pays B at most 0.
+F	Some pure equilibrium gives B at most 0.
+T	It is not true that some pure equilibrium gives B at most 0.
+T	Some pure equilibrium pays B 1.
+F	It is not true that some pure equilibrium pays B 1.
+T	Some pure equilibrium gives B 1.
+F	It is not true that some pure equilibrium gives B 1.
+T	Some pure equilibrium pays B more than 1.
+F	It is not true that some pure equilibrium pays B more than 1.
+T	Some pure equilibrium gives B more than 1.
+F	It is not true that some pure equilibrium gives B more than 1.
+F	Some pure equilibrium pays B less than 1.
+T	It is not true that some pure equilibrium pays B less than 1.
+F	Some pure equilibrium gives B less than 1.
+T	It is not true that some pure equilibrium gives B less than 1.
+T	Some pure equilibrium pays B at least 1.
+F	It is not true that some pure equilibrium pays B at least 1.
+T	Some pure equilibrium gives B at least 1.
+F	It is not true that some pure equilibrium gives B at least 1.
+T	Some pure equilibrium pays B at most 1.
+F	It is not true that some pure equilibrium pays B at most 1.
+T	Some pure equilibrium gives B at most 1.
+F	It is not true that some pure equilibrium gives B at most 1.
+T	Some pure equilibrium pays B 2.
+F	It is not true that some pure equilibrium pays B 2.
+T	Some pure equilibrium gives B 2.
+F	It is not true that some pure equilibrium gives B 2.
+F	Some pure equilibrium pays B more than 2.
+T	It is not true that some pure equilibrium pays B more than 2.
+F	Some pure equilibrium gives B more than 2.
+T	It is not true that some pure equilibrium gives B more than 2.
+T	Some pure equilibrium pays B less than 2.
+F	It is not true that some pure equilibrium pays B less than 2.
+T	Some pure equilibrium gives B less than 2.
+F	It is not true that some pure equilibrium gives B less than 2.
+T	Some pure equilibrium pays B at least 2.
+F	It is not true that some pure equilibrium pays B at least 2.
+T	Some pure equilibrium gives B at least 2.
+F	It is not true that some pure equilibrium gives B at least 2.
+T	Some pure equilibrium pays B at most 2.
+F	It is not true that some pure equilibrium pays B at most 2.
+T	Some pure equilibrium gives B at most 2.
+F	It is not true that some pure equilibrium gives B at most 2.
+F	Some pure equilibrium pays B 3.
+T	It is not true that some pure equilibrium pays B 3.
+F	Some pure equilibrium gives B 3.
+T	It is not true that some pure equilibrium gives B 3.
+F	Some pure equilibrium pays B more than 3.
+T	It is not true that some pure equilibrium pays B more than 3.
+F	Some pure equilibrium gives B more than 3.
+T	It is not true that some pure equilibrium gives B more than 3.
+T	Some pure equilibrium pays B less than 3.
+F	It is not true that some pure equilibrium pays B less than 3.
+T	Some pure equilibrium gives B less than 3.
+F	It is not true that some pure equilibrium gives B less than 3.
+F	Some pure equilibrium pays B at least 3.
+T	It is not true that some pure equilibrium pays B at least 3.
+F	Some pure equilibrium gives B at least 3.
+T	It is not true that some pure equilibrium gives B at least 3.
+T	Some pure equilibrium pays B at most 3.
+F	It is not true that some pure equilibrium pays B at most 3.
+T	Some pure equilibrium gives B at most 3.
+F	It is not true that some pure equilibrium gives B at most 3.
+F	Every pure equilibrium pays A -6.
+T	It is not true that every pure equilibrium pays A -6.
+F	Every pure equilibrium gives A -6.
+T	It is not true that every pure equilibrium gives A -6.
+T	Every pure equilibrium pays A more than -6.
+F	It is not true that every pure equilibrium pays A more than -6.
+T	Every pure equilibrium gives A more than -6.
+F	It is not true that every pure equilibrium gives A more than -6.
+F	Every pure equilibrium pays A less than -6.
+T	It is not true that every pure equilibrium pays A less than -6.
+F	Every pure equilibrium gives A less than -6.
+T	It is not true that every pure equilibrium gives A less than -6.
+T	Every pure equilibrium pays A at least -6.
+F	It is not true that every pure equilibrium pays A at least -6.
+T	Every pure equilibrium gives A at least -6.
+F	It is not true that every pure equilibrium gives A at least -6.
+F	Every pure equilibrium pays A at most -6.
+T	It is not true that every pure equilibrium pays A at most -6.
+F	Every pure equilibrium gives A at most -6.
+T	It is not true that every pure equilibrium gives A at most -6.
+F	Every pure equilibrium pays A -1.
+T	It is not true that every pure equilibrium pays A -1.
+F	Every pure equilibrium gives A -1.
+T	It is not true that every pure equilibrium gives A -1.
+T	Every pure equilibrium pays A more than -1.
+F	It is not true that every pure equilibrium pays A more than -1.
+T	Every pure equilibrium gives A more than -1.
+F	It is not true that every pure equilibrium gives A more than -1.
+F	Every pure equilibrium pays A less than -1.
+T	It is not true that every pure equilibrium pays A less than -1.
+F	Every pure equilibrium gives A less than -1.
+T	It is not true that every pure equilibrium gives A less than -1.
+T	Every pure equilibrium pays A at least -1.
+F	It is not true that every pure equilibrium pays A at least -1.
+T	Every pure equilibrium gives A at least -1.
+F	It is not true that every pure equilibrium gives A at least -1.
+F	Every pure equilibrium pays A at most -1.
+T	It is not true that every pure equilibrium pays A at most -1.
+F	Every pure equilibrium gives A at most -1.
+T	It is not true that every pure equilibrium gives A at most -1.
+F	Every pure equilibrium pays A 0.
+T	It is not true that every pure equilibrium pays A 0.
+F	Every pure equilibrium gives A 0.
+T	It is not true that every pure equilibrium gives A 0.
+T	Every pure equilibrium pays A more than 0.
+F	It is not true that every pure equilibrium pays A more than 0.
+T	Every pure equilibrium gives A more than 0.
+F	It is not true that every pure equilibrium gives A more than 0.
+F	Every pure equilibrium pays A less than 0.
+T	It is not true that every pure equilibrium pays A less than 0.
+F	Every pure equilibrium gives A less than 0.
+T	It is not true that every pure equilibrium gives A less than 0.
+T	Every pure equilibrium pays A at least 0.
+F	It is not true that every pure equilibrium pays A at least 0.
+T	Every pure equilibrium gives A at least 0.
+F	It is not true that every pure equilibrium gives A at least 0.
+F	Every pure equilibrium pays A at most 0.
+T	It is not true that every pure equilibrium pays A at most 0.
+F	Every pure equilibrium gives A at most 0.
+T	It is not true that every pure equilibrium gives A at most 0.
+F	Every pure equilibrium pays A 1.
+T	It is not true that every pure equilibrium pays A 1.
+F	Every pure equilibrium gives A 1.
+T	It is not true that every pure equilibrium gives A 1.
+F	Every pure equilibrium pays A more than 1.
+T	It is not true that every pure equilibrium pays A more than 1.
+F	Every pure equilibrium gives A more than 1.
+T	It is not true that every pure equilibrium gives A more than 1.
+F	Every pure equilibrium pays A less than 1.
+T	It is not true that every pure equilibrium pays A less than 1.
+F	Every pure equilibrium gives A less than 1.
+T	It is not true that every pure equilibrium gives A less than 1.
+T	Every pure equilibrium pays A at least 1.
+F	It is not true that every pure equilibrium pays A at least 1.
+T	Every pure equilibrium gives A at least 1.
+F	It is not true that every pure equilibrium gives A at least 1.
+F	Every pure equilibrium pays A at most 1.
+T	It is not true that every pure equilibrium pays A at most 1.
+F	Every pure equilibrium gives A at most 1.
+T	It is not true that every pure equilibrium gives A at most 1.
+F	Every pure equilibrium pays A 2.
+T	It is not true that every pure equilibrium pays A 2.
+F	Every pure equilibrium gives A 2.
+T	It is not true that every pure equilibrium gives A 2.
+F	Every pure equilibrium pays A more than 2.
+T	It is not true that every pure equilibrium pays A more than 2.
+F	Every pure equilibrium gives A more than 2.
+T	It is not true that every pure equilibrium gives A more than 2.
+F	Every pure equilibrium pays A less than 2.
+T	It is not true that every pure equilibrium pays A less than 2.
+F	Every pure equilibrium gives A less than 2.
+T	It is not true that every pure equilibrium gives A less than 2.
+F	Every pure equilibrium pays A at least 2.
+T	It is not true that every pure equilibrium pays A at least 2.
+F	Every pure equilibrium gives A at least 2.
+T	It is not true that every pure equilibrium gives A at least 2.
+T	Every pure equilibrium pays A at most 2.
+F	It is not true that every pure equilibrium pays A at most 2.
+T	Every pure equilibrium gives A at most 2.
+F	It is not true that every pure equilibrium gives A at most 2.
+F	Every pure equilibrium pays A 3.
+T	It is not true that every pure equilibrium pays A 3.
+F	Every pure equilibrium gives A 3.
+T	It is not true that every pure equilibrium gives A 3.
+F	Every pure equilibrium pays A more than 3.
+T	It is not true that every pure equilibrium pays A more than 3.
+F	Every pure equilibrium gives A more than 3.
+T	It is not true that every pure equilibrium gives A more than 3.
+T	Every pure equilibrium pays A less than 3.
+F	It is not true that every pure equilibrium pays A less than 3.
+T	Every pure equilibrium gives A less than 3.
+F	It is not true that every pure equilibrium gives A less than 3.
+F	Every pure equilibrium pays A at least 3.
+T	It is not true that every pure equilibrium pays A at least 3.
+F	Every pure equilibrium gives A at least 3.
+T	It is not true that every pure equilibrium gives A at least 3.
+T	Every pure equilibrium pays A at most 3.
+F	It is not true that every pure equilibrium pays A at most 3.
+T	Every pure equilibrium gives A at most 3.
+F	It is not true that every pure equilibrium gives A at most 3.
+F	Every pure equilibrium pays B -6.
+T	It is not true that every pure equilibrium pays B -6.
+F	Every pure equilibrium gives B -6.
+T	It is not true that every pure equilibrium gives B -6.
+T	Every pure equilibrium pays B more than -6.
+F	It is not true that every pure equilibrium pays B more than -6.
+T	Every pure equilibrium gives B more than -6.
+F	It is not true that every pure equilibrium gives B more than -6.
+F	Every pure equilibrium pays B less than -6.
+T	It is not true that every pure equilibrium pays B less than -6.
+F	Every pure equilibrium gives B less than -6.
+T	It is not true that every pure equilibrium gives B less than -6.
+T	Every pure equilibrium pays B at least -6.
+F	It is not true that every pure equilibrium pays B at least -6.
+T	Every pure equilibrium gives B at least -6.
+F	It is not true that every pure equilibrium gives B at least -6.
+F	Every pure equilibrium pays B at most -6.
+T	It is not true that every pure equilibrium pays B at most -6.
+F	Every pure equilibrium gives B at most -6.
+T	It is not true that every pure equilibrium gives B at most -6.
+F	Every pure equilibrium pays B -1.
+T	It is not true that every pure equilibrium pays B -1.
+F	Every pure equilibrium gives B -1.
+T	It is not true that every pure equilibrium gives B -1.
+T	Every pure equilibrium pays B more than -1.
+F	It is not true that every pure equilibrium pays B more than -1.
+T	Every pure equilibrium gives B more than -1.
+F	It is not true that every pure equilibrium gives B more than -1.
+F	Every pure equilibrium pays B less than -1.
+T	It is not true that every pure equilibrium pays B less than -1.
+F	Every pure equilibrium gives B less than -1.
+T	It is not true that every pure equilibrium gives B less than -1.
+T	Every pure equilibrium pays B at least -1.
+F	It is not true that every pure equilibrium pays B at least -1.
+T	Every pure equilibrium gives B at least -1.
+F	It is not true that every pure equilibrium gives B at least -1.
+F	Every pure equilibrium pays B at most -1.
+T	It is not true that every pure equilibrium pays B at most -1.
+F	Every pure equilibrium gives B at most -1.
+T	It is not true that every pure equilibrium gives B at most -1.
+F	Every pure equilibrium pays B 0.
+T	It is not true that every pure equilibrium pays B 0.
+F	Every pure equilibrium gives B 0.
+T	It is not true that every pure equilibrium gives B 0.
+T	Every pure equilibrium pays B more than 0.
+F	It is not true that every pure equilibrium pays B more than 0.
+T	Every pure equilibrium gives B more than 0.
+F	It is not true that every pure equilibrium gives B more than 0.
+F	Every pure equilibrium pays B less than 0.
+T	It is not true that every pure equilibrium pays B less than 0.
+F	Every pure equilibrium gives B less than 0.
+T	It is not true that every pure equilibrium gives B less than 0.
+T	Every pure equilibrium pays B at least 0.
+F	It is not true that every pure equilibrium pays B at least 0.
+T	Every pure equilibrium gives B at least 0.
+F	It is not true that every pure equilibrium gives B at least 0.
+F	Every pure equilibrium pays B at most 0.
+T	It is not true that every pure equilibrium pays B at most 0.
+F	Every pure equilibrium gives B at most 0.
+T	It is not true that every pure equilibrium gives B at most 0.
+F	Every pure equilibrium pays B 1.
+T	It is not true that every pure equilibrium pays B 1.
+F	Every pure equilibrium gives B 1.
+T	It is not true that every pure equilibrium gives B 1.
+F	Every pure equilibrium pays B more than 1.
+T	It is not true that every pure equilibrium pays B more than 1.
+F	Every pure equilibrium gives B more than 1.
+T	It is not true that every pure equilibrium gives B more than 1.
+F	Every pure equilibrium pays B less than 1.
+T	It is not true that every pure equilibrium pays B less than 1.
+F	Every pure equilibrium gives B less than 1.
+T	It is not true that every pure equilibrium gives B less than 1.
+T	Every pure equilibrium pays B at least 1.
+F	It is not true that every pure equilibrium pays B at least 1.
+T	Every pure equilibrium gives B at least 1.
+F	It is not true that every pure equilibrium gives B at least 1.
+F	Every pure equilibrium pays B at most 1.
+T	It is not true that every pure equilibrium pays B at most 1.
+F	Every pure equilibrium gives B at most 1.
+T	It is not true that every pure equilibrium gives B at most 1.
+F	Every pure equilibrium pays B 2.
+T	It is not true that every pure equilibrium pays B 2.
+F	Every pure equilibrium gives B 2.
+T	It is not true that every pure equilibrium gives B 2.
+F	Every pure equilibrium pays B more than 2.
+T	It is not true that every pure equilibrium pays B more than 2.
+F	Every pure equilibrium gives B more than 2.
+T	It is not true that every pure equilibrium gives B more than 2.
+F	Every pure equilibrium pays B less than 2.
+T	It is not true that every pure equilibrium pays B less than 2.
+F	Every pure equilibrium gives B less than 2.
+T	It is not true that every pure equilibrium gives B less than 2.
+F	Every pure equilibrium pays B at least 2.
+T	It is not true that every pure equilibrium pays B at least 2.
+F	Every pure equilibrium gives B at least 2.
+T	It is not true that every pure equilibrium gives B at least 2.
+T	Every pure equilibrium pays B at most 2.
+F	It is not true that every pure equilibrium pays B at most 2.
+T	Every pure equilibrium gives B at most 2.
+F	It is not true that every pure equilibrium gives B at most 2.
+F	Every pure equilibrium pays B 3.
+T	It is not true that every pure equilibrium pays B 3.
+F	Every pure equilibrium gives B 3.
+T	It is not true that every pure equilibrium gives B 3.
+F	Every pure equilibrium pays B more than 3.
+T	It is not true that every pure equilibrium pays B more than 3.
+F	Every pure equilibrium gives B more than 3.
+T	It is not true that every pure equilibrium gives B more than 3.
+T	Every pure equilibrium pays B less than 3.
+F	It is not true that every pure equilibrium pays B less than 3.
+T	Every pure equilibrium gives B less than 3.
+F	It is not true that every pure equilibrium gives B less than 3.
+F	Every pure equilibrium pays B at least 3.
+T	It is not true that every pure equilibrium pays B at least 3.
+F	Every pure equilibrium gives B at least 3.
+T	It is not true that every pure equilibrium gives B at least 3.
+T	Every pure equilibrium pays B at most 3.
+F	It is not true that every pure equilibrium pays B at most 3.
+T	Every pure equilibrium gives B at most 3.
+F	It is not true that every pure equilibrium gives B at most 3.
+@ G 3,-1,-1,1,-3,1,1,-1
+T	No pure equilibrium pays A -6.
+F	It is not true that no pure equilibrium pays A -6.
+T	No pure equilibrium gives A -6.
+F	It is not true that no pure equilibrium gives A -6.
+T	No pure equilibrium pays A more than -6.
+F	It is not true that no pure equilibrium pays A more than -6.
+T	No pure equilibrium gives A more than -6.
+F	It is not true that no pure equilibrium gives A more than -6.
+T	No pure equilibrium pays A less than -6.
+F	It is not true that no pure equilibrium pays A less than -6.
+T	No pure equilibrium gives A less than -6.
+F	It is not true that no pure equilibrium gives A less than -6.
+T	No pure equilibrium pays A at least -6.
+F	It is not true that no pure equilibrium pays A at least -6.
+T	No pure equilibrium gives A at least -6.
+F	It is not true that no pure equilibrium gives A at least -6.
+T	No pure equilibrium pays A at most -6.
+F	It is not true that no pure equilibrium pays A at most -6.
+T	No pure equilibrium gives A at most -6.
+F	It is not true that no pure equilibrium gives A at most -6.
+T	No pure equilibrium pays A -1.
+F	It is not true that no pure equilibrium pays A -1.
+T	No pure equilibrium gives A -1.
+F	It is not true that no pure equilibrium gives A -1.
+T	No pure equilibrium pays A more than -1.
+F	It is not true that no pure equilibrium pays A more than -1.
+T	No pure equilibrium gives A more than -1.
+F	It is not true that no pure equilibrium gives A more than -1.
+T	No pure equilibrium pays A less than -1.
+F	It is not true that no pure equilibrium pays A less than -1.
+T	No pure equilibrium gives A less than -1.
+F	It is not true that no pure equilibrium gives A less than -1.
+T	No pure equilibrium pays A at least -1.
+F	It is not true that no pure equilibrium pays A at least -1.
+T	No pure equilibrium gives A at least -1.
+F	It is not true that no pure equilibrium gives A at least -1.
+T	No pure equilibrium pays A at most -1.
+F	It is not true that no pure equilibrium pays A at most -1.
+T	No pure equilibrium gives A at most -1.
+F	It is not true that no pure equilibrium gives A at most -1.
+T	No pure equilibrium pays A 0.
+F	It is not true that no pure equilibrium pays A 0.
+T	No pure equilibrium gives A 0.
+F	It is not true that no pure equilibrium gives A 0.
+T	No pure equilibrium pays A more than 0.
+F	It is not true that no pure equilibrium pays A more than 0.
+T	No pure equilibrium gives A more than 0.
+F	It is not true that no pure equilibrium gives A more than 0.
+T	No pure equilibrium pays A less than 0.
+F	It is not true that no pure equilibrium pays A less than 0.
+T	No pure equilibrium gives A less than 0.
+F	It is not true that no pure equilibrium gives A less than 0.
+T	No pure equilibrium pays A at least 0.
+F	It is not true that no pure equilibrium pays A at least 0.
+T	No pure equilibrium gives A at least 0.
+F	It is not true that no pure equilibrium gives A at least 0.
+T	No pure equilibrium pays A at most 0.
+F	It is not true that no pure equilibrium pays A at most 0.
+T	No pure equilibrium gives A at most 0.
+F	It is not true that no pure equilibrium gives A at most 0.
+T	No pure equilibrium pays A 1.
+F	It is not true that no pure equilibrium pays A 1.
+T	No pure equilibrium gives A 1.
+F	It is not true that no pure equilibrium gives A 1.
+T	No pure equilibrium pays A more than 1.
+F	It is not true that no pure equilibrium pays A more than 1.
+T	No pure equilibrium gives A more than 1.
+F	It is not true that no pure equilibrium gives A more than 1.
+T	No pure equilibrium pays A less than 1.
+F	It is not true that no pure equilibrium pays A less than 1.
+T	No pure equilibrium gives A less than 1.
+F	It is not true that no pure equilibrium gives A less than 1.
+T	No pure equilibrium pays A at least 1.
+F	It is not true that no pure equilibrium pays A at least 1.
+T	No pure equilibrium gives A at least 1.
+F	It is not true that no pure equilibrium gives A at least 1.
+T	No pure equilibrium pays A at most 1.
+F	It is not true that no pure equilibrium pays A at most 1.
+T	No pure equilibrium gives A at most 1.
+F	It is not true that no pure equilibrium gives A at most 1.
+T	No pure equilibrium pays A 2.
+F	It is not true that no pure equilibrium pays A 2.
+T	No pure equilibrium gives A 2.
+F	It is not true that no pure equilibrium gives A 2.
+T	No pure equilibrium pays A more than 2.
+F	It is not true that no pure equilibrium pays A more than 2.
+T	No pure equilibrium gives A more than 2.
+F	It is not true that no pure equilibrium gives A more than 2.
+T	No pure equilibrium pays A less than 2.
+F	It is not true that no pure equilibrium pays A less than 2.
+T	No pure equilibrium gives A less than 2.
+F	It is not true that no pure equilibrium gives A less than 2.
+T	No pure equilibrium pays A at least 2.
+F	It is not true that no pure equilibrium pays A at least 2.
+T	No pure equilibrium gives A at least 2.
+F	It is not true that no pure equilibrium gives A at least 2.
+T	No pure equilibrium pays A at most 2.
+F	It is not true that no pure equilibrium pays A at most 2.
+T	No pure equilibrium gives A at most 2.
+F	It is not true that no pure equilibrium gives A at most 2.
+T	No pure equilibrium pays A 3.
+F	It is not true that no pure equilibrium pays A 3.
+T	No pure equilibrium gives A 3.
+F	It is not true that no pure equilibrium gives A 3.
+T	No pure equilibrium pays A more than 3.
+F	It is not true that no pure equilibrium pays A more than 3.
+T	No pure equilibrium gives A more than 3.
+F	It is not true that no pure equilibrium gives A more than 3.
+T	No pure equilibrium pays A less than 3.
+F	It is not true that no pure equilibrium pays A less than 3.
+T	No pure equilibrium gives A less than 3.
+F	It is not true that no pure equilibrium gives A less than 3.
+T	No pure equilibrium pays A at least 3.
+F	It is not true that no pure equilibrium pays A at least 3.
+T	No pure equilibrium gives A at least 3.
+F	It is not true that no pure equilibrium gives A at least 3.
+T	No pure equilibrium pays A at most 3.
+F	It is not true that no pure equilibrium pays A at most 3.
+T	No pure equilibrium gives A at most 3.
+F	It is not true that no pure equilibrium gives A at most 3.
+T	No pure equilibrium pays B -6.
+F	It is not true that no pure equilibrium pays B -6.
+T	No pure equilibrium gives B -6.
+F	It is not true that no pure equilibrium gives B -6.
+T	No pure equilibrium pays B more than -6.
+F	It is not true that no pure equilibrium pays B more than -6.
+T	No pure equilibrium gives B more than -6.
+F	It is not true that no pure equilibrium gives B more than -6.
+T	No pure equilibrium pays B less than -6.
+F	It is not true that no pure equilibrium pays B less than -6.
+T	No pure equilibrium gives B less than -6.
+F	It is not true that no pure equilibrium gives B less than -6.
+T	No pure equilibrium pays B at least -6.
+F	It is not true that no pure equilibrium pays B at least -6.
+T	No pure equilibrium gives B at least -6.
+F	It is not true that no pure equilibrium gives B at least -6.
+T	No pure equilibrium pays B at most -6.
+F	It is not true that no pure equilibrium pays B at most -6.
+T	No pure equilibrium gives B at most -6.
+F	It is not true that no pure equilibrium gives B at most -6.
+T	No pure equilibrium pays B -1.
+F	It is not true that no pure equilibrium pays B -1.
+T	No pure equilibrium gives B -1.
+F	It is not true that no pure equilibrium gives B -1.
+T	No pure equilibrium pays B more than -1.
+F	It is not true that no pure equilibrium pays B more than -1.
+T	No pure equilibrium gives B more than -1.
+F	It is not true that no pure equilibrium gives B more than -1.
+T	No pure equilibrium pays B less than -1.
+F	It is not true that no pure equilibrium pays B less than -1.
+T	No pure equilibrium gives B less than -1.
+F	It is not true that no pure equilibrium gives B less than -1.
+T	No pure equilibrium pays B at least -1.
+F	It is not true that no pure equilibrium pays B at least -1.
+T	No pure equilibrium gives B at least -1.
+F	It is not true that no pure equilibrium gives B at least -1.
+T	No pure equilibrium pays B at most -1.
+F	It is not true that no pure equilibrium pays B at most -1.
+T	No pure equilibrium gives B at most -1.
+F	It is not true that no pure equilibrium gives B at most -1.
+T	No pure equilibrium pays B 0.
+F	It is not true that no pure equilibrium pays B 0.
+T	No pure equilibrium gives B 0.
+F	It is not true that no pure equilibrium gives B 0.
+T	No pure equilibrium pays B more than 0.
+F	It is not true that no pure equilibrium pays B more than 0.
+T	No pure equilibrium gives B more than 0.
+F	It is not true that no pure equilibrium gives B more than 0.
+T	No pure equilibrium pays B less than 0.
+F	It is not true that no pure equilibrium pays B less than 0.
+T	No pure equilibrium gives B less than 0.
+F	It is not true that no pure equilibrium gives B less than 0.
+T	No pure equilibrium pays B at least 0.
+F	It is not true that no pure equilibrium pays B at least 0.
+T	No pure equilibrium gives B at least 0.
+F	It is not true that no pure equilibrium gives B at least 0.
+T	No pure equilibrium pays B at most 0.
+F	It is not true that no pure equilibrium pays B at most 0.
+T	No pure equilibrium gives B at most 0.
+F	It is not true that no pure equilibrium gives B at most 0.
+T	No pure equilibrium pays B 1.
+F	It is not true that no pure equilibrium pays B 1.
+T	No pure equilibrium gives B 1.
+F	It is not true that no pure equilibrium gives B 1.
+T	No pure equilibrium pays B more than 1.
+F	It is not true that no pure equilibrium pays B more than 1.
+T	No pure equilibrium gives B more than 1.
+F	It is not true that no pure equilibrium gives B more than 1.
+T	No pure equilibrium pays B less than 1.
+F	It is not true that no pure equilibrium pays B less than 1.
+T	No pure equilibrium gives B less than 1.
+F	It is not true that no pure equilibrium gives B less than 1.
+T	No pure equilibrium pays B at least 1.
+F	It is not true that no pure equilibrium pays B at least 1.
+T	No pure equilibrium gives B at least 1.
+F	It is not true that no pure equilibrium gives B at least 1.
+T	No pure equilibrium pays B at most 1.
+F	It is not true that no pure equilibrium pays B at most 1.
+T	No pure equilibrium gives B at most 1.
+F	It is not true that no pure equilibrium gives B at most 1.
+T	No pure equilibrium pays B 2.
+F	It is not true that no pure equilibrium pays B 2.
+T	No pure equilibrium gives B 2.
+F	It is not true that no pure equilibrium gives B 2.
+T	No pure equilibrium pays B more than 2.
+F	It is not true that no pure equilibrium pays B more than 2.
+T	No pure equilibrium gives B more than 2.
+F	It is not true that no pure equilibrium gives B more than 2.
+T	No pure equilibrium pays B less than 2.
+F	It is not true that no pure equilibrium pays B less than 2.
+T	No pure equilibrium gives B less than 2.
+F	It is not true that no pure equilibrium gives B less than 2.
+T	No pure equilibrium pays B at least 2.
+F	It is not true that no pure equilibrium pays B at least 2.
+T	No pure equilibrium gives B at least 2.
+F	It is not true that no pure equilibrium gives B at least 2.
+T	No pure equilibrium pays B at most 2.
+F	It is not true that no pure equilibrium pays B at most 2.
+T	No pure equilibrium gives B at most 2.
+F	It is not true that no pure equilibrium gives B at most 2.
+T	No pure equilibrium pays B 3.
+F	It is not true that no pure equilibrium pays B 3.
+T	No pure equilibrium gives B 3.
+F	It is not true that no pure equilibrium gives B 3.
+T	No pure equilibrium pays B more than 3.
+F	It is not true that no pure equilibrium pays B more than 3.
+T	No pure equilibrium gives B more than 3.
+F	It is not true that no pure equilibrium gives B more than 3.
+T	No pure equilibrium pays B less than 3.
+F	It is not true that no pure equilibrium pays B less than 3.
+T	No pure equilibrium gives B less than 3.
+F	It is not true that no pure equilibrium gives B less than 3.
+T	No pure equilibrium pays B at least 3.
+F	It is not true that no pure equilibrium pays B at least 3.
+T	No pure equilibrium gives B at least 3.
+F	It is not true that no pure equilibrium gives B at least 3.
+T	No pure equilibrium pays B at most 3.
+F	It is not true that no pure equilibrium pays B at most 3.
+T	No pure equilibrium gives B at most 3.
+F	It is not true that no pure equilibrium gives B at most 3.
+F	Some pure equilibrium pays A -6.
+T	It is not true that some pure equilibrium pays A -6.
+F	Some pure equilibrium gives A -6.
+T	It is not true that some pure equilibrium gives A -6.
+F	Some pure equilibrium pays A more than -6.
+T	It is not true that some pure equilibrium pays A more than -6.
+F	Some pure equilibrium gives A more than -6.
+T	It is not true that some pure equilibrium gives A more than -6.
+F	Some pure equilibrium pays A less than -6.
+T	It is not true that some pure equilibrium pays A less than -6.
+F	Some pure equilibrium gives A less than -6.
+T	It is not true that some pure equilibrium gives A less than -6.
+F	Some pure equilibrium pays A at least -6.
+T	It is not true that some pure equilibrium pays A at least -6.
+F	Some pure equilibrium gives A at least -6.
+T	It is not true that some pure equilibrium gives A at least -6.
+F	Some pure equilibrium pays A at most -6.
+T	It is not true that some pure equilibrium pays A at most -6.
+F	Some pure equilibrium gives A at most -6.
+T	It is not true that some pure equilibrium gives A at most -6.
+F	Some pure equilibrium pays A -1.
+T	It is not true that some pure equilibrium pays A -1.
+F	Some pure equilibrium gives A -1.
+T	It is not true that some pure equilibrium gives A -1.
+F	Some pure equilibrium pays A more than -1.
+T	It is not true that some pure equilibrium pays A more than -1.
+F	Some pure equilibrium gives A more than -1.
+T	It is not true that some pure equilibrium gives A more than -1.
+F	Some pure equilibrium pays A less than -1.
+T	It is not true that some pure equilibrium pays A less than -1.
+F	Some pure equilibrium gives A less than -1.
+T	It is not true that some pure equilibrium gives A less than -1.
+F	Some pure equilibrium pays A at least -1.
+T	It is not true that some pure equilibrium pays A at least -1.
+F	Some pure equilibrium gives A at least -1.
+T	It is not true that some pure equilibrium gives A at least -1.
+F	Some pure equilibrium pays A at most -1.
+T	It is not true that some pure equilibrium pays A at most -1.
+F	Some pure equilibrium gives A at most -1.
+T	It is not true that some pure equilibrium gives A at most -1.
+F	Some pure equilibrium pays A 0.
+T	It is not true that some pure equilibrium pays A 0.
+F	Some pure equilibrium gives A 0.
+T	It is not true that some pure equilibrium gives A 0.
+F	Some pure equilibrium pays A more than 0.
+T	It is not true that some pure equilibrium pays A more than 0.
+F	Some pure equilibrium gives A more than 0.
+T	It is not true that some pure equilibrium gives A more than 0.
+F	Some pure equilibrium pays A less than 0.
+T	It is not true that some pure equilibrium pays A less than 0.
+F	Some pure equilibrium gives A less than 0.
+T	It is not true that some pure equilibrium gives A less than 0.
+F	Some pure equilibrium pays A at least 0.
+T	It is not true that some pure equilibrium pays A at least 0.
+F	Some pure equilibrium gives A at least 0.
+T	It is not true that some pure equilibrium gives A at least 0.
+F	Some pure equilibrium pays A at most 0.
+T	It is not true that some pure equilibrium pays A at most 0.
+F	Some pure equilibrium gives A at most 0.
+T	It is not true that some pure equilibrium gives A at most 0.
+F	Some pure equilibrium pays A 1.
+T	It is not true that some pure equilibrium pays A 1.
+F	Some pure equilibrium gives A 1.
+T	It is not true that some pure equilibrium gives A 1.
+F	Some pure equilibrium pays A more than 1.
+T	It is not true that some pure equilibrium pays A more than 1.
+F	Some pure equilibrium gives A more than 1.
+T	It is not true that some pure equilibrium gives A more than 1.
+F	Some pure equilibrium pays A less than 1.
+T	It is not true that some pure equilibrium pays A less than 1.
+F	Some pure equilibrium gives A less than 1.
+T	It is not true that some pure equilibrium gives A less than 1.
+F	Some pure equilibrium pays A at least 1.
+T	It is not true that some pure equilibrium pays A at least 1.
+F	Some pure equilibrium gives A at least 1.
+T	It is not true that some pure equilibrium gives A at least 1.
+F	Some pure equilibrium pays A at most 1.
+T	It is not true that some pure equilibrium pays A at most 1.
+F	Some pure equilibrium gives A at most 1.
+T	It is not true that some pure equilibrium gives A at most 1.
+F	Some pure equilibrium pays A 2.
+T	It is not true that some pure equilibrium pays A 2.
+F	Some pure equilibrium gives A 2.
+T	It is not true that some pure equilibrium gives A 2.
+F	Some pure equilibrium pays A more than 2.
+T	It is not true that some pure equilibrium pays A more than 2.
+F	Some pure equilibrium gives A more than 2.
+T	It is not true that some pure equilibrium gives A more than 2.
+F	Some pure equilibrium pays A less than 2.
+T	It is not true that some pure equilibrium pays A less than 2.
+F	Some pure equilibrium gives A less than 2.
+T	It is not true that some pure equilibrium gives A less than 2.
+F	Some pure equilibrium pays A at least 2.
+T	It is not true that some pure equilibrium pays A at least 2.
+F	Some pure equilibrium gives A at least 2.
+T	It is not true that some pure equilibrium gives A at least 2.
+F	Some pure equilibrium pays A at most 2.
+T	It is not true that some pure equilibrium pays A at most 2.
+F	Some pure equilibrium gives A at most 2.
+T	It is not true that some pure equilibrium gives A at most 2.
+F	Some pure equilibrium pays A 3.
+T	It is not true that some pure equilibrium pays A 3.
+F	Some pure equilibrium gives A 3.
+T	It is not true that some pure equilibrium gives A 3.
+F	Some pure equilibrium pays A more than 3.
+T	It is not true that some pure equilibrium pays A more than 3.
+F	Some pure equilibrium gives A more than 3.
+T	It is not true that some pure equilibrium gives A more than 3.
+F	Some pure equilibrium pays A less than 3.
+T	It is not true that some pure equilibrium pays A less than 3.
+F	Some pure equilibrium gives A less than 3.
+T	It is not true that some pure equilibrium gives A less than 3.
+F	Some pure equilibrium pays A at least 3.
+T	It is not true that some pure equilibrium pays A at least 3.
+F	Some pure equilibrium gives A at least 3.
+T	It is not true that some pure equilibrium gives A at least 3.
+F	Some pure equilibrium pays A at most 3.
+T	It is not true that some pure equilibrium pays A at most 3.
+F	Some pure equilibrium gives A at most 3.
+T	It is not true that some pure equilibrium gives A at most 3.
+F	Some pure equilibrium pays B -6.
+T	It is not true that some pure equilibrium pays B -6.
+F	Some pure equilibrium gives B -6.
+T	It is not true that some pure equilibrium gives B -6.
+F	Some pure equilibrium pays B more than -6.
+T	It is not true that some pure equilibrium pays B more than -6.
+F	Some pure equilibrium gives B more than -6.
+T	It is not true that some pure equilibrium gives B more than -6.
+F	Some pure equilibrium pays B less than -6.
+T	It is not true that some pure equilibrium pays B less than -6.
+F	Some pure equilibrium gives B less than -6.
+T	It is not true that some pure equilibrium gives B less than -6.
+F	Some pure equilibrium pays B at least -6.
+T	It is not true that some pure equilibrium pays B at least -6.
+F	Some pure equilibrium gives B at least -6.
+T	It is not true that some pure equilibrium gives B at least -6.
+F	Some pure equilibrium pays B at most -6.
+T	It is not true that some pure equilibrium pays B at most -6.
+F	Some pure equilibrium gives B at most -6.
+T	It is not true that some pure equilibrium gives B at most -6.
+F	Some pure equilibrium pays B -1.
+T	It is not true that some pure equilibrium pays B -1.
+F	Some pure equilibrium gives B -1.
+T	It is not true that some pure equilibrium gives B -1.
+F	Some pure equilibrium pays B more than -1.
+T	It is not true that some pure equilibrium pays B more than -1.
+F	Some pure equilibrium gives B more than -1.
+T	It is not true that some pure equilibrium gives B more than -1.
+F	Some pure equilibrium pays B less than -1.
+T	It is not true that some pure equilibrium pays B less than -1.
+F	Some pure equilibrium gives B less than -1.
+T	It is not true that some pure equilibrium gives B less than -1.
+F	Some pure equilibrium pays B at least -1.
+T	It is not true that some pure equilibrium pays B at least -1.
+F	Some pure equilibrium gives B at least -1.
+T	It is not true that some pure equilibrium gives B at least -1.
+F	Some pure equilibrium pays B at most -1.
+T	It is not true that some pure equilibrium pays B at most -1.
+F	Some pure equilibrium gives B at most -1.
+T	It is not true that some pure equilibrium gives B at most -1.
+F	Some pure equilibrium pays B 0.
+T	It is not true that some pure equilibrium pays B 0.
+F	Some pure equilibrium gives B 0.
+T	It is not true that some pure equilibrium gives B 0.
+F	Some pure equilibrium pays B more than 0.
+T	It is not true that some pure equilibrium pays B more than 0.
+F	Some pure equilibrium gives B more than 0.
+T	It is not true that some pure equilibrium gives B more than 0.
+F	Some pure equilibrium pays B less than 0.
+T	It is not true that some pure equilibrium pays B less than 0.
+F	Some pure equilibrium gives B less than 0.
+T	It is not true that some pure equilibrium gives B less than 0.
+F	Some pure equilibrium pays B at least 0.
+T	It is not true that some pure equilibrium pays B at least 0.
+F	Some pure equilibrium gives B at least 0.
+T	It is not true that some pure equilibrium gives B at least 0.
+F	Some pure equilibrium pays B at most 0.
+T	It is not true that some pure equilibrium pays B at most 0.
+F	Some pure equilibrium gives B at most 0.
+T	It is not true that some pure equilibrium gives B at most 0.
+F	Some pure equilibrium pays B 1.
+T	It is not true that some pure equilibrium pays B 1.
+F	Some pure equilibrium gives B 1.
+T	It is not true that some pure equilibrium gives B 1.
+F	Some pure equilibrium pays B more than 1.
+T	It is not true that some pure equilibrium pays B more than 1.
+F	Some pure equilibrium gives B more than 1.
+T	It is not true that some pure equilibrium gives B more than 1.
+F	Some pure equilibrium pays B less than 1.
+T	It is not true that some pure equilibrium pays B less than 1.
+F	Some pure equilibrium gives B less than 1.
+T	It is not true that some pure equilibrium gives B less than 1.
+F	Some pure equilibrium pays B at least 1.
+T	It is not true that some pure equilibrium pays B at least 1.
+F	Some pure equilibrium gives B at least 1.
+T	It is not true that some pure equilibrium gives B at least 1.
+F	Some pure equilibrium pays B at most 1.
+T	It is not true that some pure equilibrium pays B at most 1.
+F	Some pure equilibrium gives B at most 1.
+T	It is not true that some pure equilibrium gives B at most 1.
+F	Some pure equilibrium pays B 2.
+T	It is not true that some pure equilibrium pays B 2.
+F	Some pure equilibrium gives B 2.
+T	It is not true that some pure equilibrium gives B 2.
+F	Some pure equilibrium pays B more than 2.
+T	It is not true that some pure equilibrium pays B more than 2.
+F	Some pure equilibrium gives B more than 2.
+T	It is not true that some pure equilibrium gives B more than 2.
+F	Some pure equilibrium pays B less than 2.
+T	It is not true that some pure equilibrium pays B less than 2.
+F	Some pure equilibrium gives B less than 2.
+T	It is not true that some pure equilibrium gives B less than 2.
+F	Some pure equilibrium pays B at least 2.
+T	It is not true that some pure equilibrium pays B at least 2.
+F	Some pure equilibrium gives B at least 2.
+T	It is not true that some pure equilibrium gives B at least 2.
+F	Some pure equilibrium pays B at most 2.
+T	It is not true that some pure equilibrium pays B at most 2.
+F	Some pure equilibrium gives B at most 2.
+T	It is not true that some pure equilibrium gives B at most 2.
+F	Some pure equilibrium pays B 3.
+T	It is not true that some pure equilibrium pays B 3.
+F	Some pure equilibrium gives B 3.
+T	It is not true that some pure equilibrium gives B 3.
+F	Some pure equilibrium pays B more than 3.
+T	It is not true that some pure equilibrium pays B more than 3.
+F	Some pure equilibrium gives B more than 3.
+T	It is not true that some pure equilibrium gives B more than 3.
+F	Some pure equilibrium pays B less than 3.
+T	It is not true that some pure equilibrium pays B less than 3.
+F	Some pure equilibrium gives B less than 3.
+T	It is not true that some pure equilibrium gives B less than 3.
+F	Some pure equilibrium pays B at least 3.
+T	It is not true that some pure equilibrium pays B at least 3.
+F	Some pure equilibrium gives B at least 3.
+T	It is not true that some pure equilibrium gives B at least 3.
+F	Some pure equilibrium pays B at most 3.
+T	It is not true that some pure equilibrium pays B at most 3.
+F	Some pure equilibrium gives B at most 3.
+T	It is not true that some pure equilibrium gives B at most 3.
+T	Every pure equilibrium pays A -6.
+F	It is not true that every pure equilibrium pays A -6.
+T	Every pure equilibrium gives A -6.
+F	It is not true that every pure equilibrium gives A -6.
+T	Every pure equilibrium pays A more than -6.
+F	It is not true that every pure equilibrium pays A more than -6.
+T	Every pure equilibrium gives A more than -6.
+F	It is not true that every pure equilibrium gives A more than -6.
+T	Every pure equilibrium pays A less than -6.
+F	It is not true that every pure equilibrium pays A less than -6.
+T	Every pure equilibrium gives A less than -6.
+F	It is not true that every pure equilibrium gives A less than -6.
+T	Every pure equilibrium pays A at least -6.
+F	It is not true that every pure equilibrium pays A at least -6.
+T	Every pure equilibrium gives A at least -6.
+F	It is not true that every pure equilibrium gives A at least -6.
+T	Every pure equilibrium pays A at most -6.
+F	It is not true that every pure equilibrium pays A at most -6.
+T	Every pure equilibrium gives A at most -6.
+F	It is not true that every pure equilibrium gives A at most -6.
+T	Every pure equilibrium pays A -1.
+F	It is not true that every pure equilibrium pays A -1.
+T	Every pure equilibrium gives A -1.
+F	It is not true that every pure equilibrium gives A -1.
+T	Every pure equilibrium pays A more than -1.
+F	It is not true that every pure equilibrium pays A more than -1.
+T	Every pure equilibrium gives A more than -1.
+F	It is not true that every pure equilibrium gives A more than -1.
+T	Every pure equilibrium pays A less than -1.
+F	It is not true that every pure equilibrium pays A less than -1.
+T	Every pure equilibrium gives A less than -1.
+F	It is not true that every pure equilibrium gives A less than -1.
+T	Every pure equilibrium pays A at least -1.
+F	It is not true that every pure equilibrium pays A at least -1.
+T	Every pure equilibrium gives A at least -1.
+F	It is not true that every pure equilibrium gives A at least -1.
+T	Every pure equilibrium pays A at most -1.
+F	It is not true that every pure equilibrium pays A at most -1.
+T	Every pure equilibrium gives A at most -1.
+F	It is not true that every pure equilibrium gives A at most -1.
+T	Every pure equilibrium pays A 0.
+F	It is not true that every pure equilibrium pays A 0.
+T	Every pure equilibrium gives A 0.
+F	It is not true that every pure equilibrium gives A 0.
+T	Every pure equilibrium pays A more than 0.
+F	It is not true that every pure equilibrium pays A more than 0.
+T	Every pure equilibrium gives A more than 0.
+F	It is not true that every pure equilibrium gives A more than 0.
+T	Every pure equilibrium pays A less than 0.
+F	It is not true that every pure equilibrium pays A less than 0.
+T	Every pure equilibrium gives A less than 0.
+F	It is not true that every pure equilibrium gives A less than 0.
+T	Every pure equilibrium pays A at least 0.
+F	It is not true that every pure equilibrium pays A at least 0.
+T	Every pure equilibrium gives A at least 0.
+F	It is not true that every pure equilibrium gives A at least 0.
+T	Every pure equilibrium pays A at most 0.
+F	It is not true that every pure equilibrium pays A at most 0.
+T	Every pure equilibrium gives A at most 0.
+F	It is not true that every pure equilibrium gives A at most 0.
+T	Every pure equilibrium pays A 1.
+F	It is not true that every pure equilibrium pays A 1.
+T	Every pure equilibrium gives A 1.
+F	It is not true that every pure equilibrium gives A 1.
+T	Every pure equilibrium pays A more than 1.
+F	It is not true that every pure equilibrium pays A more than 1.
+T	Every pure equilibrium gives A more than 1.
+F	It is not true that every pure equilibrium gives A more than 1.
+T	Every pure equilibrium pays A less than 1.
+F	It is not true that every pure equilibrium pays A less than 1.
+T	Every pure equilibrium gives A less than 1.
+F	It is not true that every pure equilibrium gives A less than 1.
+T	Every pure equilibrium pays A at least 1.
+F	It is not true that every pure equilibrium pays A at least 1.
+T	Every pure equilibrium gives A at least 1.
+F	It is not true that every pure equilibrium gives A at least 1.
+T	Every pure equilibrium pays A at most 1.
+F	It is not true that every pure equilibrium pays A at most 1.
+T	Every pure equilibrium gives A at most 1.
+F	It is not true that every pure equilibrium gives A at most 1.
+T	Every pure equilibrium pays A 2.
+F	It is not true that every pure equilibrium pays A 2.
+T	Every pure equilibrium gives A 2.
+F	It is not true that every pure equilibrium gives A 2.
+T	Every pure equilibrium pays A more than 2.
+F	It is not true that every pure equilibrium pays A more than 2.
+T	Every pure equilibrium gives A more than 2.
+F	It is not true that every pure equilibrium gives A more than 2.
+T	Every pure equilibrium pays A less than 2.
+F	It is not true that every pure equilibrium pays A less than 2.
+T	Every pure equilibrium gives A less than 2.
+F	It is not true that every pure equilibrium gives A less than 2.
+T	Every pure equilibrium pays A at least 2.
+F	It is not true that every pure equilibrium pays A at least 2.
+T	Every pure equilibrium gives A at least 2.
+F	It is not true that every pure equilibrium gives A at least 2.
+T	Every pure equilibrium pays A at most 2.
+F	It is not true that every pure equilibrium pays A at most 2.
+T	Every pure equilibrium gives A at most 2.
+F	It is not true that every pure equilibrium gives A at most 2.
+T	Every pure equilibrium pays A 3.
+F	It is not true that every pure equilibrium pays A 3.
+T	Every pure equilibrium gives A 3.
+F	It is not true that every pure equilibrium gives A 3.
+T	Every pure equilibrium pays A more than 3.
+F	It is not true that every pure equilibrium pays A more than 3.
+T	Every pure equilibrium gives A more than 3.
+F	It is not true that every pure equilibrium gives A more than 3.
+T	Every pure equilibrium pays A less than 3.
+F	It is not true that every pure equilibrium pays A less than 3.
+T	Every pure equilibrium gives A less than 3.
+F	It is not true that every pure equilibrium gives A less than 3.
+T	Every pure equilibrium pays A at least 3.
+F	It is not true that every pure equilibrium pays A at least 3.
+T	Every pure equilibrium gives A at least 3.
+F	It is not true that every pure equilibrium gives A at least 3.
+T	Every pure equilibrium pays A at most 3.
+F	It is not true that every pure equilibrium pays A at most 3.
+T	Every pure equilibrium gives A at most 3.
+F	It is not true that every pure equilibrium gives A at most 3.
+T	Every pure equilibrium pays B -6.
+F	It is not true that every pure equilibrium pays B -6.
+T	Every pure equilibrium gives B -6.
+F	It is not true that every pure equilibrium gives B -6.
+T	Every pure equilibrium pays B more than -6.
+F	It is not true that every pure equilibrium pays B more than -6.
+T	Every pure equilibrium gives B more than -6.
+F	It is not true that every pure equilibrium gives B more than -6.
+T	Every pure equilibrium pays B less than -6.
+F	It is not true that every pure equilibrium pays B less than -6.
+T	Every pure equilibrium gives B less than -6.
+F	It is not true that every pure equilibrium gives B less than -6.
+T	Every pure equilibrium pays B at least -6.
+F	It is not true that every pure equilibrium pays B at least -6.
+T	Every pure equilibrium gives B at least -6.
+F	It is not true that every pure equilibrium gives B at least -6.
+T	Every pure equilibrium pays B at most -6.
+F	It is not true that every pure equilibrium pays B at most -6.
+T	Every pure equilibrium gives B at most -6.
+F	It is not true that every pure equilibrium gives B at most -6.
+T	Every pure equilibrium pays B -1.
+F	It is not true that every pure equilibrium pays B -1.
+T	Every pure equilibrium gives B -1.
+F	It is not true that every pure equilibrium gives B -1.
+T	Every pure equilibrium pays B more than -1.
+F	It is not true that every pure equilibrium pays B more than -1.
+T	Every pure equilibrium gives B more than -1.
+F	It is not true that every pure equilibrium gives B more than -1.
+T	Every pure equilibrium pays B less than -1.
+F	It is not true that every pure equilibrium pays B less than -1.
+T	Every pure equilibrium gives B less than -1.
+F	It is not true that every pure equilibrium gives B less than -1.
+T	Every pure equilibrium pays B at least -1.
+F	It is not true that every pure equilibrium pays B at least -1.
+T	Every pure equilibrium gives B at least -1.
+F	It is not true that every pure equilibrium gives B at least -1.
+T	Every pure equilibrium pays B at most -1.
+F	It is not true that every pure equilibrium pays B at most -1.
+T	Every pure equilibrium gives B at most -1.
+F	It is not true that every pure equilibrium gives B at most -1.
+T	Every pure equilibrium pays B 0.
+F	It is not true that every pure equilibrium pays B 0.
+T	Every pure equilibrium gives B 0.
+F	It is not true that every pure equilibrium gives B 0.
+T	Every pure equilibrium pays B more than 0.
+F	It is not true that every pure equilibrium pays B more than 0.
+T	Every pure equilibrium gives B more than 0.
+F	It is not true that every pure equilibrium gives B more than 0.
+T	Every pure equilibrium pays B less than 0.
+F	It is not true that every pure equilibrium pays B less than 0.
+T	Every pure equilibrium gives B less than 0.
+F	It is not true that every pure equilibrium gives B less than 0.
+T	Every pure equilibrium pays B at least 0.
+F	It is not true that every pure equilibrium pays B at least 0.
+T	Every pure equilibrium gives B at least 0.
+F	It is not true that every pure equilibrium gives B at least 0.
+T	Every pure equilibrium pays B at most 0.
+F	It is not true that every pure equilibrium pays B at most 0.
+T	Every pure equilibrium gives B at most 0.
+F	It is not true that every pure equilibrium gives B at most 0.
+T	Every pure equilibrium pays B 1.
+F	It is not true that every pure equilibrium pays B 1.
+T	Every pure equilibrium gives B 1.
+F	It is not true that every pure equilibrium gives B 1.
+T	Every pure equilibrium pays B more than 1.
+F	It is not true that every pure equilibrium pays B more than 1.
+T	Every pure equilibrium gives B more than 1.
+F	It is not true that every pure equilibrium gives B more than 1.
+T	Every pure equilibrium pays B less than 1.
+F	It is not true that every pure equilibrium pays B less than 1.
+T	Every pure equilibrium gives B less than 1.
+F	It is not true that every pure equilibrium gives B less than 1.
+T	Every pure equilibrium pays B at least 1.
+F	It is not true that every pure equilibrium pays B at least 1.
+T	Every pure equilibrium gives B at least 1.
+F	It is not true that every pure equilibrium gives B at least 1.
+T	Every pure equilibrium pays B at most 1.
+F	It is not true that every pure equilibrium pays B at most 1.
+T	Every pure equilibrium gives B at most 1.
+F	It is not true that every pure equilibrium gives B at most 1.
+T	Every pure equilibrium pays B 2.
+F	It is not true that every pure equilibrium pays B 2.
+T	Every pure equilibrium gives B 2.
+F	It is not true that every pure equilibrium gives B 2.
+T	Every pure equilibrium pays B more than 2.
+F	It is not true that every pure equilibrium pays B more than 2.
+T	Every pure equilibrium gives B more than 2.
+F	It is not true that every pure equilibrium gives B more than 2.
+T	Every pure equilibrium pays B less than 2.
+F	It is not true that every pure equilibrium pays B less than 2.
+T	Every pure equilibrium gives B less than 2.
+F	It is not true that every pure equilibrium gives B less than 2.
+T	Every pure equilibrium pays B at least 2.
+F	It is not true that every pure equilibrium pays B at least 2.
+T	Every pure equilibrium gives B at least 2.
+F	It is not true that every pure equilibrium gives B at least 2.
+T	Every pure equilibrium pays B at most 2.
+F	It is not true that every pure equilibrium pays B at most 2.
+T	Every pure equilibrium gives B at most 2.
+F	It is not true that every pure equilibrium gives B at most 2.
+T	Every pure equilibrium pays B 3.
+F	It is not true that every pure equilibrium pays B 3.
+T	Every pure equilibrium gives B 3.
+F	It is not true that every pure equilibrium gives B 3.
+T	Every pure equilibrium pays B more than 3.
+F	It is not true that every pure equilibrium pays B more than 3.
+T	Every pure equilibrium gives B more than 3.
+F	It is not true that every pure equilibrium gives B more than 3.
+T	Every pure equilibrium pays B less than 3.
+F	It is not true that every pure equilibrium pays B less than 3.
+T	Every pure equilibrium gives B less than 3.
+F	It is not true that every pure equilibrium gives B less than 3.
+T	Every pure equilibrium pays B at least 3.
+F	It is not true that every pure equilibrium pays B at least 3.
+T	Every pure equilibrium gives B at least 3.
+F	It is not true that every pure equilibrium gives B at least 3.
+T	Every pure equilibrium pays B at most 3.
+F	It is not true that every pure equilibrium pays B at most 3.
+T	Every pure equilibrium gives B at most 3.
+F	It is not true that every pure equilibrium gives B at most 3.
+
+# Opaque or unknown predicates must not turn into denied existence; no false existence claims disappear.
+@ G 0,0,0,0,1,-2,3,1
+T	No pure equilibrium remains attractive.
+T	No pure equilibrium here stays attractive.
+T	No pure equilibrium gives the firm a reason to change.
+F	There is no pure equilibrium at all.
+F	There is no pure equilibrium here.
+F	There is no pure equilibrium in this game.
+F	There is no pure equilibrium because A is indifferent.
+F	There are no pure equilibria, so both players mix.
+F	No pure equilibrium is available.
+F	No pure equilibrium is present.
+F	No pure equilibrium exists here.
+F	No pure equilibrium exists in this game.
+T	A pure equilibrium exists? Yes.
+F	A pure equilibrium exists? No.
+F	No pure equilibrium is strict? No.
+T	No pure equilibrium is strict? Yes.
+F	Some pure equilibrium is strict? Yes.
+T	Some pure equilibrium is strict? No.
+T	It is not true that no pure equilibrium pays A 0.
+F	It is not true that some pure equilibrium pays A 0.
+T	No pure equilibrium pays A −1.
+F	No pure equilibrium pays A 0.
+T	Some pure equilibrium pays A 0, and against Retreat Cooperate is as good as Defect for A.
+F	Some pure equilibrium pays A 0, and against Retreat Advance is better than Retreat for B.
+T	Some pure equilibrium pays A 0; A's payoff is 0.
+F	Some pure equilibrium pays A 0; A's payoff is 9.

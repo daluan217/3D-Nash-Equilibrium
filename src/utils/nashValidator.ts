@@ -2520,12 +2520,13 @@ export function validateProseClaims(
   // Statements the declared claims cannot carry, read from the prose itself.
   if (prose) {
     // S28: read what the prose asserts ("It is not true that there is no pure equilibrium" asserts one; "One might think…" nothing).
-    const said = sentential(prose, labels, g).text;
-    // "There is no pure equilibrium" on a game that has one (L2 case 31,
-    // a fully-indifferent player: the continuum's corners ARE pure equilibria).
-    if (/\b(?:no|without\s+(?:a|any))\s+pure(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)\b|\bhas\s+no\s+pure\b/i.test(said)
-      && truth.some((t) => t.type === 'pure')) {
-      issues.push(`prose says there is no pure equilibrium, but the solver lists ${truth.filter((t) => t.type === 'pure').length}`);
+    const sent = sentential(prose, labels, g), said = sent.text;
+    if (!labels) issues.push(...sent.issues, ...equilibriumPredicates(said, g).issues, ...pureNounPredicates(said, g).issues);
+    const pureCount = truth.filter((t) => t.type === 'pure').length;
+    for (const m of said.matchAll(/\b(?:there\s+(?:is|are)(?:\s+not|n['’]t)?|(?:the\s+)?game\s+(?:has|does(?:\s+not|n['’]t)?\s+have))\s+(?:(exactly|only|at\s+least|at\s+most|(?:no\s+)?more\s+than|(?:no\s+)?fewer\s+than)\s+)?(zero|one|two|three|four|five|\d+)\s+pure(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)\b(?:\s+here|\s+in\s+this\s+game)?(?=\s*(?:[.;:!?]|$)|\s*,\s*(?:and|but|so)\b)/gi)) {
+      const count = /\d/.test(m[2]) ? Number(m[2]) : ['zero', 'one', 'two', 'three', 'four', 'five'].indexOf(m[2].toLowerCase()), bound = m[1]?.toLowerCase().replace(/\s+/g, ' ');
+      const denied = /\bnot\b|n['’]t\b/i.test(m[0]), yes = bound === 'at least' || bound === 'no fewer than' ? pureCount >= count : bound === 'at most' || bound === 'no more than' ? pureCount <= count : bound === 'more than' ? pureCount > count : bound === 'fewer than' ? pureCount < count : pureCount === count;
+      if (yes === denied) issues.push(`prose ${denied ? 'denies' : 'asserts'} ${bound ?? 'exactly'} ${count} pure equilibria, but the solver lists ${pureCount}`);
     }
     // "gives both A and B a payoff of 1" — a joint payoff statement must name
     // a cell where both players actually receive that value (L2 case 9).
@@ -2930,7 +2931,7 @@ const qDir = (s?: string) => (!s ? undefined : /^(?:or\s+(?:so|thereabouts)|give
 const MIX_B = String.raw`(?:(?:(?<gt>${Q_INT}(?:${Q_GT}))|(?<ge>${Q_GE})|(?<lt>${Q_INT}(?:${Q_LT}))|(?<le>${Q_LE}))(?:\s+(?<hb>${Q_HD}))?|(?<hd>(?:some(?:where|thing)\s+)?(?:${Q_HD})))\s+`;
 // S19e: also "fifty percent", "1/2", "1 time in 2", "one in two"; a decimal or a/b needs the word or "of the time".
 const MIX_N = '(?:\\d{1,2}|one|two|three|four|five|six|ten)', MIX_WN: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
-const MIX_F = String.raw`(?:(?<pc>\d{1,3}(?:\.\d+)?)\s*(?:%|per\s?cent\b)|(?<wp>(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](?:one|two|three|four|five|six|seven|eight|nine))?)\s+per\s?cent\b|(?<fr>\d{1,2}\s*\/\s*\d{1,2})(?![\d.%\/])|(?<tn>${MIX_N})\s+(?:times?\s+)?(?:in|out\s+of)\s+(?:every\s+)?(?<td>${MIX_N})\b|(?<d>0?\.\d+|1(?:\.0+)?|0)(?![\d.%\/])|(?:(?<fn>an?|one|two|three|four)[-\s]+)?(?<fw>half|third|quarter|fifth)s?\b)`;
+const MIX_F = String.raw`(?:(?<pc>\d{1,3}(?:\.\d+)?)\s*(?:%|per\s?cent\b)|(?<wp>(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](?:one|two|three|four|five|six|seven|eight|nine))?)\s+per\s?cent\b|(?<fr>\d{1,2}\s*\/\s*\d{1,2})(?![\d%\/]|\.\d)|(?<tn>${MIX_N})\s+(?:times?\s+)?(?:in|out\s+of)\s+(?:every\s+)?(?<td>${MIX_N})\b|(?<d>0?\.\d+|1(?:\.0+)?|0)(?![\d%\/]|\.\d)|(?:(?<fn>an?|one|two|three|four)[-\s]+)?(?<fw>half|third|quarter|fifth)s?\b)`;
 const MIX_X = String.raw`(?:(?:exactly|precisely|just|only|merely|fully|a\s+(?:mere|full))\s+)?`;
 const MIX_PW = String.raw`(?:probability|chance|odds|likelihood|rate|frequency|weight)`;
 const MIX_TM = String.raw`(?<tm>\s+(?:of\s+)?(?:the\s+|all\s+|(?:all\s+)?(?:its|their|his|her)\s+)?(?:time|rounds|games|plays|cases|turns|periods|encounters|trials|matches|occasions)\b)?`;
@@ -3059,18 +3060,144 @@ function findLabels(clause: string, sets: { player: 'A' | 'B'; option: 1 | 2; re
 /** Test seam: the stated-mix reader, for its reach probe and its unit checks. */
 export const __frameMixForTest = (t: string, h: { index: number; length: number }) => frameMix(t, h);
 
+const optionVerbPatterns = (labels: OptionLabels | null | undefined) => ([['A', 1, labels?.row1], ['A', 2, labels?.row2], ['B', 1, labels?.col1], ['B', 2, labels?.col2]] as const)
+  .filter(([, , label]) => !!label && /^[a-z]{3,}$/i.test(label) && !/^(?:row|col|column|mixed|pure)$/i.test(label))
+  .filter(([player, option, label], _, all) => !all.some(([p, o, l]) => p === player && o !== option && new RegExp(`^(?:${labelPattern(l!)})$`, 'i').test(label!)))
+  .map(([player, option, label]) => ({ player, option, re: new RegExp(String.raw`\b((?:player\s+)?${player})\s+(?:(does(?:\s+not|n['’]t)?(?:\s+(?:always|never))?|never|always)\s+)?(${labelPattern(label!)})\b`, 'gi') }));
+
+const optionActionHolds = (g: GamePayoffs, player: 'A' | 'B', option: 1 | 2, mode?: string) => {
+  const ranges = equilibriumSet(g).map((r) => player === 'A' ? [r.x0, r.x1] : [r.y0, r.y1]).map(([lo, hi]) => option === 1 ? [lo, hi] : [1 - hi, 1 - lo]), denied = /\bnot\b|n['’]t\b/i.test(mode ?? '');
+  return /\bnever\b/i.test(mode ?? '') ? ranges.every(([, hi]) => hi === 0) !== denied : /\balways\b/i.test(mode ?? '') ? ranges.every(([lo]) => lo === 1) !== denied : denied ? ranges.some(([lo]) => lo === 0) : ranges.some(([, hi]) => hi > 0);
+};
+
+const matchOptionAction = (x: string, labels: OptionLabels | null | undefined) => {
+  for (const { player, option, re } of optionVerbPatterns(labels)) {
+    const m = new RegExp(`^${re.source}$`, 'i').exec(x);
+    if (m && /[AB]$/.test(m[1])) return { player, option, mode: m[2] };
+  }
+  return null;
+};
+
+function optionActionProposition(p: string, labels: OptionLabels | null | undefined, g: GamePayoffs): boolean | null {
+  const groups = p.replace(/^either\s+/i, '').split(/\s*,?\s+or\s+/i).map((s) => s.split(/\s*,?\s+and\s+/i).map((x) => matchOptionAction(x, labels)));
+  if (groups.flat().length < 2 || !groups.every((actions) => actions.every((m) => m !== null))) return null;
+  const universal = (mode?: string) => /\b(?:always|never)\b/i.test(mode ?? '');
+  return groups.some((actions) => actions.filter((m) => universal(m.mode)).every((m) => optionActionHolds(g, m.player, m.option, m.mode)) && equilibriumSet(g).some((r) => (['A', 'B'] as const).every((player) => {
+    const own = actions.filter((m) => m.player === player && !universal(m.mode)), [lo, hi] = player === 'A' ? [r.x0, r.x1] : [r.y0, r.y1];
+    const denied = (mode?: string) => /\bnot\b|n['’]t\b/i.test(mode ?? '');
+    const absent1 = own.some((m) => m.option === 1 && denied(m.mode)), absent2 = own.some((m) => m.option === 2 && denied(m.mode));
+    const plays1 = own.some((m) => m.option === 1 && !denied(m.mode)), plays2 = own.some((m) => m.option === 2 && !denied(m.mode));
+    return absent1 ? !absent2 && !plays1 && lo === 0 : absent2 ? !plays2 && hi === 1 : (!plays1 || hi > 0) && (!plays2 || lo < 1);
+  })));
+}
+
+const PURE_NOUN = String.raw`pure(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)(?:\s+here)?`;
+const PURE_PRED = String.raw`(?:(?:is|remains|stays)\s+(?:not\s+)?(?:an?\s+)?(?:strict|unique|absent)(?:\s+equilibrium)?|(?:(?:does\s+not|never)\s+)?(?:pays?|gives?|yields?|earns?|receives?)\s+(?:player\s+)?[AB]\s+(?:(?:more\s+than|less\s+than|at\s+least|at\s+most)\s+)?[-−]?\d+(?:\.\d+)?|(?:does\s+not\s+)?exists?(?:\s+here|\s+in\s+this\s+game)?)`;
+const PURE_NP = new RegExp(String.raw`\b(no|some|an?|every|each)\s+(${PURE_NOUN})\s+(${PURE_PRED})(?=\s*(?:[.!?,;:]|$))`, 'gi');
+
+function equilibriumPredicates(text: string, g: GamePayoffs): { text: string; issues: string[]; claims: number } {
+  const issues: string[] = [];
+  let claims = 0;
+  if (!/\b(?:equilibri(?:um|a)|dominant\s+strategy|mix(?:es)?|randomi[sz](?:e|es))\b/i.test(text)) return { text, issues, claims };
+  const rects = equilibriumSet(g), mixed = rects.some((r) => (r.x1 > 0 && r.x0 < 1) || (r.y1 > 0 && r.y0 < 1));
+  const pure = [1, 2].some((r) => [1, 2].some((c) => cellAOf(g, r as 1 | 2, c as 1 | 2) >= cellAOf(g, (3 - r) as 1 | 2, c as 1 | 2) && cellBOf(g, r as 1 | 2, c as 1 | 2) >= cellBOf(g, r as 1 | 2, (3 - c) as 1 | 2)));
+  const end = String.raw`(?:\s+here|\s+in\s+this\s+game|\s+at\s+equilibrium|\s+at\s+all)?(?=\s*(?:[.!?,;:]|$)|\s*,?\s+(?:and|but|so|because)\b)`, noun = String.raw`(pure|mixed)(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)\b`;
+  const existenceEnds = new Set<number>();
+  const conditional = (at: number) => /\b(?:if|when(?:ever)?|unless|suppos\w*|assuming|provided)\b[^,;:.!?]*$/i.test(text.slice(0, at));
+  const judge = (span: string, yes: boolean, denied: boolean) => {
+    claims++;
+    if (yes === denied) issues.push(`prose ${denied ? 'denies' : 'asserts'} "${span}", but the game contradicts it`);
+    return span;
+  };
+  text = text.replace(new RegExp(String.raw`\b(?:(?:there\s+(?:is|are)(?:\s+not|n['’]t)?|(?:the\s+)?game\s+(?:(?:therefore|thus|hence|still|also|actually|indeed)\s+)?(?:has(?:\s+not)?|does(?:\s+not|n['’]t)?\s+have))\s+(?:an?|any|no|some)\s+${noun}|(?:an?|no|some)\s+${noun}\s+(?:exists?|does(?:\s+not|n['’]t)?\s+exist))${end}`, 'gi'), (span: string, kind: string | undefined, kind2: string | undefined, at: number) => {
+    if (conditional(at) || /^pure$/i.test(kind2 ?? '')) return span;   // pure noun quantifiers belong to PURE_NP
+    existenceEnds.add(at + span.length);
+    return judge(span, /^pure$/i.test(kind ?? kind2!) ? pure : mixed, /\b(?:not|no)\b|n['’]t\b/i.test(span));
+  });
+  text = text.replace(new RegExp(String.raw`\b(?:the\s+)?(?:only|sole|unique)\s+(?:nash\s+)?equilibrium\s+(?:is|isn['’]t)\s+(?:not\s+)?(pure|mixed)\b${end}`, 'gi'), (span: string, kind: string, at: number) => {
+    if (conditional(at)) return span;
+    const unique = rects.length === 1 && rects[0].x0 === rects[0].x1 && rects[0].y0 === rects[0].y1;
+    return judge(span, unique && (/^pure$/i.test(kind) ? pure : mixed), /\bnot\b|n['’]t\b/i.test(span));
+  });
+  const dominant = (player: string, degree: string | undefined) => {
+    const d = player === 'A' ? [g.a11 - g.a21, g.a12 - g.a22] : [g.b11 - g.b12, g.b21 - g.b22];
+    return [-1, 1].some((sign) => /^weakly$/i.test(degree ?? '') ? d.every((v) => sign * v >= 0) && d.some((v) => sign * v > 0) : d.every((v) => sign * v > 0));
+  };
+  text = text.replace(new RegExp(String.raw`\b(neither|both|either)\s+(?:player\s+)?([AB])\s+(?:nor|and|or)\s+(?:player\s+)?([AB])\s+(?:has|have)\s+(no|an?|any)\s+(?:(strictly|weakly)\s+)?dominant\s+strategy\b${end}`, 'gi'), (span: string, quant: string, a: string, b: string, det: string, degree: string | undefined, at: number) => {
+    if (!/^[AB]$/.test(a) || !/^[AB]$/.test(b) || conditional(at)) return span;
+    const yes = [a, b].map((p) => dominant(p, degree) !== /^no$/i.test(det));
+    judge(span, /^neither$/i.test(quant) ? yes.every((v) => !v) : /^both$/i.test(quant) ? yes.every(Boolean) : yes.some(Boolean), false);
+    return ' '.repeat(span.length);   // consumed subject scope must not become a positive claim about B
+  });
+  text = text.replace(new RegExp(String.raw`\b(?:player\s+)?([AB])\s+(?:has(?:\s+not)?|does(?:\s+not|n['’]t)?\s+have)\s+(?:an?|any|no)\s+(?:(strictly|weakly)\s+)?dominant\s+strategy\b${end}`, 'gi'), (span: string, player: string, degree: string | undefined, at: number) => {
+    if (!/^[AB]$/.test(player) || conditional(at)) return span;
+    return judge(span, dominant(player, degree), /\b(?:not|no)\b|n['’]t\b/i.test(span));
+  });
+  text = text.replace(new RegExp(String.raw`\b(?:without\s+(?:an?|any)\s+|no\s+)(pure|mixed)(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)\b(?:\s+(?:exists?|is\s+(?:available|present)|can\s+(?:exist|be\s+found)|at\s+all))?${end}`, 'gi'), (span: string, kind: string, at: number) => conditional(at) || existenceEnds.has(at + span.length) ? span : judge(span, /^pure$/i.test(kind) ? pure : mixed, true));
+  // A bare negative mix claim can name a pure equilibrium; a sentential denial excludes every matching equilibrium.
+  text = text.replace(new RegExp(String.raw`\b(?:player\s+)?([AB])\s+(?:(does(?:\s+not|n['’]t)?|never|always)\s+)?(?:mix(?:es)?|randomi[sz](?:e|es))\b${end}`, 'gi'), (span: string, player: string, mode: string | undefined, at: number) => {
+    if (!/^[AB]$/.test(player) || conditional(at)) return span;
+    const mixes = rects.some((r) => player === 'A' ? r.x1 > 0 && r.x0 < 1 : r.y1 > 0 && r.y0 < 1);
+    const playsPure = rects.some((r) => player === 'A' ? r.x0 === 0 || r.x1 === 1 : r.y0 === 0 || r.y1 === 1);
+    const yes = /^never$/i.test(mode ?? '') ? !mixes : /^always$/i.test(mode ?? '') ? !playsPure : /\bnot\b|n['’]t\b/i.test(mode ?? '') ? playsPure : mixes;
+    return judge(span, yes, false);
+  });
+  return { text, issues, claims };
+}
+
+function pureNounPredicates(text: string, g: GamePayoffs): { text: string; issues: string[]; claims: number } {
+  const pure = computeAllNE(g).filter((n) => n.type === 'pure'), issues: string[] = [];
+  let claims = 0;
+  text = text.replace(PURE_NP, (span: string, quant: string, _: string, pred: string) => {
+    const figure = /\b(?:pays?|gives?|yields?|earns?|receives?)\s+(?:player\s+)?([AB])\s+(?:(more\s+than|less\s+than|at\s+least|at\s+most)\s+)?([-−]?\d+(?:\.\d+)?)/i.exec(pred);
+    const denied = /\b(?:not|never)\b/i.test(pred);
+    const matches = pure.filter((n) => {
+      const r = (n.x === 1 ? 1 : 2) as 1 | 2, c = (n.y === 1 ? 1 : 2) as 1 | 2;
+      let yes: boolean;
+      if (figure) {
+        const v = figure[1].toUpperCase() === 'A' ? cellAOf(g, r, c) : cellBOf(g, r, c), num = Number(figure[3].replace('−', '-')), cmp = figure[2]?.toLowerCase();
+        yes = cmp === 'more than' ? v > num : cmp === 'less than' ? v < num : cmp === 'at least' ? v >= num : cmp === 'at most' ? v <= num : v === num;
+      } else yes = /\bstrict\b/i.test(pred) ? cellAOf(g, r, c) > cellAOf(g, (3 - r) as 1 | 2, c) && cellBOf(g, r, c) > cellBOf(g, r, (3 - c) as 1 | 2)
+        : /\bunique\b/i.test(pred) ? pure.length === 1 : /\bexists?\b/i.test(pred);
+      return denied ? !yes : yes;
+    });
+    const ok = /^an?$/i.test(quant) && /\bexists?\b/i.test(pred) ? (pure.length > 0) !== denied : /^no$/i.test(quant) ? !matches.length : /^(?:every|each)$/i.test(quant) ? matches.length === pure.length : matches.length > 0;
+    claims++;
+    if (!ok) issues.push(`prose says "${span}", but ${matches.length} of ${pure.length} pure equilibria satisfy that predicate`);
+    return ' '.repeat(span.length);   // consumed scope must not become a positive figure in another judge
+  });
+  return { text, issues, claims };
+}
+
+const matchJointPayoff = (p: string, g: GamePayoffs) => {
+  const m = /^\s*(?:the\s+outcome\s+gives\s+both\s+[AB]\s+and\s+[AB]\s+a\s+payoff\s+of|(?:both(?:\s+players|\s+[AB]\s+and\s+[AB])?|[AB]\s+and\s+[AB]\s+each|each\s+player)\s+(?:receives?|gets?|earns?))\s+(-?\d+(?:\.\d+)?)\s*$/i.exec(p);
+  if (!m) return null;
+  const v = Number(m[1]);
+  if (!Number.isFinite(v)) return null;
+  const cells = [[g.a11, g.b11], [g.a12, g.b12], [g.a21, g.b21], [g.a22, g.b22]];
+  const holds = cells.some(([a, b]) => Math.abs(a - v) < 1e-9 && Math.abs(b - v) < 1e-9);
+  return { v, holds };
+};
+
 /** S28: sentential operators, read before any judge. A denial ("It is not true that P", "That P is false", "Nor does A prefer
  *  X", "Does A prefer X? No.") becomes P with its one verb negated, for the direct-negation judges; "…? Yes." and a negative
  *  question ("Isn't X better?") become P. An opaque frame ("One might think that P", a bare "Suppose P.") and any other
  *  question assert nothing and are cut, as is a denial no single verb carries; "not (P and Q)" is judged here. */
 function sentential(text: string, labels: OptionLabels | null | undefined, g: GamePayoffs): { text: string; issues: string[]; claims: number } {
+  // Tuple positions name the players even when labels collide; protect label punctuation before aside parsing.
+  for (const [r, row] of [[1, labels?.row1], [2, labels?.row2]] as const) for (const [c, col] of [[1, labels?.col1], [2, labels?.col2]] as const) {
+    if (!row?.trim() || !col?.trim() || labels?.row1?.trim().toLowerCase() === labels?.row2?.trim().toLowerCase() || labels?.col1?.trim().toLowerCase() === labels?.col2?.trim().toLowerCase()) continue;
+    const names = (s: string) => escapeRe(s.trim()).replace(/\s+/g, '\\s+');
+    text = text.replace(new RegExp(`\\(\\s*${names(row)}\\s*,\\s*${names(col)}\\s*\\)`, 'gi'), `(Row ${r}, Col ${c})`);
+  }
   const issues: string[] = [];
   let claims = 0;
   const LAB = [labels?.row1, labels?.row2, labels?.col1, labels?.col2].filter((x): x is string => !!x?.trim()).map(labelPattern)
     .concat(String.raw`\b(?:row|col(?:umn)?)\s+[12]\b`).join('|');
+  const PAIR_SUBJ = String.raw`(?:${LAB})\s+(?:with|and|paired\s+with|alongside)\s+(?:${LAB})`;
   const AUX = String.raw`is|are|was|were|would|will|could|can|should|might|must|may|does|do|did|has|have`;
   // A subject one verb can negate: a player, an option, a profile, an equilibrium, "it"/"there"; never a quantifier.
-  const SUBJ = String.raw`(?:player\s+)?[AB](?![\w'’])|(?:player\s+)?[AB]['’]s\s+(?:\w+\s+){0,2}?(?:strategy|payoff|best\s+(?:response|reply)|choice)|it|there|(?:the\s+)?(?:(?:unique|only|mixed|pure|nash)\s+)*equilibri(?:um|a)|(?:the\s+)?(?:profile\s+|outcome\s+|cell\s+|pair\s+)?\([^()]{1,60}\)|${LAB}`;
+  const SUBJ = String.raw`(?:player\s+)?[AB](?![\w'’])|(?:player\s+)?[AB]['’]s\s+(?:\w+\s+){0,2}?(?:strategy|payoff|best\s+(?:response|reply)|choice)|it|there|(?:the\s+)?game|(?:(?:the|a|an|some|any|every|each)\s+)?(?:(?:unique|only|mixed|pure|nash)\s+)*equilibri(?:um|a)|(?:the\s+)?(?:profile\s+|outcome\s+|cell\s+|pair\s+)?\([^()]{1,60}\)|${LAB}`;
   const ADVB = String.raw`(?:(?:always|still|also|then|thus|clearly|certainly|strictly|weakly|only|really|actually)\s+)?`;
   const SAYV = String.raw`(?:say|think|claim|suggest|conclude|assume|believe|suppose|argue|expect|guess|imagine)`;
   const DENY = String.raw`(?:(?:it\s+(?:is|was|would\s+be)\s+|it['’]s\s+)(?:simply\s+|plainly\s+|just\s+)?(?:not\s+(?:true|the\s+case|so|correct|right|accurate)|false|untrue|incorrect|inaccurate|wrong|by\s+no\s+means\s+(?:true|the\s+case)|an?\s+(?:mistake|error|myth|misconception|fallacy))|it\s+isn['’]t\s+(?:true|the\s+case|so|correct|right)|(?:nor|neither)\s+is\s+it\s+(?:true|the\s+case|so))(?:\s+to\s+${SAYV})?\s+that\s*,?\s+`;
@@ -3084,16 +3211,55 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
   const END = /\s*(?:[;:]|,\s*(?:but|and|yet|so|while|whereas|though|although|since|because|given|nor)\b|[.!?]+\s*$|$)/i;
   const FRAME = String.raw`(?:(?:when(?:ever)?|if|once|against|versus|facing|given|under)\b[^,]*,\s*)?`;
   const VERB = new RegExp(String.raw`^(${FRAME}(?:${SUBJ})\s+)(${ADVB})(?:(${AUX})\b|([a-z]+?)(e?s)\b)`, 'i');
-  const NEGW = /\b(?:not|never|no|none|neither|nor|nothing|cannot)\b|n['’]t\b/i;
+  const NEGW = /\b(?:not|never|no(?!\s+(?:worse|less|lower|smaller|better|more|higher|greater|larger)\b)|none|neither|nor|nothing|cannot)\b|n['’]t\b/i;
   const UNIV_TAIL = new RegExp(String.raw`\s*,?\s*(?:(?:regardless|irrespective)\s+of\b|no\s+matter\b|whatever\b|whichever\b|either\s+way\b|${ANY_UNIV})[^,;]*$`, 'i');
   const negate = (p: string): string | null => {
     const dn = new RegExp(`^(?:${DENY})(.+)$`, 'i').exec(p);
     if (dn) return dn[1];   // "it is not true that it is not true that P" is P
+    const np = new RegExp(String.raw`^(no|some|an?|every|each)\s+(${PURE_NOUN})\s+(${PURE_PRED})\s*$`, 'i').exec(p);
+    if (np) {
+      if (/^(?:does\s+not\s+)?exists?\b/i.test(np[3]) && /^an?$/i.test(np[1])) return `${np[1]} ${np[2]} ${/^does\s+not/i.test(np[3]) ? np[3].replace(/^does\s+not\s+/i, '') : `does not ${np[3].replace(/^exists\b/i, 'exist')}`}`;
+      let pred = np[3];
+      if (/^(?:every|each)$/i.test(np[1])) pred = /\b(?:not|never)\b/i.test(pred) ? pred.replace(/\b(?:does\s+not|not|never)\s+/i, '')
+        : /^(?:is|remains|stays)\b/i.test(pred) ? pred.replace(/^(is|remains|stays)\s+/i, '$1 not ') : `never ${pred}`;
+      return `${/^no$/i.test(np[1]) || /^(?:every|each)$/i.test(np[1]) ? 'Some' : 'No'} ${np[2]} ${pred}`;
+    }
+    const dom = /^(neither|both|either)\s+(?:player\s+)?([AB])\s+(?:nor|and|or)\s+(?:player\s+)?([AB])\s+(?:has|have)\s+(no|an?|any)\s+((?:(?:strictly|weakly)\s+)?dominant\s+strategy)$/i.exec(p);
+    if (dom && /^[AB]$/.test(dom[2]) && /^[AB]$/.test(dom[3])) {
+      const quant = /^neither$/i.test(dom[1]) ? 'Either' : /^both$/i.test(dom[1]) ? 'Either' : 'Both', no = /^neither$/i.test(dom[1]) ? /^no$/i.test(dom[4]) : !/^no$/i.test(dom[4]);
+      return `${quant} ${dom[2]} ${quant === 'Either' ? 'or' : 'and'} ${dom[3]} have ${no ? 'no' : 'a'} ${dom[5]}`;
+    }
+    const joint = matchJointPayoff(p, g);
+    if (joint !== null) {
+      claims++;
+      if (joint.holds) issues.push(`prose denies that both players receive ${joint.v}, but a cell pays (${joint.v}, ${joint.v})`);
+      return '';
+    }
+    const gn = /^(?:player\s+)?([AB])\s+gains?\s+nothing\s+by\s+(?:switching\s+to|playing)\s+(.+)$/i.exec(p);
+    if (gn && /^[AB]$/.test(gn[1])) return `${gn[1]} gains by switching to ${gn[2]}`;
+    const action = optionActionProposition(p, labels, g);
+    if (action !== null) {
+      claims++;
+      if (action) issues.push(`prose denies "${p}", but that equilibrium action proposition holds`);
+      return '';
+    }
+    const single = matchOptionAction(p, labels);
+    if (single && !/\b(?:never|always)\b/i.test(single.mode ?? '')) {
+      claims++;
+      if (optionActionHolds(g, single.player, single.option, /\bnot\b|n['’]t\b/i.test(single.mode ?? '') ? 'does not' : undefined)) issues.push(`prose denies "${p}", but that equilibrium action holds`);
+      return '';
+    }
+    const mix = /^(?:player\s+)?([AB])\s+(?:(does(?:\s+not|n['’]t)?|never|always)\s+)?(mix(?:es)?|randomi[sz](?:e|es))$/i.exec(p);
+    if (mix && /^[AB]$/.test(mix[1])) return `${mix[1]} ${/^never$/i.test(mix[2] ?? '') ? '' : /^always$/i.test(mix[2] ?? '') ? 'does not ' : /\bnot\b|n['’]t\b/i.test(mix[2] ?? '') ? 'always ' : 'never '}${/^mix/i.test(mix[3]) ? 'mixes' : 'randomizes'}`;
     // A leading universal ("whatever B does, P", "no matter what B plays P") is in the denial's scope: it moves after P's
     // negated verb ("P' whatever B does"), where the judges read "not (for all)". Over a negated P, not (for all, not P) is
     // "for some, P": the universal goes and the unframed claim reads existentially.
     const uf = new RegExp(String.raw`^((?:(?:regardless|irrespective)\s+of\s+|no\s+matter\s+)?(?:what(?:ever)?|which(?:ever)?)\s+(?:\w+\s+)?(?:player\s+)?[AB]\s+(?:\w+\s+)?(?:does|do|did|plays?|chooses?|picks?|selects?|uses?|takes?)|(?:regardless|irrespective)\s+of\s+(?:player\s+)?[AB](?:['’]s\s+(?:choice|move|play|option|strategy|action)|(?![\w'’]))|either\s+way|${OPP_UNIV}|${ANY_UNIV})(?:\s*,\s*|\s+(?=(?:${SUBJ})\s))`, 'i').exec(p);
     if (uf) { const q = p.slice(uf[0].length), n = negate(q); return n && (NEGW.test(q) ? n : `${n} ${new RegExp(`^(?:${ANY_UNIV})$`, 'i').test(uf[1]) ? 'in every case' : uf[1]}`); }
+    const pair = new RegExp(String.raw`^(${PAIR_SUBJ}|\([^()]{1,60}\))\s+(is|are|remains|stays|isn['’]t|aren['’]t)\s+(not\s+)?((?:an?\s+)?(?:pure\s+)?(?:nash\s+)?equilibri(?:um|a))\s*$`, 'i').exec(p);
+    if (pair) return `${pair[1]} ${/^are/i.test(pair[2]) ? 'are' : 'is'} ${pair[3] || /n['’]t$/i.test(pair[2]) ? '' : 'not '}${pair[4]}`;
+    const countBound = /^(there\s+(?:is|are)|(?:the\s+)?game\s+has)\s+no\s+(more|fewer)\s+than\s+((?:\w+|\d+)\s+pure(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)(?:\s+here|\s+in\s+this\s+game)?)$/i.exec(p);
+    if (countBound) return `${countBound[1]} ${countBound[2]} than ${countBound[3]}`;
     const fr = new RegExp(`^${FRAME}`, 'i').exec(p)![0].length;
     const core = p.slice(fr).replace(/\([^()]*\)/g, '()').replace(/\bbetween\s+[^,;]+?\s+and\s+/gi, 'between ');
     if (/\b(?:and|or|but|while|whereas|so|because|since|although|though|unless|which)\b|[,;:]/i.test(core)) return null;
@@ -3101,7 +3267,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
     const sub = p.slice(fr).search(/\s(?:when(?:ever)?|if|once|against|versus|facing|given|under|after|regardless|irrespective|whatever|whichever|no\s+matter|either\s+way)\b/i);
     const main = sub < 0 ? p.slice(fr) : p.slice(fr, fr + sub);
     // The leftmost negation scopes over the rest: only it is removed ("not (A does not never X)" is "A does never X").
-    const mm = main.replace(/\([^()]*\)/g, (x) => '_'.repeat(x.length)), n = /\b(?:not|never|no|none|neither|nor|nothing|cannot)\b|n['’]t\b/i.exec(mm);
+    const mm = main.replace(/\([^()]*\)/g, (x) => '_'.repeat(x.length)), n = NEGW.exec(mm);
     if (n) {
       const r = new RegExp(String.raw`\b(?:(${AUX})\s+not|(is|are|was|were|has|have|does|do|did|would|could|should)n['’]t|(is|are|has|have|exists?)\s+no|(can)(?:not|['’]t)|(wo)n['’]t|(never))\s+`, 'i').exec(mm);
       if (!r || n.index < r.index || n.index >= r.index + r[0].length) return null;
@@ -3121,9 +3287,15 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
   // "not (P and Q)" is false iff P and Q each hold (each part's denial flags); "not (either P or Q)", iff either does.
   const denyAll = (p: string): void => {
     const or = new RegExp(String.raw`\s+or\s+(?=(?:${SUBJ})\s)`, 'i').test(p);
-    const parts = p.replace(/^either\s+/i, '').split(new RegExp(String.raw`\s*,?\s+${or ? 'or' : 'and'}\s+(?=(?:${SUBJ})\s)`, 'i')), neg = parts.map(negate);
-    if (parts.length < 2 || neg.some((n) => !n)) return;
-    const r = neg.map((n) => validateProseDirectionsDetailed(`${n}.`, labels, g));
+    const parts = p.replace(/^either\s+/i, '').split(new RegExp(String.raw`\s*,?\s+${or ? 'or' : 'and'}\s+(?=(?:${SUBJ})\s)`, 'i'));
+    if (parts.length < 2) return;
+    // A consumed action returns '' with its verdict; keep that verdict scoped to its part until aggregation.
+    const r = parts.map((part) => {
+      const start = issues.length, before = claims, n = negate(part), own = issues.splice(start), count = claims - before;
+      claims = before;
+      return n === null ? null : n === '' ? { issues: own, claims: count } : validateProseDirectionsDetailed(`${n}.`, labels, g);
+    });
+    if (!r.every((x) => x !== null)) return;
     if (r.every((x) => x.claims > 0)) claims++;
     if (or ? r.some((x) => x.issues.length > 0) : r.every((x) => x.issues.length > 0))
       issues.push(`prose denies "${p}", but ${or ? 'a part' : 'each part'} of it holds: ${r.flatMap((x) => x.issues.slice(0, 1)).join('; ')}`);
@@ -3135,10 +3307,18 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
   const sents = text.split(/(?<=[.!?])(\s+)/);
   for (let k = 0; k < sents.length; k += 2) {
     let s = sents[k];
+    // Resolve a tuple's noun reference before a consumed pure-noun predicate removes its antecedent.
+    s = s.replace(new RegExp(String.raw`((?:\b${PURE_NOUN}\s+${PURE_PRED}|\b(?:there\s+(?:is|are)(?:\s+not|n['’]t)?|(?:the\s+)?game\s+(?:has|does(?:\s+not|n['’]t)?\s+have))\s+(?:an?|any|no|some|(?:(?:exactly|only|at\s+least|at\s+most|(?:no\s+)?more\s+than|(?:no\s+)?fewer\s+than)\s+)?(?:zero|one|two|three|four|five|\d+))\s+${PURE_NOUN}(?:\s+in\s+this\s+game)?)\s*,?\s+(?:and|but|yet)\s+(?:the\s+)?(?:profile\s+)?\([^()]{1,60}\)\s+(?:is|isn['’]t|remains|stays)\s+(?:not\s+)?)(one)(?=\s*(?:[.!?,;:]|$)|\s+(?:(?:is|was)\s+(?:false|untrue|wrong|mistaken|incorrect|inaccurate|not\s+(?:true|the\s+case|so|correct)|a\s+myth)|if|provided|assuming|only\s+if)\b)`, 'gi'), '$1a pure equilibrium');
     // "Suppose P. Then Q." is "If P, then Q": the frame judges read it.
     const sup = new RegExp(String.raw`^${SUPPOSE}([^,;:]+?)\.$`, 'i').exec(s);
     if (sup && /^then\b/i.test(sents[k + 2] ?? '')) [s, sents[k + 1], sents[k + 2]] = [`If ${sup[1]}, ${sents[k + 2]}`, '', ''];
     // Only interrogative syntax is a question: "A gains nothing by X when B is at Y?" (real, false) is still a claim.
+    const npQuestion = /\?\s*$/.test(s) && new RegExp(String.raw`^(?:no|some|an?|every|each)\s+${PURE_NOUN}\s+${PURE_PRED}\s*\?$`, 'i').test(s.trim());
+    if (npQuestion && ANS.test(sents[k + 2] ?? '')) {
+      const ans = ANS.exec(sents[k + 2])!, body = s.replace(/\?\s*$/, '');
+      sents[k + 2] = sents[k + 2].slice(ans[0].length);
+      s = `${ans[1] && /^yes$/i.test(ans[1]) ? body : negate(body) ?? ''}.`;
+    }
     if (/\?\s*$/.test(s) && (Q.test(s.trim()) || WHQ.test(s.trim()))) {
       const q = Q.exec(s.trim()), ans = ANS.exec(sents[k + 2] ?? '');
       const p = q && !/^[ab]$/.test(q[5]) ? `${q[1]}${q[2] ? `${q[2].replace(/\s*,?\s*$/, '')}, ` : ''}${q[5]} ${q[3].toLowerCase()} ${q[6]}` : null;
@@ -3153,7 +3333,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
       if (m[7] !== undefined) {   // "That P is false": the predicate goes with it
         pEnd = opEnd + m[8].length + new RegExp(String.raw`^\s+${FALSEP}`, 'i').exec(s.slice(opEnd + m[8].length))![0].length;
         p = negate(m[8]);
-        if (!p) denyAll(m[8]);
+        if (p === null) denyAll(m[8]);
       } else {
         const tail = s.slice(opEnd);
         pEnd = opEnd + END.exec(tail)!.index;
@@ -3161,7 +3341,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
         if (m[5] !== undefined && (m.index > 0 || /[;:]|,\s*(?:then|so)\b|\bthen\b/i.test(tail))) { from = opEnd; continue; }
         const body = m[6] !== undefined ? s.slice(opEnd, pEnd).replace(new RegExp(String.raw`^(${AUX})\s+(${SUBJ})\s+`, 'i'), '$2 $1 ') : s.slice(opEnd, pEnd);
         p = m[3] !== undefined || m[6] !== undefined ? negate(body) : null;
-        if (!p && m[4] === undefined && m[5] === undefined) denyAll(body);
+        if (p === null && m[4] === undefined && m[5] === undefined) denyAll(body);
       }
       const head = s.slice(0, m.index), rest = s.slice(pEnd);
       if (p && !head && !m[1]) p = `${p[0].toUpperCase()}${p.slice(1)}`;
@@ -3192,6 +3372,25 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   if (!text) return { issues, claims: 0 };
   const sent = sentential(text, labels, g);   // S28: denials set straight, opaque frames and open questions cut
   text = sent.text; issues.push(...sent.issues); claimCount += sent.claims;
+  const ep = equilibriumPredicates(text, g);
+  text = ep.text; issues.push(...ep.issues); claimCount += ep.claims;
+  const np = pureNounPredicates(text, g);
+  text = np.text; issues.push(...np.issues); claimCount += np.claims;
+  text = text.replace(/(^|[.!?;:]\s*)([^.!?;:]+)(?=[.!?;:]|$)/g, (span: string, lead: string, body: string) => {
+    const yes = optionActionProposition(body.trim(), labels, g);
+    if (yes === null) return span;
+    claimCount++;
+    if (!yes) issues.push(`prose asserts "${body.trim()}", but no equilibrium satisfies that action proposition`);
+    return lead + ' '.repeat(body.length);
+  });
+  for (const { player, option, re } of optionVerbPatterns(labels)) {
+    text = text.replace(re, (span: string, subject: string, mode: string | undefined, _: string, at: number) => {
+      if (!/[AB]$/.test(subject) || !/^\s*(?:[.!?,;:]|$)/.test(text.slice(at + span.length)) || /\b(?:if|when(?:ever)?|once|with|whether|against|unless|given|suppos\w*|assuming|provided)\b[^,;:.!?]*$/i.test(text.slice(0, at))) return span;
+      claimCount++;
+      if (!optionActionHolds(g, player, option, mode)) issues.push(`prose says "${span}", but no matching equilibrium action holds`);
+      return span;
+    });
+  }
   if (!text.trim()) return { issues, claims: claimCount };
   // "for sure" / "for certain" are empty intensifiers that carry no referent,
   // but they sit between a label and its frame and break the adjacency the
@@ -3363,7 +3562,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   // S21: also "B's best response to Open Plaza is X", "the distributor’s best reply …", "the best B can do against Y is X".
   // S22: "its/their/the best reply", "A's optimal/preferred/better/worst option", "A's reply to X is", "best for A against X is".
   const STRICT_BEST = /(?:\b(?:(?:(?:player\s+)?[AB]|the\s+[\w’'-]+(?:\s+[\w’'-]+)?)['’]s|its|their|the)\s+(?:unique\s+|only\s+|single\s+)?(?:(?:best|better|optimal|preferred|smartest|wisest|strongest|worst|weakest|right)\s+(?:response|reply|choice|move|option|action|bet|strategy|play|answer|course)|(?:response|reply|answer)(?=\s+(?:to|against|(?:here\s+|then\s+)?(?:is|becomes|remains|would\s+be))\b))|\bthe\s+best\s+(?:player\s+)?[AB]\s+can\s+do|\b(?:best|optimal)\s+for\s+(?:player\s+)?[AB])\s*,?\s+(?:(?:to|against|versus|facing|when|if|unless|(?:except|save)\s+(?:when|if|against))\s+[^,;:]{1,40}?\s*,?\s+)?(?:here\s+|then\s+)?(?:is|becomes|remains|would\s+be)\s+(?:(?:always|still|clearly|simply|plainly|then|now|again|instead|also|likewise|therefore|thus|obviously|certainly)\s+)?(?:not\s+|never\s+)?(?:to\s+(?:choose|play|pick|use)\s+)?$/i;
-  const STRICT_BEFORE = new RegExp(/\b(?:prefers?|favou?rs?|wants?|opts?\s+for|should\s+(?:choose|pick|play)|pinned\s+to|locked\s+into|settles?\s+on|commits?\s+to|(?:does|do)\s+(?:\w+\s+)?(?:better|best)\s+(?:off\s+)?(?:with|at|by(?:\s+GER)?|GER)|(?:is|are|be|being)\s+(?:\w+\s+)?(?:better|best)\s+(?:off|served)\s+(?:with|by(?:\s+GER)?|GER)|(?:ends?|ended|ending)\s+up\s+(?:better|worse)\s+off\s+with|comes?\s+out\s+(?:ahead|behind|on\s+top)\s+(?:with|by(?:\s+GER)?)|(?:is|are)\s+happier\s+with|go(?:es)?\s+(?:for|with)|leans?\s+(?:toward|towards|to)|(?:is|are)\s+(?:drawn|pushed|pulled)\s+(?:toward|towards|to)|gravitates?\s+(?:to|toward|towards)|stick(?:s|ing)?\s+(?:with|to)|(?:responds?|repl(?:y|ies)|answers?|counters?|meets?)\s+(?:(?:to\s+)?(?:(?!\b(?:is|are|was|were|becomes|remains|be)\b)[^,;:]){1,30}?\s+)?with|(?:would|will|wants?\s+to|(?:want|prefer|like)\s+to|tempted\s+to)(?:\s+(?:not|never))?\s+(?:switch|move|deviate|change)\s+to)\s+(?:to\s+)?$/i.source.replace(/GER/g, "(?!(?:facing|during|following|regarding|including|considering|assuming|nothing|something|being|according)\\b)\\w+ing(?:\\s+(?:to|with|for|on|at)|\\s+(?:(?!(?:against|versus|vs|facing|when|if|under|whether|than|rather|the|an?)\\b)[\\w’'-]+\\s+){0,2}?(?:through|via|into|to|at|on|in|with|by))?"), 'i');
+  const STRICT_BEFORE = new RegExp(/\b(?:(?:weakly\s+)?(?:prefers?|favou?rs?)|wants?|opts?\s+for|should\s+(?:choose|pick|play)|pinned\s+to|locked\s+into|settles?\s+on|commits?\s+to|(?:does|do)\s+(?:\w+\s+)?(?:better|best)\s+(?:off\s+)?(?:with|at|by(?:\s+GER)?|GER)|(?:is|are|be|being)\s+(?:\w+\s+)?(?:better|best)\s+(?:off|served)\s+(?:with|by(?:\s+GER)?|GER)|(?:ends?|ended|ending)\s+up\s+(?:better|worse)\s+off\s+with|comes?\s+out\s+(?:ahead|behind|on\s+top)\s+(?:with|by(?:\s+GER)?)|(?:is|are)\s+happier\s+with|go(?:es)?\s+(?:for|with)|leans?\s+(?:toward|towards|to)|(?:is|are)\s+(?:drawn|pushed|pulled)\s+(?:toward|towards|to)|gravitates?\s+(?:to|toward|towards)|stick(?:s|ing)?\s+(?:with|to)|(?:responds?|repl(?:y|ies)|answers?|counters?|meets?)\s+(?:(?:to\s+)?(?:(?!\b(?:is|are|was|were|becomes|remains|be)\b)[^,;:]){1,30}?\s+)?with|(?:would|will|wants?\s+to|(?:want|prefer|like)\s+to|tempted\s+to)(?:\s+(?:not|never))?\s+(?:switch|move|deviate|change)\s+to)\s+(?:to\s+)?$/i.source.replace(/GER/g, "(?!(?:facing|during|following|regarding|including|considering|assuming|nothing|something|being|according)\\b)\\w+ing(?:\\s+(?:to|with|for|on|at)|\\s+(?:(?!(?:against|versus|vs|facing|when|if|under|whether|than|rather|the|an?)\\b)[\\w’'-]+\\s+){0,2}?(?:through|via|into|to|at|on|in|with|by))?"), 'i');
   // S20b: comparative wording ("X gives A a higher payoff", "A gets more from X", "A does worse with X") and denials
   // ("A does not favor X", "X is no better for A") are preference claims too. inv: the named option is the worse one;
   // neg: the preference is denied. GIVES is case-sensitive so the article "a" is never read as player A.
@@ -3372,9 +3571,12 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   const RDET = String.raw`(?:no|an?|any|every|much|little|real|strict|good|clear|strong|positive|compelling|great|particular|obvious|single|further)`;
   const RNP = String.raw`(?:(?:${RDET}\s+)+|(?<=\b(?:has|have|had|lacks?|lacked|lacking|without|got|sees?|finds?)\s+))${RNOUN}`;
   const RSN_TO = String.raw`(?:${RDET}\s+)*${RNOUN}\s+to`;
-  const GETS = new RegExp(/\b(?:(?:gets?|earns?|receives?|makes?|nets?|collects?|scores?|obtains?)\s+(?:(?:strictly|clearly|always|even|much|far|slightly)\s+)?(?:(?:a|an|the|its|their|his|her)\s+)?(?:higher|greater|larger|bigger|better|more|lower|smaller|worse|less)\b(?:\s+(?!(?:from|with|by)\b)[\w’'-]+){0,4}?|(?:does|do|did|fares?|is|are)\s+(?:\w+\s+)?worse(?:\s+off)?|loses?(?:\s+out)?)\s+(?:from|with|by\s+(?:not\s+)?(?:choosing|playing|picking|using|taking|offering|selecting|switching\s+to|going\s+with))\s+(?:the\s+|an?\s+|its\s+|their\s+)?$|\b(?:RNP\s+(?:for\s+(?:player\s+)?[AB]\s+)?to\s+(?:choose|pick|play|use|select|take|adopt)|(?:gains?\s+nothing|RNP\s+(?:for\s+(?:player\s+)?[AB]\s+)?to\s+(?:switch|move|deviate))\s+(?:by\s+(?:switching|moving|deviating)\s+)?to|(?:gains?|benefits?|profits?)\s+(?:by|from)\s+(?:switching|moving|deviating|changing)\s+to|(?:(?:(?:player\s+)?[AB]|its|their|his|her)['’]?s?\s+)payoff\s+(?:is\s+|would\s+be\s+)?(?:(?:strictly|clearly|always|much)\s+)?(?:higher|greater|larger|bigger|better|lower|smaller|worse)\s+(?:under|with|from|for|by\s+(?:choosing|playing|picking|using))|(?:(?:(?:player\s+)?[AB]|its|their|his|her)['’]?s?\s+)payoff\s+(?:rises|increases|goes\s+up|improves|grows|falls|drops|decreases|goes\s+down|shrinks)\s+(?:if|when|once)\s+(?:it|they|he|she|(?:player\s+)?[AB])\s+(?:switch(?:es)?|moves?|deviates?|changes?)\s+to)\s+(?:the\s+|an?\s+|its\s+|their\s+)?$/i.source.replace(/RNP/g, RNP), 'i');
-  const GIVES = /^\s*(?:(?:always|also|still|strictly|clearly|then|thus|therefore|likewise|now|instead|probably|perhaps|surely|certainly|obviously|indeed|actually|apparently|arguably|presumably|evidently|definitely|really|supposedly|seemingly|undoubtedly|plainly|likely)\s+)?(?:gives|yields|pays|earns|nets|brings|returns|offers|provides|secures|delivers|leaves|serves|(?:(?:would|will|might|may|could|can|should|must)|(?:seems?|appears?)\s+to)\s+(?:give|yield|pay|earn|net|bring|return|offer|provide|secure|deliver|leave|serve)|(?:does|do)(?:n['’]t|\s+not)\s+(?:give|yield|pay|earn|net|bring|return|offer|provide|secure|deliver|leave|serve))\s+(?:(?<rcp>(?:[Pp]layer\s+)?[AB]|it|them|him|her|(?:the|its|their|this|that|each)\s+[\w’'-]+(?:\s+[\w’'-]+)?|[A-Z][\w’'-]+(?:\s+[A-Z][\w’'-]+)?)\s+)?(?:(?:a|an|the|its|their|his|her)\s+)?(?:(?:strictly|clearly|much|far|slightly)\s+)?(?:higher|greater|larger|bigger|better|more|lower|smaller|worse|less)\b/;
+  const WCMP = String.raw`(?:at\s+least\s+as\s+(?:good|well|much|high|great|large|profitable|lucrative|rewarding|valuable)|no\s+(?:worse|less|lower|smaller|better|more|higher|greater|larger)(?:\s+(?:profitable|lucrative|rewarding|valuable|costly))?|weakly\s+(?:better|worse|superior|inferior|more|less)(?:\s+(?:profitable|lucrative|rewarding|valuable|costly))?|better\s+than\s+or\s+as\s+good)`;
+  const GETS = new RegExp(/\b(?:(?:gets?|earns?|receives?|makes?|nets?|collects?|scores?|obtains?|ha(?:s|ve))\s+(?:(?:strictly|clearly|always|even|much|far|slightly)\s+)?(?:(?:a|an|the|its|their|his|her)\s+)?(?:higher|greater|larger|bigger|better|more|lower|smaller|worse|less)\b(?:\s+(?!(?:from|with|by)\b)[\w’'-]+){0,4}?|(?:does|do|did|fares?|is|are)\s+(?:\w+\s+)?worse(?:\s+off)?|loses?(?:\s+out)?)\s+(?:from|with|by\s+(?:not\s+)?(?:choosing|playing|picking|using|taking|offering|selecting|switching\s+to|going\s+with))\s+(?:the\s+|an?\s+|its\s+|their\s+)?$|\b(?:RNP\s+(?:for\s+(?:player\s+)?[AB]\s+)?to\s+(?:choose|pick|play|use|select|take|adopt)|(?:gains?\s+nothing\s+(?:by\s+playing|(?:by\s+(?:switching|moving|deviating)\s+)?to)|RNP\s+(?:for\s+(?:player\s+)?[AB]\s+)?to\s+(?:switch|move|deviate)\s+(?:by\s+(?:switching|moving|deviating)\s+)?to)|(?:gains?|benefits?|profits?)\s+(?:by|from)\s+(?:switching|moving|deviating|changing)\s+to|ha(?:s|ve)\s+(?:(?:an?\s+)?profitable\s+deviation\s+to|more\s+to\s+gain\s+from|(?:an?\s+)?strict\s+preference\s+for|to\s+(?:play|choose|pick|use)|(?:an?\s+)?(?:strictly\s+)?dominant\s+strategy\s+in|(?:its|their|the)\s+best\s+payoff\s+at|(?:an?\s+advantage|the\s+upper\s+hand|an?\s+edge)\s+(?:with|from))|(?:(?:(?:player\s+)?[AB]|its|their|his|her)['’]?s?\s+)payoff\s+(?:is\s+|would\s+be\s+)?(?:(?:strictly|clearly|always|much)\s+)?(?:higher|greater|larger|bigger|better|lower|smaller|worse)\s+(?:under|with|from|for|by\s+(?:choosing|playing|picking|using))|(?:(?:(?:player\s+)?[AB]|its|their|his|her)['’]?s?\s+)payoff\s+(?:rises|increases|goes\s+up|improves|grows|falls|drops|decreases|goes\s+down|shrinks)\s+(?:if|when|once)\s+(?:it|they|he|she|(?:player\s+)?[AB])\s+(?:switch(?:es)?|moves?|deviates?|changes?)\s+to)\s+(?:the\s+|an?\s+|its\s+|their\s+)?$/i.source.replace(/RNP/g, RNP), 'i');
+  const GIVES = new RegExp(/^\s*(?:(?:always|also|still|strictly|clearly|then|thus|therefore|likewise|now|instead|probably|perhaps|surely|certainly|obviously|indeed|actually|apparently|arguably|presumably|evidently|definitely|really|supposedly|seemingly|undoubtedly|plainly|likely)\s+)?(?:gives|yields|pays|earns|nets|brings|returns|offers|provides|secures|delivers|leaves|serves|(?:(?:would|will|might|may|could|can|should|must)|(?:seems?|appears?)\s+to)\s+(?:give|yield|pay|earn|net|bring|return|offer|provide|secure|deliver|leave|serve)|(?:does|do)(?:n['’]t|\s+not)\s+(?:give|yield|pay|earn|net|bring|return|offer|provide|secure|deliver|leave|serve))\s+(?:(?<rcp>(?:[Pp]layer\s+)?[AB]|it|them|him|her|(?:the|its|their|this|that|each)\s+[\w’'-]+(?:\s+[\w’'-]+)?|[A-Z][\w’'-]+(?:\s+[A-Z][\w’'-]+)?)\s+)?(?:(?:a|an|the|its|their|his|her)\s+)?(?:(?:strictly|clearly|much|far|slightly)\s+)?(?:WCMP|higher|greater|larger|bigger|better|more|lower|smaller|worse|less)\b/.source.replace(/WCMP/g, WCMP));
   const AFTER_CMP = /^\s*(?:(?:always|never|also|likewise|still|clearly|strictly|probably|perhaps|surely|certainly|obviously|indeed|actually|apparently|arguably|presumably|evidently|definitely|really|supposedly|seemingly|undoubtedly|plainly|likely)\s+)?(?:(?:fares?|performs?|is|are|does|works|do|doing|being|(?:would|will|might|may|could|can|should|must|does|do|did)(?:\s+(?:not|never)|n['’]t)?(?:\s+(?:probably|perhaps|surely|certainly|obviously|indeed|actually|apparently|arguably|presumably|evidently|definitely|really|supposedly|seemingly|undoubtedly|plainly|likely|also|still|always|clearly|then))?\s+(?:be|do)|(?:seems?|appears?|looks?)(?:\s+to\s+(?:be|do))?)\s+(?:(?:strictly|clearly|always|sometimes|occasionally|ever|also|still|even|much|far|probably|perhaps|surely|certainly|obviously|indeed|actually|apparently|arguably|presumably|evidently|definitely|really|supposedly|seemingly|undoubtedly|plainly|likely)\s+)?(?:(?:the|its|their|(?:the\s+)?[\w’'-]+['’]s)\s+)?(?:worse|worst|weaker)|(?:is|are)\s+(?:(?:strictly|clearly|always|also|still|even|much|far)\s+)?(?:the\s+)?(?:superior|inferior)|(?:is|are)\s+(?:(?:strictly|clearly|always|also|still|even|much|far)\s+)?(?:more|less)\s+(?:profitable|lucrative|rewarding|valuable|costly)|(?:is|are|does|do)(?:n['’]t|\s+(?:not|no|never))\s+(?:(?:always|necessarily|strictly|clearly|really|actually|even|ever)\s+)?(?:(?:a|the|any|(?:the\s+)?[\w’'-]+['’]s)\s+)?(?:better|best|preferable|superior|inferior|worse|weaker|(?:any\s+)?(?:more|less)\s+(?:profitable|lucrative|rewarding|valuable|costly)))\b/i;
+  // S28w: >= comparisons keep ties. "No worse / no less" is positive weak preference, not a denied universal strict one.
+  const WEAK_AFTER = new RegExp(String.raw`^\s*(?:(?:always|also|still|clearly|strictly)\s+)?(?:is|are|does|do|doing|being|fares?|performs?|(?:would|will|could|can|should|must)(?:\s+(?:not|never)|n['’]t)?\s+(?:be|do))(?:(?:n['’]t|\s+(?:not|never)))?\s+(?:(?:always|necessarily|clearly|really|actually|even|ever|also|still)\s+)?${WCMP}\b(?!\s+than\s+[\d.])`, 'i');
   const NARM = /^\s*(?:(?:always|also|likewise|still|clearly|strictly)\s+)?(?:gives|yields|earns|pays)\s+(?:(?:player\s+)?([AB])\s+|\w+\s+)?(?:a\s+(?:payoff|return)\s+of\s+)?(-?\d+(?:\.\d+)?)\s*(?:rather\s+than|instead\s+of|vs\.?|versus|compared\s+(?:to|with)|over)\s*(-?\d+(?:\.\d+)?)?/i;
   // S23: "it pays N [rather than M]" / "X against Q would pay only N": a figure (pair) for one option in one frame.
   const FIG = /^\s*(?:(?:would|will|could|might|can)\s+)?(?:(?:also|still|only|then|always|again)\s+)?(?:pays?|earns?|gives?|yields?|nets?|returns?)\s+(?:(?:player\s+)?([AB])\s+)?(?:only\s+|just\s+)?(?:a\s+payoff\s+of\s+)?(-?\d+(?:\.\d+)?)(?:\s*(?:rather\s+than|instead\s+of|vs\.?|versus|compared\s+(?:to|with)|over)\s*(-?\d+(?:\.\d+)?))?(?!\d|\.\d|\s*%)(?=\s*(?:[,;.)!?]|$)|\s+(?:against|when|if|there|here|either|both|whether|regardless|and|but|while|whereas|so|because)\b)/i;
@@ -3384,18 +3586,20 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   // S28: a negated possession ("does not have / lacks / never has an incentive to play X", "has no good reason to prefer X")
   // denies the claim it carries. So do a modal need ("does not need / have / want to favor X") and a nor/neither with any subject
   // ("Nor does the clerk favor X", "the firm neither prefers X"); "rarely / seldom prefers X" is "does not", as S26a's "rarely better".
-  const NEG_GAP = new RegExp(String.raw`(?:\b(?:not|never|no\s+longer|cannot|rarely|seldom|(?:hardly|scarcely)\s+ever|nothing\s+(?:quite\s+)?like|(?:has|have|had|sees?|finds?)\s+no)|n['’]t|(?:\b(?:(?:not|never|no\s+longer|cannot)\s+(?:\w+\s+)?(?:have|has|had)|(?:has|have|had)\s+not\s+got|lack(?:s|ed|ing)?|(?:is|are|was|were)\s+without)|n['’]t\s+(?:\w+\s+)?(?:have|got))(?:\s+${RSN_TO})?|\bneither(?:\s+\w+)?|\b(?:nor|neither)\s+(?:does|do|did|would|will|could|can|should|must)\s+(?:(?:the|its|their|this|that|each|either|any)\s+)?(?:[\w’'-]+\s+)?[\w’'-]+|\b(?:no|little|nothing\s+like\s+an?)\s+${RSN_TO}|\bnothing\s+(?:at\s+all\s+)?to)(?:\s+(?:(?:needs?|ha(?:ve|s)|wants?|ought)\s+)?to(?=\s))?\s+(?:(?:always|really|necessarily|strictly|actually|then|also|even|clearly|ever)\s+)?$`, 'i');
+  const NEG_GAP = new RegExp(String.raw`(?:\b(?:not|never|no\s+longer|cannot|rarely|seldom|(?:hardly|scarcely)\s+ever|nothing\s+(?:quite\s+)?like|(?:has|have|had|sees?|finds?)\s+no)|n['’]t|(?:\b(?:(?:not|never|no\s+longer|cannot)\s+(?:\w+\s+)?(?:have|has|had)|(?:has|have|had)\s+not\s+got|lack(?:s|ed|ing)?|(?:is|are|was|were)\s+without)|n['’]t\s+(?:\w+\s+)?(?:have|got))(?:\s+${RSN_TO})?|\bneither(?:\s+\w+)?|\b(?:nor|neither)\s+(?:does|do|did|would|will|could|can|should|must)\s+(?:(?:the|its|their|this|that|each|either|any)\s+)?(?:[\w’'-]+\s+)?[\w’'-]+|\b(?:no|little|nothing\s+like\s+an?)\s+${RSN_TO}|\bnothing\s+(?:at\s+all\s+)?to)(?:\s+(?:(?:needs?|ha(?:ve|s)|wants?|ought)\s+)?to(?=\s))?\s+(?:(?:always|really|necessarily|strictly|weakly|actually|then|also|even|clearly|ever)\s+)?$`, 'i');
   // S28: nev, "never"/"not ever" on a comparison ("A never prefers X", "X isn't ever better"): X loses or ties at EVERY opponent option. Not
   // on a choice or a move ("A never plays X", "would never switch to X"): those are equilibrium play, not preference.
-  const polar = (v: string, gap: string) => { const neg = /\b(?:not|no|never|nothing)\b|n['’]t\b|(?<!\ba\s+)\blittle\s+(?:\w+\s+)?(?:reason|incentive|need|motive|cause|grounds?|temptation|motivation)\b/i.test(v) || NEG_GAP.test(gap);
-    return { neg, nev: neg && (/\bnever\b|(?:\bnot|n['’]t)\s+ever\b/i.test(v) || /(?:\bnever|(?:\bnot|n['’]t)\s+ever)\s+(?:(?:really|actually|strictly|clearly|even|then|also)\s+)?$/i.test(gap))
-      && /\b(?:prefers?|favou?rs?|better|best|worse|worst|superior|inferior|preferable|optimal|beats|dominates|outperforms|more|higher|greater|larger|less|lower|smaller)\b/i.test(v),
-    inv: /\b(?:worse|worst|weakest|weaker|lower|smaller|loses?|inferior|behind|falls|drops|decreases|down|shrinks)\b/i.test(v) || /\bless\b/i.test(v) !== /\bcostly\b/i.test(v) }; };
+  const polar = (v: string, gap: string) => {
+    const no = /\bno\s+(?:worse|less|lower|smaller|better|more|higher|greater|larger)\b/i.test(v), weak = no || /\b(?:at\s+least\s+as|weakly|better\s+than\s+or\s+as\s+good)\b/i.test(v);
+    const neg = /\b(?:not|no|never|nothing)\b|n['’]t\b|(?<!\ba\s+)\blittle\s+(?:\w+\s+)?(?:reason|incentive|need|motive|cause|grounds?|temptation|motivation)\b/i.test(no ? v.replace(/\bno\b/i, '') : v) || NEG_GAP.test(gap);
+    return { neg, weak, nev: neg && (/\bnever\b|(?:\bnot|n['’]t)\s+ever\b/i.test(v) || /(?:\bnever|(?:\bnot|n['’]t)\s+ever)\s+(?:(?:really|actually|strictly|clearly|even|then|also)\s+)?$/i.test(gap))
+      && /\b(?:prefers?|favou?rs?|better|best|worse|worst|superior|inferior|preferable|optimal|beats|dominates|outperforms|more|higher|greater|larger|less|lower|smaller|good|well|much)\b/i.test(v),
+    inv: (/\b(?:worse|worst|weakest|weaker|lower|smaller|loses?|inferior|behind|falls|drops|decreases|down|shrinks)\b/i.test(v) || /\bless\b/i.test(v) !== /\bcostly\b/i.test(v)) !== no }; };
   const BOTH_WAYS = new RegExp(String.raw`\b(?:whether|regardless|irrespective|no\s+matter|either|dominant|in\s+both|both\s+(?:columns|rows|cases)|always|whatever|whichever)\b|${OPP_UNIV}|${ANY_UNIV}`, 'i');
   const INDIFF = /\bindifferent\s+between\b/i;
   const SEP = /,|;|\bbut\b|\band\b|\bwhile\b|\bwhereas\b/i;
 
-  interface Claim { own: LabelHit; start: number; end: number; kind: 'strict' | 'indiff'; neg?: boolean; nev?: boolean; inv?: boolean; ell?: boolean; rcp?: boolean; fig?: number; fr?: (1 | 2)[] }
+  interface Claim { own: LabelHit; start: number; end: number; kind: 'strict' | 'indiff'; neg?: boolean; nev?: boolean; inv?: boolean; weak?: boolean; ell?: boolean; rcp?: boolean; fig?: number; fr?: (1 | 2)[] }
 
   const isPureNE = (r: 1 | 2, c: 1 | 2) =>
     cellAOf(g, r, c) >= cellAOf(g, (3 - r) as 1 | 2, c) - 1e-9 && cellBOf(g, r, c) >= cellBOf(g, r, (3 - c) as 1 | 2) - 1e-9;
@@ -4054,11 +4258,9 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   {
     // (1) DOMINANCE named outright: "Pay Toll is A's dominant strategy" (L6
     //     draw 47, where Ford River dominates instead). Verified directly.
-    const judgeDom = (owner: 'A' | 'B', opt: 1 | 2) => {
-      const other = (3 - opt) as 1 | 2;
-      const dominates = owner === 'A'
-        ? cellAOf(g, opt, 1) > cellAOf(g, other, 1) && cellAOf(g, opt, 2) > cellAOf(g, other, 2)
-        : cellBOf(g, 1, opt) > cellBOf(g, 1, other) && cellBOf(g, 2, opt) > cellBOf(g, 2, other);
+    const judgeDom = (owner: 'A' | 'B', opt: 1 | 2, weak: boolean) => {
+      const other = (3 - opt) as 1 | 2, d = ([1, 2] as const).map((q) => payoff(owner, opt, q) - payoff(owner, other, q));
+      const dominates = weak ? d.every((x) => x >= 0) && d.some((x) => x > 0) : d.every((x) => x > 0);
       claimCount++;
       if (!dominates) {
         issues.push(`prose calls ${owner}'s option ${opt} dominant, but it is not: ${owner === 'A'
@@ -4066,7 +4268,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           : `${cellBOf(g, 1, opt)} vs ${cellBOf(g, 1, other)} and ${cellBOf(g, 2, opt)} vs ${cellBOf(g, 2, other)}`}`);
       }
     };
-    const DOM = /\b(?:is|remains|stays|becomes)\s+(?:(?:(?:player\s+|[A-Z]\w+\s+)?([AB])['’]s|(?:the\s+)?[\w’'-]+['’]s|its|their)\s+)?(?:the\s+|a\s+)?(?:strictly\s+|weakly\s+)?dominant(?:\s+strategy|\s+option|\s+choice|\s+move)?\b|\b(?:strictly\s+)?dominates\b/i;
+    const DOM = /\b(?:is|remains|stays|becomes)\s+(?:(?:(?:player\s+|[A-Z]\w+\s+)?([AB])['’]s|(?:the\s+)?[\w’'-]+['’]s|its|their)\s+)?(?:the\s+|a\s+)?(?:strictly\s+|weakly\s+)?(?:dominant(?:\s+strategy|\s+option|\s+choice|\s+move)?|dominated)\b|\b(?:(?:strictly|weakly)\s+)?dominates\b/i;
     for (const sentence of text.split(/(?<=[.!?])\s+|;\s*/)) {
       const m = DOM.exec(sentence);
       if (!m) continue;
@@ -4089,7 +4291,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       if (!named && !comparative && (m.index ?? 0) - (claimed.index + claimed.length) > 6) continue;
       const owner = claimed.player;
       if (named && named !== owner) continue;                      // attribution disagrees — leave it
-      judgeDom(owner, claimed.option);
+      judgeDom(owner, (/\bdominated\b/i.test(m[0]) ? 3 - claimed.option : claimed.option) as 1 | 2, /\bweakly\b/i.test(m[0]));
     }
     // S25c: the option named AFTER the noun: "B's dominant strategy is (to play) X", "B has a dominant choice: X".
     const DOM_N = /(?:\b(?:player\s+)?([AB])['’]s|\b(?:player\s+)?([AB])\s+has\s+an?)\s+(?:(?:only|unique|single|clear)\s+)?(?:(?:strictly|weakly)\s+)?dominant\s+(?:strategy|option|choice|move|action|play|plan|response|reply)\s*(?:(?:is|remains|stays|becomes)\s+(?:(?:therefore|thus|clearly|simply|plainly|then|still|obviously|always)\s+)?(?:to\s+(?:play|choose|pick|use|take)\s+)?|[:—–]\s*)(?:the\s+|an?\s+)?$/i;
@@ -4097,7 +4299,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       for (const h of findLabels(sentence, sets)) {
         const m = DOM_N.exec(sentence.slice(Math.max(0, h.index - 90), h.index)), at = h.index - (m?.[0].length ?? 0);
         if (!m || (m[1] ?? m[2]).toUpperCase() !== h.player || /\b(?:no|not|never|neither|nor|isn['’]t|nothing|if|whether|would|without|lacks?)\b/i.test(sentence.slice(0, at).split(/[,:—–]|\b(?:so|thus|hence|therefore|and|but)\b/i).pop()!)) continue;
-        judgeDom(h.player, h.option);
+        judgeDom(h.player, h.option, /\bweakly\b/i.test(m[0]));
       }
     }
     // (2) INDIFFERENCE claimed at a NAMED PURE equilibrium (L6 draws 1 and 49:
@@ -4886,7 +5088,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   // either side of the tie word.
   {
     // S26e: "equally attractive / well off", "pay (A) the same" are tie words too; "tied down/up/to" is not.
-    const TIE_WORD = /\b(?:ties?(?!-?\s*break)|tied(?!\s+(?:\w+ly\s+)?(?:down|up|to)\b)|breaks?\s+even|equally\s+(?:good|well|attractive|valuable|profitable|desirable|appealing|happy|content|satisfied)|no\s+different|the\s+same\s+(?:payoff|score|amount|return|result)s?|(?:pays?|gives?|earns?|yields?|gets?|receives?|returns?)\s+(?:(?:player\s+)?[AB]\s+|it\s+|them\s+)?(?:exactly\s+)?the\s+same)\b/i;
+    const TIE_WORD = /\b(?:ties?(?!-?\s*break)|tied(?!\s+(?:\w+ly\s+)?(?:down|up|to)\b)|breaks?\s+even|(?<!\bat\s+least\s+)(?<!\bor\s+)(?:(?:just|exactly|every\s+bit)\s+)?as\s+(?:good|well)\b|equally\s+(?:good|well|attractive|valuable|profitable|desirable|appealing|happy|content|satisfied)|no\s+different|the\s+same\s+(?:payoff|score|amount|return|result)s?|(?:pays?|gives?|earns?|yields?|gets?|receives?|returns?)\s+(?:(?:player\s+)?[AB]\s+|it\s+|them\s+)?(?:exactly\s+)?the\s+same)\b/i;
     const FRAME = /\b(?:when|if|against|versus|vs\.?|facing|whenever|with|under|at|unless|except(?:ing)?|barring|excluding)\b/gi;
     const MIXY = /\b(?:probabilit\w*|mix\w*|randomi\w*|indifferent\s+between|so\s+that|(?:leaves?|holds?|keeps?|makes?|renders?)(?!\s*(?:[.,;!?]|$)))\b|\d\.\d|%/i;   // S26e: not "the choice B makes."
     for (const clause of text.split(/(?<=[.!?])\s+|;\s*|,\s*(?=while\b|whereas\b|but\b)|\bbut\b|\bwhile\b|\bwhereas\b/i)) {
@@ -4899,7 +5101,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         && !/\b(?:barring|excluding|except|save|short\s+of|without|outside\s+of|apart\s+from|aside\s+from|other\s+than)\s+(?:(?:for|in|at)\s+)?(?:an?\s+|any\s+)?$/i.test(clause.slice(0, t.index))
         && !(/\b(?:in\s+(?:case|the\s+event)\s+of|(?:if|unless|should|in\s+case)\s+there\s+(?:is|are|were|was|be))\s+(?:an?\s+|any\s+)?$/i.test(clause.slice(0, t.index))
           && !/^\w*\s+(?:at|against|versus|vs\.?|facing|when|if|with|under|for)\b/i.test(clause.slice(t.index))));
-      if (!tie) continue;
+      if (!tie || (/\bas\s+well$/i.test(tie[0]) && !/\b(?:does|do|did|is|are|be|fares?|performs?)\s+(?:(?:not|never|also|still|always|just|exactly)\s+)*$/i.test(clause.slice(0, tie.index)))) continue;   // "as well as" joining items is not a payoff tie
       const hits = complHits(clause, findLabels(clause, sets)), tieAt = tie.index ?? 0, pre = clause.slice(0, tieAt);   // S26e: "unless B plays X" names X'
       if (/\b(?:hardly|scarcely|barely)\s+(?:\w+\s+)?$/i.test(pre)) continue;   // unread, as S26a's "hardly better"
       const neg = /(?:\b(?:not|never|no\s+longer)|n['’]t)\s+(?:\w+\s+){0,2}$/i.test(pre);   // S26e: a denial of the tie
@@ -5011,36 +5213,30 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   let carry: Claim | null = null;   // the previous sentence's last claim: "… Defect. Against Q, it pays …" binds "it" to it
   for (const sentence of sentences) {
     let sentLast: Claim | null = null;
-    // Profile-level equilibrium claims: "the equilibrium has A choose X and
-    // B choose Y", "one equilibrium representative is A using Row 2 and B
-    // using Col 1", "two pure equilibria: X with Y, and Z with W" (C1 draws
-    // 23/36). Every (row, col) pair the sentence presents as an equilibrium
-    // must be one. Only explicit pair forms are read — a label of each player
-    // joined by with/and/while (optionally "B chooses"), no list comma between
-    // them, no best-reply framing, in a sentence that is not a negation.
-    if (/\b(?:equilibri(?:um|a)|stable\s+(?:corner|outcome|pair)s?|rests?\s+at|settles?\s+(?:at|on)|coordination|coordinate\s+on|corner)\b/i.test(sentence)
-      && !/\b(?:no|not|never|isn['’]t|aren['’]t|fails?|would\s+not|cannot|can['’]t|neither|away\s+from)\b/i.test(sentence)
-      // A MIXTURE sentence names one option of each player too ("B plays Col 2
-      // while A plays Row 1 with any probability from 0 to 0.125") and is not a
-      // claim that the pure pair is an equilibrium. Without this the check
-      // withholds correct descriptions of equilibrium continua and of ordinary
-      // mixed equilibria — a correct-withheld, the costliest kind of error.
-      && !/\b(?:probabilit\w*|mixes|mixture|mixing|randomi\w*|any\s+probability|weight\w*|percent\w*|of\s+the\s+time)\b/i.test(sentence)) {
+    // Explicit profile predicates carry their own polarity; mixtures and unrelated denials must not turn into pure pairs.
+    if (/\b(?:equilibri(?:um|a)|stable\s+(?:corner|outcome|pair)s?|rests?\s+at|settles?\s+(?:at|on)|coordination|coordinate\s+on|corner)\b/i.test(sentence)) {
       const sh = findLabels(sentence, sets);
       const PAIR_JOIN = /^\s*(?:with|and|while|&|\+|paired\s+with|alongside|[–—/-])\s*(?:the\s+|an?\s+)?(?:(?:player\s+)?[AB]\s+|(?:player\s+)?[AB]['’]s\s+|the\s+\w+\s+)?(?:(?:choos|us|play|pick|select|tak|adopt|go)\w*\s+(?:the\s+|an?\s+|with\s+)?)?$/i;
       for (let k = 0; k + 1 < sh.length; k++) {
         const a = sh[k], b = sh[k + 1];
         if (a.player === b.player) continue;
         const between = sentence.slice(a.index + a.length, b.index);
-        if (between.length > 45 || !PAIR_JOIN.test(between)) continue;
+        const tuple = /\(\s*$/.test(sentence.slice(0, a.index)) && /^\s*,\s*$/.test(between) && /^\s*\)/.test(sentence.slice(b.index + b.length));
+        if (between.length > 45 || (!tuple && !PAIR_JOIN.test(between))) continue;
+        const predicate = /^(?:\s*\))?\s+(?:is|are|remains|stays|isn['’]t|aren['’]t)\s+(?:not\s+)?(?:an?\s+)?(?:pure(?:-strategy)?\s+)?(?:nash\s+)?equilibri(?:um|a)\b/i.exec(sentence.slice(b.index + b.length));
+        const front = tuple ? /\b(?:the\s+)?(?:pure\s+|nash\s+)?equilibrium\s+(?:is|isn['’]t)\s+(?:not\s+)?(?:the\s+)?(?:profile\s+|pair\s+)?\(\s*$/i.exec(sentence.slice(0, a.index)) : null;
+        if (tuple && !predicate && !front) continue;
+        if (predicate && /^\s+(?:if|provided|assuming|only\s+if)\b/i.test(sentence.slice(b.index + b.length + predicate[0].length))) continue;
+        const denied = /\bnot\b|n['’]t\b/i.test(predicate?.[0] ?? front?.[0] ?? '');
+        if (!predicate && !front && (/^\s+(?:is|are)\s+(?:one\s+)?(?:possible|reachable)\s+outcome\b/i.test(sentence.slice(b.index + b.length)) || /\b(?:no|not|never|isn['’]t|aren['’]t|fails?|would\s+not|cannot|can['’]t|neither|away\s+from|probabilit\w*|mixes|mixture|mixing|randomi\w*|weight\w*|percent\w*|of\s+the\s+time)\b/i.test(sentence))) continue;
         // The first label must itself be an outcome word's object, not a frame:
         // "… A chooses X and B chooses Y" / "… : X with Y" — not "against X and Y".
         const beforeA = sentence.slice(Math.max(0, a.index - 30), a.index);
         if (/\b(?:against|versus|vs\.?|when|if|whether|prefers?|favou?rs?|better|best|between)\b[^,;:]*$/i.test(beforeA)) continue;
         const row = (a.player === 'A' ? a : b).option, col = (a.player === 'B' ? a : b).option;
         claimCount++;
-        if (!isPureNE(row, col)) {
-          issues.push(`prose presents (Row ${row}, Col ${col}) as an equilibrium, but it is not: A pays ${cellAOf(g, row, col)} vs ${cellAOf(g, (3 - row) as 1 | 2, col)} switching rows, B pays ${cellBOf(g, row, col)} vs ${cellBOf(g, row, (3 - col) as 1 | 2)} switching columns`);
+        if (isPureNE(row, col) === denied) {
+          issues.push(denied ? `prose denies (Row ${row}, Col ${col}) is an equilibrium, but neither player gains by switching` : `prose presents (Row ${row}, Col ${col}) as an equilibrium, but it is not: A pays ${cellAOf(g, row, col)} vs ${cellAOf(g, (3 - row) as 1 | 2, col)} switching rows, B pays ${cellBOf(g, row, col)} vs ${cellBOf(g, row, (3 - col) as 1 | 2)} switching columns`);
         }
         k++; // a pair consumes both labels: "X with Y and Z with W" never pairs Y with Z
       }
@@ -5197,6 +5393,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           const lk = /\b(?:likes?|liked|liking)\s+(?:the\s+|an?\s+)?$/i.exec(tail);
           if (!verbBefore && lk && /^\s+(?:(?:much|far|a\s+lot|rather)\s+)?(?:better|more|best)\b(?!\s+(?:often|frequently|of\s+the\s+time))/i.test(afterText)) verbBefore = lk;
         }
+        if (!verbBefore && /^\s+as\s+(?:(?:its|their|the|an?)\s+)?(?:(?:strictly\s+)?dominant\s+strategy|best\s+(?:reply|response))\b/i.test(afterText)) verbBefore = /\bha(?:s|ve)\s+$/i.exec(tail);
         // "<actor> is best with X" (no option label right before the verb) names X as the choice;
         // "<label> is better with Y" (label before the verb) is a frame — handled by STRICT_AFTER.
         if (!verbBefore) {
@@ -5230,11 +5427,11 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           // S24: a frame inside "B's best reply, when A does not play X, is" is the window's (flipped there), not a denial.
           const vb = verbBefore[0].replace(/\b(?:to|against|versus|facing|when|if|unless|(?:except|save)\s+(?:when|if|against))\s+[^,;:]{1,40}?\s*,?\s+(?=(?:here\s+|then\s+)?(?:is|becomes|remains|would\s+be)\s)/i, '');
           const gap = before.slice(0, vAt), pol = new RegExp(String.raw`\b(?:rather\s+(?:not|never)|${CMPVB})\b`, 'i').test(vb) ? { neg: NEG_GAP.test(gap), inv: true } : polar(vb, gap);
-          claims.push({ own: h, start: vAt, end: h.index + h.length, kind: 'strict', ...pol }); continue;
+          claims.push({ own: h, start: vAt, end: h.index + h.length, kind: 'strict', ...pol, ...(/^\s+as\s+(?:(?:its|their|the|an?)\s+)?best\s+(?:reply|response)\b/i.test(afterText) ? { weak: true } : {}) }); continue;
         }
-        const fh = framed(h), ft = fh ? clause.slice(fh.l.index + fh.l.length).replace(/^\s*,/, '') : '';
+        const fh = framed(h), ft = fh ? clause.slice(fh.l.index + fh.l.length).replace(/^\s*(?:,|:\s*it\b)/i, '') : '';
         if (fh && !BYX.test(ft)) {
-          const g1 = GIVES.exec(ft), v = STRICT_AFTER.exec(ft) ?? STRICT_AFTER_DESIRE.exec(ft) ?? AFTER_CMP.exec(ft) ?? (g1 && !/\bleaves?\b/.test(g1[0]) ? g1 : null);
+          const g1 = GIVES.exec(ft), v = WEAK_AFTER.exec(ft) ?? STRICT_AFTER.exec(ft) ?? STRICT_AFTER_DESIRE.exec(ft) ?? AFTER_CMP.exec(ft) ?? (g1 && !/\bleaves?\b/.test(g1[0]) ? g1 : null);
           const fv = v ? null : FIG.exec(ft);
           if (fv) { used.add(fh.f).add(fh.l); claims.push({ own: h, start: h.index, end: clause.length - ft.length + fv[0].length, kind: 'strict', ...(fv[3] === undefined ? { fig: +fv[2] } : +fv[2] < +fv[3] ? { inv: true } : {}), rcp: fv[1] === (h.player === 'A' ? 'B' : 'A'), fr: fh.fr }); continue; }
           if (v && !(/^\s*(?:does|do)\b/i.test(v[0]) && BYX.test(ft.slice(v[0].length)))) {
@@ -5258,7 +5455,8 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         const bm = /^(\s+(?:is|remains)\s+[^:;.,]{0,40}?\b(?:dominant|choice|strategy|option|move|pick|plan)\b)?\s*(?:,\s*(which)|[:—–]\s*it)(?=\s)/i.exec(afterText);
         const bridge = bm && (bm[1] || bm[2] || /(?:^|[.;:!?—–]\s*|,\s*(?:and|but|while|whereas)\s+|,\s*)(?:(?:the|a|an)\s+|(?:player\s+)?[AB]['’]s\s+|(?:the\s+)?[\w’'-]+['’]s\s+)?$/i.test(before)) ? bm[0].length : 0;
         const aft = afterText.slice(bridge);
-        const verbAfter0 = STRICT_AFTER.exec(aft) ?? STRICT_AFTER_DESIRE.exec(aft) ?? (bridge ? null : gv) ?? AFTER_CMP.exec(aft);
+        const hasPayoff = /^\s*(?:ha(?:s|ve)|does(?:\s+not|n['’]t)?\s+have)\s+(?:a|the)\s+(?:higher|better|lower|worse)\s+payoff\b/i.exec(aft);
+        const verbAfter0 = hasPayoff ?? WEAK_AFTER.exec(aft) ?? STRICT_AFTER.exec(aft) ?? STRICT_AFTER_DESIRE.exec(aft) ?? (bridge ? null : gv) ?? AFTER_CMP.exec(aft);
         const verbAfter = verbAfter0 && bridge ? Object.assign([afterText.slice(0, bridge) + verbAfter0[0]], { index: 0 }) as unknown as RegExpExecArray : verbAfter0;
         // S22: "Defect is better for B" / "Defect gives B more" (Defect is A's) compares B's payoffs across A's two options:
         // judged on B's payoff, never read as A's preference (S20b skipped the GIVES form; a garbled one now gets judged too).
@@ -5304,7 +5502,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
               && !/\b(?:against|versus|vs\.?|when|whenever|if|once|facing|under|given|after)\s+(?:(?:player\s+)?[AB]\s+\w+\s+)?(?:the\s+|an?\s+)?$/i.test(clause.slice(segStart, o.index)));
             const cFig = /\b(?:rather\s+than|instead\s+of|versus|vs\.?|compared\s+(?:with|to)|over)\s+(?:only\s+|just\s+)?[-−]?\d+(?:\.\d+)?\s+(?:from|for|with|by|under)\s+(?:the\s+|an?\s+)?$/i.test(before);
             if (!otherOwn && !flip && !ownPred && !cellName && !cFig && !/\b(?:equilibri\w*|so|thus|therefore|hence)\b/i.test(clause.slice(prev.end, h.index)) && (hasOpp || (bareSep && frameFollows))) {
-              claims.push({ own: h, start: segStart + (lastSep?.[0].length ?? 1), end: h.index + h.length, kind: 'strict', neg: prev.neg, inv: prev.inv, ell: true, rcp: prev.rcp });
+              claims.push({ own: h, start: segStart + (lastSep?.[0].length ?? 1), end: h.index + h.length, kind: 'strict', neg: prev.neg, inv: prev.inv, weak: prev.weak, ell: true, rcp: prev.rcp });
             }
           }
         }
@@ -5316,7 +5514,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         const pm = /^\s*,?\s+(?:(?:there|where)\s+)?it\s+/.exec(clause.slice(o.index + o.length)), at = o.index + o.length + (pm?.[0].length ?? 0) - 3;
         if (!pm || claims.some((c) => c.start <= at && at < c.end) || !new RegExp(String.raw`\b(?:against|versus|vs\.?|facing|unless|(?:when|whenever|if|once)\s+(?:(?:player\s+)?[AB]|they|the\s+[\w’'-]+(?:\s+[\w’'-]+)?|[A-Z][\w’'-]*(?:\s+[A-Z][\w’'-]*)?)\s+(?:(?:does|do|did|will|would)(?:\s+not|n['’]t)\s+)?(?:plays?|chooses?|picks?|uses?|takes?|selects?|goes\s+(?:with|for)|opts\s+for))\s+(?:(?:player\s+)?[AB]['’]s\s+)?(?:the\s+|an?\s+)?$`, 'i').test(clause.slice(Math.max(0, o.index - 70), o.index))) continue;
         const vt = clause.slice(at + 3), fg = FIG.exec(vt);
-        const v = fg ?? STRICT_AFTER.exec(vt) ?? STRICT_AFTER_DESIRE.exec(vt) ?? GIVES.exec(vt) ?? AFTER_CMP.exec(vt), r = fg?.[1] ?? GIVES.exec(vt)?.groups?.rcp?.replace(/^[Pp]layer\s+/, '');
+        const v = fg ?? WEAK_AFTER.exec(vt) ?? STRICT_AFTER.exec(vt) ?? STRICT_AFTER_DESIRE.exec(vt) ?? GIVES.exec(vt) ?? AFTER_CMP.exec(vt), r = fg?.[1] ?? GIVES.exec(vt)?.groups?.rcp?.replace(/^[Pp]layer\s+/, '');
         // "it does better with/by X", "it is better to use X": "it" is the chooser and X the claim (anchored as X's own).
         if (!v || (/^\s+(?:off\s+)?(?:with|by|at|on|in|to|choosing|picking|playing|using|switching|deviating|changing|moving|if\s+it)\b/i.test(vt.slice(v[0].length)) && !MARGIN.test(vt.slice(v[0].length)))) continue;
         // "it does better than Cooperate" names its own contrast: "it" is the other option even with no claim before it.
@@ -5462,7 +5660,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         }
         // S22: a recipient claim is framed by the RECIPIENT's options; "Isolate is better for B whether A patches or isolates"
         // (Isolate is A's) names the label-player's own choice instead — malformed, never judged as either reading.
-        if (c.rcp && (winHits.some((h) => h.player === player && h.index >= c.end && !/\b(?:than|over|instead\s+of|compared\s+(?:to|with))\s+(?:the\s+|an?\s+)?$/i.test(clause.slice(c.end, h.index))) || new RegExp(`^\\s*,?\\s*(?:whether|when|if|once|against|versus|facing|regardless\\s+of\\s+whether)\\s+(?:player\\s+)?${player}\\b(?!['’])`, 'i').test(trail))) {
+        if (c.rcp && (winHits.some((h) => h.player === player && h.index >= c.end && !/\b(?:than|over|instead\s+of|compared\s+(?:to|with)|as)\s+(?:the\s+|an?\s+)?$/i.test(clause.slice(c.end, h.index))) || new RegExp(`^\\s*,?\\s*(?:whether|when|if|once|against|versus|facing|regardless\\s+of\\s+whether)\\s+(?:player\\s+)?${player}\\b(?!['’])`, 'i').test(trail))) {
           issues.push(`prose credits ${player === 'A' ? 'B' : 'A'} with ${player}'s option ${c.own.option} framed by ${player}'s own choice — the recipient's frame is its own options`);
           continue;
         }
@@ -5477,14 +5675,16 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         const alw = !opps.length && new RegExp(String.raw`\b(?:player\s+)?${oth}\s+(?:will\s+|would\s+)?always\s+((?:[a-z’'-]+\s*){1,3})`, 'i').exec(lead + ' ' + trail);
         const ao = alw ? ([1, 2] as const).filter((o) => alw[1].toLowerCase().split(/\s+/).some((w) => w.length >= 4 && (labelOf[oth][o - 1] ?? '').toLowerCase().split(/\s+/).some((l) => stem(w, l)))) : [];
         if (ao.length === 1) opps.push(ao[0]);
-        const targets: (1 | 2)[] = opps.length ? opps : (openBoth || BOTH_WAYS.test((leadIsHypothetical ? '' : mine1(lead, leadStart)) + mine1(trail, c.end + skip)) || /\b(?:always|regardless|no\s+matter)\b/i.test(span) ? [1, 2] : []);
+        const hasDominant = /\bha(?:s|ve)\s+(?:an?\s+)?(?:strictly\s+)?dominant\s+strategy\s+in\s*$/i.test(span) || /^\s+as\s+(?:(?:its|their|the|an?)\s+)?(?:strictly\s+)?dominant\s+strategy\b/i.test(trail);
+        if (hasDominant && /\b(?:if|when(?:ever)?|unless|suppos\w*|assuming|provided)\b[^,;:.!?]*$/i.test(lead)) continue;
+        const targets: (1 | 2)[] = hasDominant ? [1, 2] : opps.length ? opps : (openBoth || BOTH_WAYS.test((leadIsHypothetical ? '' : mine1(lead, leadStart)) + mine1(trail, c.end + skip)) || /\b(?:always|regardless|no\s+matter)\b/i.test(span) ? [1, 2] : []);
         // S28: a universal AFTER the denial is in its scope ("does not always prefer X", "is not better in both columns", "does not
         // prefer X whatever B does"): false only if X wins at EVERY target. One before it ("Whatever B does, A does not prefer X")
         // and "never" deny at each target. A trailing universal is read this way too: the reading a denial may be true on.
         const win = clause.slice(leadStart, c.end + skip + trail.length), ngm = /\b(?:not|never|nothing|neither|lacks?|lacked|lacking|without(?!\s+(?:any\s+)?exception)|little)\b|\bno\b(?!\s+matter)|n['’]t\b/i.exec(win);
         const univAfterNeg = !!ngm && new RegExp(String.raw`\b(?:always|whether|regardless|irrespective|no\s+matter|whatever|whichever|both|every|each|either\s+way)\b|${OPP_UNIV}`, 'i').test(mine1(win.slice(ngm.index), leadStart + ngm.index));
         // "Neither X nor Y is always better / is best against both of B's choices": neither DOMINATES, false only if one wins every target.
-        const notAll = !!c.neg && !c.nev && !indiffForm && univAfterNeg, notAllI = indiffForm && univAfterNeg && /^neither$/i.test(ngm![0]);
+        const notAll = !!c.neg && !c.nev && !indiffForm && (univAfterNeg || hasDominant), notAllI = indiffForm && univAfterNeg && /^neither$/i.test(ngm![0]);
         // S19a: a MIXED frame ("if B plays Advance 50% of the time") is judged at that mix, never as the option it names:
         // q is the opponent's option-1 probability, E(o, q) this player's expected payoff from its option o there.
         const mixAt = winHits.filter((h) => h.player !== player && opps.includes(h.option)).map((h) => {
@@ -5493,6 +5693,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         tgt.set(c, mixAt || winHits.some((h) => h.player !== player && frameMix(clause, h)) ? null : targets);
         // rcp: the OTHER player's payoff across this player's options o, the other's option opp fixed.
         const pay = (o: 1 | 2, opp: 1 | 2) => !c.rcp ? payoff(player, o, opp) : player === 'A' ? cellBOf(g, o, opp) : cellAOf(g, opp, o);
+        const wins = (d: number) => c.weak ? d >= 0 : d > 0;
         const desc = (o: 1 | 2, opp: 1 | 2) => !c.rcp ? describe(player, o, opp) : `${player === 'A' ? 'B' : 'A'}'s payoff with ${player}'s option ${o} vs option ${3 - o} against its own option ${opp} is ${pay(o, opp)} vs ${pay((3 - o) as 1 | 2, opp)}`;
         const E = (o: 1 | 2, q: number) => q * pay(o, 1) + (1 - q) * pay(o, 2);
         // Quoted comparison numbers ("gives A 5 rather than 3", "7 instead of -9",
@@ -5527,7 +5728,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           const [q0, q1, bound] = indiffForm ? mixAt : [mixAt[3], mixAt[4], mixAt[2]], own = (c.inv && !indiffForm ? 3 - c.own.option : c.own.option) as 1 | 2, d = (q: number) => E(own, q) - E((3 - own) as 1 | 2, q);
           const s0 = d(q0) > 1e-12 ? 1 : d(q0) < -1e-12 ? -1 : 0, s1 = d(q1) > 1e-12 ? 1 : d(q1) < -1e-12 ? -1 : 0;
           // A denial is false where the preference it denies holds: anywhere under a bound, at every mix of a point.
-          if (indiffForm ? (bound ? s0 !== 0 || s1 !== 0 : s0 === s1 && s0 !== 0) : c.neg ? (bound ? s0 > 0 || s1 > 0 : s0 > 0 && s1 > 0) : (s0 <= 0 && s1 <= 0) || (bound && (s0 <= 0 || s1 <= 0)))
+          if (indiffForm ? (bound ? s0 !== 0 || s1 !== 0 : s0 === s1 && s0 !== 0) : c.neg ? (bound ? wins(s0) || wins(s1) : wins(s0) && wins(s1)) : (!wins(s0) && !wins(s1)) || (bound && (!wins(s0) || !wins(s1))))
             issues.push(`prose says ${player} ${indiffForm ? 'is indifferent' : `${c.neg ? 'does not prefer' : 'prefers'} option ${own}`} when the opponent's option 1 has probability ${q0 === q1 ? q0.toFixed(3) : `${q0.toFixed(3)} to ${q1.toFixed(3)}`}, but there option ${own} pays ${+E(own, q0).toFixed(3)}${q0 === q1 ? '' : ` to ${+E(own, q1).toFixed(3)}`} vs ${+E((3 - own) as 1 | 2, q0).toFixed(3)}${q0 === q1 ? '' : ` to ${+E((3 - own) as 1 | 2, q1).toFixed(3)}`}`);
         }
         // S23: "… against Q and (also) against Q' (too)", "…, and the same holds against Q'", "…, but not against Q'" extend THIS
@@ -5538,7 +5739,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         const no = !!ext && !!LIST.exec(clause.slice(cutAt, ext.index))?.groups?.n;   // "X against Q but not against Q" contradicts itself
         if (ext && (no || !targets.includes(ext.option)) && !frameMix(clause, ext)) {
           const own = (c.inv ? 3 - c.own.option : c.own.option) as 1 | 2, mine = pay(own, ext.option), alt = pay((3 - own) as 1 | 2, ext.option);
-          if (no ? mine > alt : mine <= alt) issues.push(`prose ${no ? 'denies' : 'extends'} the claim to opponent option ${ext.option}, but ${desc(own, ext.option)}`);
+          if (no ? wins(mine - alt) : !wins(mine - alt)) issues.push(`prose ${no ? 'denies' : 'extends'} the claim to opponent option ${ext.option}, but ${desc(own, ext.option)}`);
         }
         // S26b: an unframed claim reads existentially (some opponent option or mix): a strict one is false only if strictly false
         // against EVERY opponent option (a one-column tie may be "pinned to X"); a tie ("neither X nor Y is better") only if one
@@ -5550,13 +5751,13 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           const own = (c.inv && !indiffForm ? 3 - c.own.option : c.own.option) as 1 | 2, d = ([1, 2] as const).map((q) => pay(own, q) - pay((3 - own) as 1 | 2, q));
           // "A never prefers X" is false where X wins against SOME opponent option; "X is better" where X never wins (a tie is
           // not better). Play ("A is pinned to X", "settles on X") and weak preference may rest on a one-column tie.
-          const play = /\b(?:weakly|pinned|locked|settle[sd]?|commit(?:s|ted)?|stick(?:s|ing)?|go(?:es)?\s+(?:for|with)|opts?\s+for|leans?|gravitates?|drawn|pushed|pulled)\b/i.test(clause.slice(leadStart, c.end));
-          if (indiffForm ? d.every((x) => x > 0) || d.every((x) => x < 0) : c.nev ? d.some((x) => x > 0) : c.neg ? d.every((x) => x > 0) : d.every((x) => (play ? x < 0 : x <= 0)))
+          const play = /\b(?:pinned|locked|settle[sd]?|commit(?:s|ted)?|stick(?:s|ing)?|go(?:es)?\s+(?:for|with)|opts?\s+for|leans?|gravitates?|drawn|pushed|pulled)\b/i.test(clause.slice(leadStart, c.end));
+          if (indiffForm ? d.every((x) => x > 0) || d.every((x) => x < 0) : c.nev ? d.some(wins) : c.neg ? d.every(wins) : d.every((x) => (play ? x < 0 : !wins(x))))
             issues.push(`prose says ${player} ${indiffForm ? 'ties its options' : `${c.nev ? 'never prefers' : c.neg ? 'does not prefer' : 'prefers'} option ${own}`} with no frame, but ${c.nev ? 'against some' : 'against every'} opponent option ${desc(own, 1)}; ${desc(own, 2)}`);
         }
         // "whatever B does, but not against Q": the denial carves Q out of a both-ways frame (an explicit one keeps it: a contradiction).
         const own0 = (c.inv ? 3 - c.own.option : c.own.option) as 1 | 2;
-        if (notAll && !mixAt && targets.length && targets.every((q) => pay(own0, q) > pay((3 - own0) as 1 | 2, q)))
+        if (notAll && !mixAt && targets.length && targets.every((q) => wins(pay(own0, q) - pay((3 - own0) as 1 | 2, q))))
           issues.push(`prose denies a strict preference that holds at every opponent option it quantifies over: ${targets.map((q) => desc(own0, q)).join('; ')}`);
         if (notAllI && !mixAt && targets.length && (targets.every((q) => pay(1, q) > pay(2, q)) || targets.every((q) => pay(2, q) > pay(1, q))))
           issues.push(`prose says neither option of ${player}'s wins at every opponent option it quantifies over, but one does: ${targets.map((q) => desc(1, q)).join('; ')}`);
@@ -5565,8 +5766,8 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
           if (notAll || notAllI) continue;
           if (indiffForm) {
             if (mine !== alt) issues.push(`prose says ${player} is indifferent against opponent option ${opp}, but ${desc(c.own.option, opp)} — a strict preference`);
-          } else if (c.neg) { if (mine > alt) issues.push(`prose denies a strict preference that holds: ${desc(own, opp)}`); }
-          else if (mine === alt) issues.push(`prose words a payoff tie as a strict preference: ${desc(own, opp)}`);
+          } else if (c.neg) { if (wins(mine - alt)) issues.push(`prose denies a strict preference that holds: ${desc(own, opp)}`); }
+          else if (mine === alt && !c.weak) issues.push(`prose words a payoff tie as a strict preference: ${desc(own, opp)}`);
           else if (mine < alt) issues.push(`prose has the direction backwards: ${desc(own, opp)}`);
         }
       }
