@@ -5101,7 +5101,8 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
         if (!players.size) {
           const named = /\b(?:player\s+|firm\s+)?([AB])\s+(?:plays?|uses?|chooses?|picks?|mixes?)\b/i.exec(sentence);
           const who = named?.[1]?.toUpperCase() as 'A' | 'B' | undefined;
-          if (who) {
+          // G5: the second figure is the other player's when that player is named between the two.
+          if (who && !new RegExp(String.raw`\b(?:${who === 'A' ? 'B' : 'A'}|(?:opponent|rival|other)\w*)\b`).test(m[0])) {
             const own = who === 'A' ? [labels?.row1, labels?.row2] : [labels?.col1, labels?.col2];
             const seen = new Set<1 | 2>();
             own.forEach((lab, i) => { if (lab && new RegExp(labelPattern(lab), 'i').test(sentence)) seen.add((i + 1) as 1 | 2); });

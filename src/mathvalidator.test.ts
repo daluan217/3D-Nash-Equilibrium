@@ -357,6 +357,15 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['Both players get 0 at Defect and Advance.', 'Both players get 0 at Defect and Advance? Yes, they do.', 'Both players get 0 at Defect and Advance. No player gains.']) check('G3 an asserted joint figure still flags', claims(s), s);
 }
 
+// ── G5: two players' figures are never added up as one player's split, also when both have the same options ──
+{
+  // By hand: 1 - 4x = 2x gives A 1/6 on the first option, 5y - 2 = -y gives B 1/3.
+  const g = commitPayoffs({ a11: 3, a12: -2, a21: -1, a22: 0, b11: -3, b12: 2, b21: 1, b22: 0 }), same = { row1: 'Swerve', row2: 'Collide', col1: 'Swerve', col2: 'Collide' };
+  for (const [s, truth] of [['A uses Swerve with probability 0.167 and B uses Collide with probability 0.667.', true], ['A uses Swerve with probability 0.167 and otherwise Collide, while B uses Swerve with probability 0.333 and otherwise Collide.', true], ['A uses Swerve with probability 0.167 and the opponent uses Collide with probability 0.667.', true],
+    ['A uses Swerve with probability 0.167 and Collide with probability 0.833.', true], ['A uses Swerve with probability 0.167 and Collide with probability 0.667.', false], ['B uses Swerve with probability 0.333 and Collide with probability 0.833.', false]] as [string, boolean][])
+    check(`G5 ${truth ? 'true figures of a shared-option game stand' : 'a split that misses 1 still flags'}`, (validateProseDirections(s, same, g).length === 0) === truth, s);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
