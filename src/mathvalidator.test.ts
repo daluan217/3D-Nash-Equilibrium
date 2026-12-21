@@ -227,6 +227,107 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── G1: every wording that states a mix is judged, not only "with probability V" ─────────────────────────────
+// "A plays Cooperate with a frequency of 70%." passed at x* = 0.4 while "at 70% frequency" flagged; so did "The probability
+// that A plays Cooperate is 0.7". MIX is hand-solved (x* = 0.4, y* = 0.75, the only NE): each shape has a true and a false twin.
+{
+  const MIX = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 });
+  const HALF = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 1, b11: 0, b12: 1, b21: 1, b22: 0 });   // x* = y* = 1/2
+  const PURE = commitPayoffs({ a11: 4, a12: -7, a21: 7, a22: -1, b11: 3, b12: -8, b21: -5, b22: -4 });   // (Defect, Retreat)
+  const A1 = commitPayoffs({ a11: 50, a12: 0, a21: 0, a22: 99, b11: -0.1, b12: 100, b21: 0.001, b22: -0.001 });   // x* ~ 2e-5
+  const bad = (s: string, g = MIX, l: typeof L = L) => validateProseDirections(s, l, g).length > 0;
+  const judge = (name: string, s: string, truth: boolean, g = MIX) => check(`${name} (${truth ? 'true stands' : 'false flags'})`, bad(s, g) !== truth, s);
+  const NOUN = ['frequency', 'probability', 'chance', 'likelihood', 'rate', 'weight'];
+  const V: [string, boolean][] = [['40%', true], ['70%', false], ['0.4', true], ['0.7', false], ['2/5', true], ['7/10', false], ['two-fifths', true], ['four-fifths', false], ['forty percent', true], ['seventy-five percent', false], ['40 percent', true], ['70 per cent', false]];
+  const SHAPES = ['A plays Cooperate with a {n} of {v}.', 'A plays Cooperate at a {n} of {v}.', 'A chooses Cooperate with an equilibrium {n} of {v}.', 'A plays Cooperate with a {v} {n}.', 'A plays Cooperate with {v} {n}.', 'A plays Cooperate with {n} exactly {v}.',
+    'A plays Cooperate, with a {n} of {v}.', 'A plays Cooperate, and does so with a {n} of {v}.', 'A plays Cooperate ({n} {v}).', 'A selects Cooperate with a {n} equal to {v}.', 'Cooperate is played with a {n} of {v}.', 'Cooperate is used by A with {n} {v}.', 'Cooperate has a {n} of {v}.',
+    'The {n} of Cooperate is {v}.', 'The {n} of A playing Cooperate is {v}.', 'The {n} that A plays Cooperate is {v}.', "A's {n} of playing Cooperate is {v}.", "Cooperate's {n} is {v}.",
+    'A assigns Cooperate a {n} of {v}.', 'A assigns a {n} of {v} to Cooperate.', 'A puts {n} {v} on Cooperate.', 'There is a {v} {n} that A plays Cooperate.', 'A has a {v} {n} of playing Cooperate.', 'With a {n} of {v}, A plays Cooperate.', 'With {n} {v} A plays Cooperate.'];
+  for (const s of SHAPES) for (const n of NOUN) for (const [v, t] of V) judge(`G1 a stated mix is judged: ${s}`, s.replace('{n}', n).replace('{v}', v), t);
+  for (const n of NOUN) {
+    for (const h of ['about', 'around', 'roughly', 'approximately', 'exactly', 'only', 'just', 'close to', 'near']) for (const [v, t] of [['40%', true], ['70%', false]] as const) judge('G1 a hedged figure is judged', `A plays Cooperate with a ${n} of ${h} ${v}.`, t);
+    for (const [q, t] of [['at least 30%', true], ['at least 60%', false], ['at most 50%', true], ['at most 30%', false], ['more than 35%', true], ['more than half', false], ['less than half', true], ['less than 35%', false], ['between 30% and 50%', true], ['between 60% and 80%', false],
+      ['30-50%', true], ['60-80%', false], ['40% or more', true], ['60% or more', false], ['up to 50%', true], ['up to 30%', false]] as const) judge('G1 a bound or range is judged', `A plays Cooperate with a ${n} of ${q}.`, t);
+    for (const [v, t] of [['70%', true], ['40%', false]] as const) {
+      judge('G1 a denied figure is judged', `A does not play Cooperate with a ${n} of ${v}.`, t); judge('G1 a denied figure is judged', `The ${n} that A plays Cooperate is not ${v}.`, t);
+      judge('G1 "no equilibrium" is judged', `No equilibrium has A playing Cooperate with a ${n} of ${v}.`, t);
+    }
+    // Not a statement of A's mix: a hypothetical, another event's figure, a price.
+    for (const v of ['40%', '70%', '0.7']) for (const s of ['If A plays Cooperate with a {n} of {v}, B responds.', 'If the {n} that A plays Cooperate is {v}, B responds.', 'A plays Cooperate with a success {n} of {v}.', 'Cooperate carries a {v} {n} of failure.', 'Cooperate succeeds with a {n} of {v}.',
+      'The {n} of Cooperate failing is {v}.', 'A gives Cooperate a {v} {n} of success.', 'There is no 70% {n} that A plays Cooperate.', 'Cooperate has a {n} of {v} of failing.', 'The {n} of rain when A plays Cooperate is {v}.']) judge('G1 control: no claim about the mix', s.replace('{n}', n).replace('{v}', v), true);
+  }
+  for (const [s, t] of [['A plays Cooperate with a 20% discount.', true], ['The bank offers Cooperate at a rate of 5%.', true], ['B plays Advance with probability 0.75, A plays Cooperate with probability 0.4.', true], ['B plays Advance with probability 0.75, A plays Cooperate with probability 0.7.', false],
+    ['A mixes Cooperate and Defect, with a probability of 0.4 and 0.6.', true], ['A plays Cooperate with a frequency of 0%.', false], ['A plays Cooperate with a frequency of 1.', false], ['The probability that A plays Cooperate is 1.', false], ['The probability that A plays Cooperate is 0.', false],
+    ['Given the payoffs, A plays Cooperate 70% of the time.', false], ['Given a tie in B, A plays Cooperate with a frequency of 70%.', false], ['A plays Cooperate four times out of ten.', true], ['A plays Cooperate 7 times out of 10.', false], ['A plays Cooperate forty percent of the time.', true], ['A plays Cooperate seventy percent of the time.', false]] as const) judge('G1 a neighbouring sentence', s, t);
+  for (const s of ['A plays Cooperate with a frequency of 0%.', 'The probability that A plays Defect is 1.', 'The probability that A plays Cooperate is 0.']) judge('G1 an exact 0 or 1 at a pure equilibrium', s, true, PURE);
+  // The same wordings as a frame: A is level at y = 0.75, prefers Cooperate above it and Defect below, so TRUE replies were flagged.
+  for (const f of ['When B plays Advance with an equilibrium {n} of {v}', 'When B plays Advance with a {v} {n}', 'If B assigns Advance a {n} of {v}', 'When there is a {v} {n} that B plays Advance', 'Given a {v} {n} of Advance', 'When B plays Advance, with a {n} of {v}', 'If the {n} that B plays Advance is {v}'])
+    for (const n of NOUN) for (const [v, q] of [['90%', 0.9], ['50%', 0.5], ['75%', 0.75], ['0.9', 0.9], ['0.5', 0.5], ['0.75', 0.75]] as const) for (const [c, t] of [['prefers Cooperate', q > 0.75], ['prefers Defect', q < 0.75], ['is indifferent between Cooperate and Defect', q === 0.75]] as const)
+      judge(`G1 a mix in a frame is read: ${f}`, `${f.replace('{n}', n).replace('{v}', v)}, A ${c}.`, t);
+  // The probe gaps (coverage-map-validator-agent.md): the endpoints and four places at a sub-resolution mix, denied one-half idioms.
+  for (const [f, t] of [['0.4000', true], ['0.4100', false], ['0.4013', false], ['0.000', false], ['0.0000', false], ['1.000', false], ['1.0000', false]] as const) judge('G1 a decimal at three or four places', `A plays Cooperate with probability ${f}.`, t);
+  judge('G1 a decimal at three or four places', 'B plays Advance with probability 0.7500.', true); judge('G1 a decimal at three or four places', 'A plays Defect with probability 1.0000.', false);
+  for (const [f, t] of [['0.000', false], ['0.0000', false], ['0.00002', true], ['1.000', false]] as const) judge('G1 a rounded endpoint is not a mix of 2e-5', `A plays Cooperate with probability ${f}.`, t, A1);
+  for (const s of ['A does not play Cooperate and Defect with equal probability.', 'B does not play Advance and Retreat fifty-fifty.', 'B is not equally likely to choose Advance or Retreat.', 'B never flips a fair coin between Advance and Retreat.']) { judge('G1 a denied one-half idiom', s, true); judge('G1 a denied one-half idiom', s, false, HALF); }
+  for (const [s, t] of [['A plays Cooperate at 40% frequency.', true], ['A plays Cooperate at 70% frequency.', false], ['No equilibrium has A playing Cooperate 41% of the time.', true], ['No equilibrium has A playing Cooperate 40% of the time.', false],
+    ['There is no equilibrium in which B plays Advance 74% of the time.', true], ['There is no equilibrium in which B plays Advance 75% of the time.', false]] as const) judge('G1 a frequency or a near-miss denial', s, t);
+}
+
+// ── Coverage rows: probe sentences no assertion held (coverage-map-validator-agent.md), through the whole production gate ──
+// Truths by hand: MIX x* = 0.4, y* = 0.75, cells A 1 0 / 0 3, B 0 3 / 2 0, E[A] = 0.75, E[B] = 1.2; HALF x* = y* = 1/2; PURE (Defect, Retreat).
+{
+  const MIX = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 });
+  const HALF = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 1, b11: 0, b12: 1, b21: 1, b22: 0 });
+  const PURE = commitPayoffs({ a11: 4, a12: -7, a21: 7, a22: -1, b11: 3, b12: -8, b21: -5, b22: -4 });
+  const gate = (prose: string, g: GamePayoffs) => {
+    const ne = computeAllNE(g), v = validateReport({ claimedEquilibria: ne.map((n) => ({ type: n.type, x: n.x, y: n.y })), prose, suggestedScenario: { ...L, description: 'A and B choose.' } } as never, g);
+    return [...v.checks.filter((c) => /FAIL/.test(c)), ...validateProseClaims(null, prose, g, ne, hasEquilibriumContinuum(g), L).issues, ...validateProseDirections(prose, L, g)];
+  };
+  const ROWS: [GamePayoffs, [string, boolean][]][] = [[MIX, [
+    ['A plays Cooperate 40% of the time and Defect 60% of the time.', true], ['A plays Cooperate 60% of the time and Defect 40% of the time.', false], ['A mixes 40% Cooperate, 60% Defect.', true],
+    ['A mixes 60% Cooperate, 40% Defect.', false], ['A plays Cooperate (40%) and Defect (60%).', true], ['B leans toward Advance: 75% of the time.', true],
+    ['B plays Advance three-quarters of the time and Retreat a quarter of the time.', true], ['B plays Advance a quarter of the time.', false], ['A picks Cooperate over Defect 40% of the time.', true],
+    ['A picks Cooperate over Defect 60% of the time.', false], ['If B plays Advance 50% of the time, A is indifferent.', false], ['There is no equilibrium in which A plays Cooperate 41% of the time.', true],
+    ['There is no equilibrium in which A plays Cooperate 40% of the time.', false], ['A does not play Cooperate 41% of the time.', true], ['A plays Cooperate roughly 40% of the time.', true],
+    ['A plays Cooperate roughly 70% of the time.', false], ['B plays Advance well over half the time.', true], ['B plays Advance just under half the time.', false],
+    ['B values Advance and Retreat equally.', true], ['B does not play Advance and Retreat with equal probability.', true],
+    ['If B played Advance and Retreat with equal probability, A would prefer Defect.', true], ['If B schedules Advance and Retreat fifty-fifty, A prefers Defect.', true], ["A's surface is level when B schedules Advance and Retreat fifty-fifty.", false],
+    ['B chooses Advance three times as often as Retreat.', true], 
+    ['Both players do not split evenly.', true], ['A and B each use their options fifty-fifty only off the equilibrium path.', true], ['A and B both randomize evenly.', false],
+    ['B schedules Advance and Retreat fifty-fifty with probability 0.75 overall.', false], ['Against Retreat, A gets 1 from Defect rather than 0 from Cooperate.', false],
+    ['A does better with Defect against Retreat: it gets 3 rather than 0.', true], ['A does better with Defect against Retreat: it gets 2 rather than 0.', false], ['A always receives 1 and B always receives 3.', false],
+    ['The outcome Defect and Retreat yields payoffs 7 and 8.', false], ["A's payoff is 3 at Defect and Retreat.", true], ["A's payoff is 2 at Defect and Retreat.", false],
+    ['Defect and Retreat yields payoffs 3 and 0 to A and B respectively.', true], ['B mixes, so A earns 0.75 in expectation.', true], ['Whether B plays Advance or Retreat, A gets 1 or 3 from its options.', true],
+    ['A always gets 3 from Defect when B plays Retreat.', true], ['B receives 3 at Cooperate and Retreat and 2 at Defect and Advance.', true], ['The payoffs 3 and 0 at Defect and Retreat make it attractive to A.', true],
+    ['Player A gets 1 at Cooperate and Advance.', true], ['Player A gets 2 at Cooperate and Advance.', false],
+    ['A loses 3 when it picks Cooperate against Retreat instead of Defect.', true], ['A gets 3 from Defect, B gets 0 from Retreat.', true], ['A gets 3 from Defect, B gets 1 from Retreat.', false],
+    ['Defect gives A 3 rather than 0 when B plays Retreat.', true], ['Defect gives A 3 rather than 1 when B plays Retreat.', false], ['A gets 1 with Defect and Retreat.', false],
+    ['B gets 3 with Cooperate and Retreat.', true], ['B gets 2 with Cooperate and Retreat.', false], ['When B plays Retreat, A gets 3, which makes Cooperate the worse reply.', true],
+    ['When B plays Retreat, A gets 3 by choosing Defect over Cooperate.', true], ['When B plays Retreat, A gets 3 instead of the 0 it would get from Cooperate.', true], ['When B plays Retreat, A gets 3, because Cooperate pays only 0.', true],
+    ['A gets 3 from Defect rather than 0 from Cooperate when B plays Retreat.', true], ['A gets 3 from Defect rather than 1 from Cooperate when B plays Retreat.', false], ['Against Retreat, A prefers Cooperate half the time.', false],
+    ['A prefers Cooperate against Advance, and B plays Advance 50% of the time.', false]]],
+  [HALF, [
+    ['B does not play Advance and Retreat with equal probability.', false], ["A's surface is level when B schedules Advance and Retreat fifty-fifty.", true], ['At equilibrium B plays Advance and Retreat with equal probability, so A is indifferent.', true],
+    ['A and B both randomize evenly.', true],
+    ['At equilibrium B chooses Advance with probability 0.5/1.', true], ['At equilibrium B plays Advance half the time.', true], ['At equilibrium B plays Advance and Retreat equally often.', true]]],
+  [PURE, [
+    ['A can buy Cooperate at 40% off.', true], ['A plays Defect 90% or more of the time.', true], ['A plays Cooperate no more than 5% of the time.', true],
+    ['A plays Cooperate at least 5% of the time.', false], ['A never puts more than 0% on Cooperate.', true]]]];
+  for (const [g, rows] of ROWS) for (const [s, truth] of rows) { const is = gate(s, g); check(`Coverage: a probe sentence is judged by the whole gate (${truth ? 'true stands' : 'false flags'})`, (is.length === 0) === truth, `${s} ${is.join(' | ')}`); }
+  // s18-edge: a mix k/(k+1) beside the corner. Its own rounding stands unless that prints 0 or 1, which no interior mix is; 0.2 off flags.
+  let edge = 0, corner = 0;
+  for (const k of [1, 3, 9, 99, 999, 9999, 99999]) for (const s of [1, 0.001]) {
+    const g = commitPayoffs({ a11: k * s, a12: 0, a21: 0, a22: s, b11: 0, b12: s, b21: k * s, b22: 0 });
+    if (g.a11 !== k * s || g.a22 !== s) continue;   // clamped to the payoff range: no longer this game
+    for (const d of [1, 2, 3, 4]) for (const [P, X, v] of [['A', 'Cooperate', k / (k + 1)], ['B', 'Advance', 1 / (k + 1)]] as const) {
+      const f = v.toFixed(d), rim = Number(f) === 0 || Number(f) === 1; edge++; if (rim) corner++;
+      check('Coverage: a rounded decimal stands unless it prints 0 or 1', validateProseDirections(`At the equilibrium ${P} plays ${X} with probability ${f}.`, L, g).length > 0 === rim, `${f} for ${v}`);
+      check('Coverage: a decimal 0.2 off flags', validateProseDirections(`At the equilibrium ${P} plays ${X} with probability ${(v + (v > 0.5 ? -0.2 : 0.2)).toFixed(d)}.`, L, g).length > 0, `${v} at ${d}`);
+    }
+  }
+  check('reach: decimals beside a corner, some printing 0 or 1', edge >= 60 && corner >= 8, `${edge} ${corner}`);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,

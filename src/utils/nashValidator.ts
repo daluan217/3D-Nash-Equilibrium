@@ -3057,6 +3057,42 @@ function findLabels(clause: string, sets: { player: 'A' | 'B'; option: 1 | 2; re
   return kept.filter((h) => !kept.some((o) => o !== h && o.player !== h.player && overlaps(h, o)));
 }
 
+// G1: the mix judges read "X with probability V". Every other wording that states an option's own mix is rewritten to that one form
+// first ("with a frequency of V", "the chance that A plays X is V", "a V chance of playing X", "assigns X a weight of V"), so no
+// judge keeps a list of its own. The noun may carry only an adjective that leaves it the option's: "a success rate of 70%" is not a mix.
+const MASS = String.raw`(?:(?:equilibrium|mixing|mixed|overall|total|combined|exact)\s+)?(?:probability|frequency|chance|likelihood|rate|weight|odds)`;
+const MASS_FIG = String.raw`(?:(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD}|between|from|exactly|precisely|just|only|merely|fully|well|slightly|somewhere|anywhere)\s+){0,3}(?:\d{1,3}(?:\.\d+)?\s*%|(?:0?\.\d+|\d\s*\/\s*\d{1,2}|[01](?:\.0+)?)(?![\d%\/]|\.\d)|\d{1,3}\s*(?:-|–|to|and)\s*\d{1,3}\s*%|(?:(?:an?|one|two|three|four|five|six|seven|eight|nine)[-\s])?(?:half|third|quarter|fifth|sixth|eighth|tenth)s?\b)`;
+const MASS_OWN = String.raw`(?!\s+(?:of|that|to|for|on)\b)`;   // "a 70% chance of rain" is the rain's
+const MASS_SUBJ = String.raw`(?:(?:${CSUBJ}\s+)?(?:(?:will|would|should)\s+)?${PLAYV}\s+)`;
+const MASS_IS = String.raw`(?:is|was|equals|=|stands\s+at|comes\s+to|(?:must|should|would|will)\s+be)\s+(?<not>not\s+)?`;
+const MASS_WITH = new RegExp(String.raw`^(?<far>\s*,)?\s*(?:(?:and\s+)?(?:does|doing)\s+so\s+)?(?<psv>(?:(?:is|was|being)\s+)?(?:played|chosen|used|picked|selected)\s+(?:by\s+(?:player\s+)?[AB]\s+)?)?(?:\(\s*(?:with\s+)?(?:an?\s+)?${MASS}\s*(?:of\s+|[=:]\s*)?(?=${MASS_FIG})|(?:with|at)\s+(?:(?:an?|the)\s+)?(?:${MASS}\s+(?:(?:of|equal\s+to|=)\s+)?(?=${MASS_FIG})|(?<fig>${MASS_FIG})\s+${MASS}\b${MASS_OWN}))`, 'i');
+const MASS_HAS = String.raw`(?:an?\s+|the\s+)?(?:${MASS}\s+of\s+(?<f1>${MASS_FIG})${MASS_OWN}|(?<f2>${MASS_FIG})\s+${MASS}\b${MASS_OWN})`;
+const MASS_GETS = new RegExp(String.raw`^\s+(?:has|gets|receives)\s+${MASS_HAS}`, 'i'), MASS_GIVEN = new RegExp(String.raw`^\s+${MASS_HAS}`, 'i');
+const MASS_ITS = new RegExp(String.raw`^['’]s\s+${MASS}\s+${MASS_IS}(?=${MASS_FIG})`, 'i'), MASS_EQ = new RegExp(String.raw`^\s+${MASS_IS}(?=${MASS_FIG})`, 'i');
+const MASS_OF = new RegExp(String.raw`(?:\b(?:the|an?|its|their|(?:player\s+)?[AB]['’]s)\s+)?\b${MASS}\s+(?:of|that|on|for)\s+(?<subj>${MASS_SUBJ}?)$`, 'i');
+const MASS_TO = new RegExp(String.raw`(?:(?<!\bno\s+|[\d.])(?<f1>${MASS_FIG})\s+${MASS}\s+(?:(?:that|of|for)\s+${MASS_SUBJ}?|(?:on|to)\s+)|\b${MASS}\s+(?:of\s+)?(?<f2>${MASS_FIG})\s+(?:on|to)\s+)$`, 'i');
+const MASS_LEAD = new RegExp(String.raw`(?<lead>(?:^|[.;:!?]|\b(?:and|while|but|so))\s*)with\s+(?:an?\s+)?(?:${MASS}\s+(?:of\s+)?(?<f1>${MASS_FIG})|(?<f2>${MASS_FIG})\s+${MASS})\s*,?\s+(?<subj>${MASS_SUBJ})$`, 'i');
+const MASS_A = new RegExp(String.raw`(\b(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD})\s+)an?\s+$`, 'i');   // "upwards of a 70% chance"
+const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string => {
+  const num = (w: string) => (/^\d/.test(w) ? Number(w) : MIX_WN[w.toLowerCase()]);
+  let t = text.replace(/(\d)\s*per\s?cent\b/gi, '$1%').replace(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent\b/gi, (_, a: string, b?: string) => `${num(a) + (b ? num(b) : 0)}%`)
+    .replace(/(?<!(?:[-–]|\bto|\band|\bor)\s*)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine)\s+times\s+(?:in|out\s+of)\s+(?:every\s+)?(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\b/gi, (m: string, a: string, b: string) => (num(b) >= num(a) && num(b) > 0 ? `${Number(((100 * num(a)) / num(b)).toFixed(2))}% of the time` : m));
+  for (const h of findLabels(t, sets).reverse()) {
+    const pre = t.slice(0, h.index), lab = t.slice(h.index, h.index + h.length), post = t.slice(h.index + h.length);
+    const played = new RegExp(String.raw`\b${PLAYV}\s+$`, 'i').test(pre), w = MASS_WITH.exec(post);
+    const put = (a: string, m: RegExpExecArray, fig = '') => { t = `${a}${m.groups?.not ? 'not ' : ''}${lab}${m.groups?.psv && /\b(?:against|versus|facing)\s+$/i.test(a) ? ' played' : ''} with probability ${fig}${post.slice(m[0].length)}`; };
+    // Across a comma, or for a "rate" (a price's word too: "lends X at a rate of 5%"), only a played option carries the figure.
+    if (w && (played || w.groups!.psv || !(w.groups!.far || /\brate\b/i.test(w[0])))) { put(pre, w, w.groups!.fig); continue; }
+    const has = MASS_GETS.exec(post) ?? (/\b(?:assign|giv|gave|attach|allocat)\w*\s+$/i.test(pre) ? MASS_GIVEN.exec(post) : null), its = MASS_ITS.exec(post), of = MASS_OF.exec(pre), eq = of && MASS_EQ.exec(post);
+    if (has) { put(pre, has, has.groups!.f1 ?? has.groups!.f2); continue; }
+    if (its) { put(pre, its); continue; }
+    if (eq) { put(pre.slice(0, of!.index) + of!.groups!.subj, eq); continue; }
+    const to = MASS_TO.exec(pre), lead = MASS_LEAD.exec(pre);
+    if (to) t = `${pre.slice(0, to.index).replace(MASS_A, '$1')}${to.groups!.f1 ?? to.groups!.f2} probability on ${lab}${post}`;
+    else if (lead) t = `${pre.slice(0, lead.index)}${lead.groups!.lead}${lead.groups!.subj}${lab} with probability ${lead.groups!.f1 ?? lead.groups!.f2}${post}`;
+  }
+  return t;
+};
 /** Test seam: the stated-mix reader, for its reach probe and its unit checks. */
 export const __frameMixForTest = (t: string, h: { index: number; length: number }) => frameMix(t, h);
 
@@ -3490,6 +3526,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       .map((x) => ({ player: n.player, option: n.option, re: new RegExp(labelPattern(x), 'gi') }))
       .concat(hd ? [{ player: n.player, option: n.option, re: new RegExp(`\\b${hd}\\b`, 'g') }] : []);
   });
+  text = canonMix(text, sets);
   // S25c: an aside with no label, figure or claim word (", of course,", "(the bold move)", "— in short —") is dropped where it
   // cannot join two clauses: before a predicate, between a verb and its object label, or before a one-label frame that ends the
   // sentence (no connective there: ", however, against Q." is elliptical). A hedge (", it seems,") is dropped too: the lead form
@@ -3673,7 +3710,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       const shelf = SHELF_WORD.test(ct) && !/\b(?:not|no|never|nor|without)\s+(?:\w+\s+){0,3}(?:shel(?:f|ves)|level\w*|flat|indifferen\w*)\b|n['’]t\s+(?:\w+\s+){0,3}(?:level|flat|indifferent)\b/i.test(ct);
       // "Facing a B who plays X half the time" is a frame too (S19e).
       // "Should B play X…" frames; "A should play X 40% of the time" is a claim (S27).
-      return { shelf, framed: /\b(?:if|when|whenever|suppose|whether|were)\b|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select|put|mix|randomi[sz]e|assign|place)\b)|\b(?:facing|against|versus)\s+(?:an?|the)\s+[\w-]+(?:\s+[\w-]+)?\s+(?:who|that|which)\b/i.test(text.slice(cs, at)), level: shelf && !/\bequilibri/i.test(text.slice(s0, at).split(/\b(?:because|since)\b/i).pop()!) };
+      return { shelf, framed: /\b(?:if|when|whenever|suppose|whether|were)\b|\bgiven\s+(?:an?\s+)?(?:about\s+|roughly\s+)?$|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select|put|mix|randomi[sz]e|assign|place)\b)|\b(?:facing|against|versus)\s+(?:an?|the)\s+[\w-]+(?:\s+[\w-]+)?\s+(?:who|that|which)\b/i.test(text.slice(cs, at)), level: shelf && !/\bequilibri/i.test(text.slice(s0, at).split(/\b(?:because|since)\b/i).pop()!) };
     };
     const boundIn = new Map<string, number>();
     for (const m of text.matchAll(fracRe)) {
@@ -3695,7 +3732,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       let lab = allHitsW.find((h) => h.index >= end && h.index <= end + 24 && /^\s*(?:probability\s+)?(?:on|to|for|at|toward|towards)?\s*(?:the\s+|an?\s+)?$/i.test(text.slice(end, h.index)))
         // Backward binding must NOT cross a comma ("(one-third Strict inspection, two-thirds Lenient inspection)":
         // round C19 draw 55, the campaign's only correct-withheld). A bound or range may carry a modifier.
-        ?? allHitsW.filter((h) => h.index + h.length <= at0 && h.index + h.length >= at0 - 40 && /^\s*(?:\([^)]*\)\s*)?(?:with|at|about|roughly|around)?\s*(?:probability\s+|weight\s+|frequency\s+)?(?:of\s+)?(?:(?:only|just|slightly|well|somewhere|anywhere|a\s+(?:bit|little))\s+)*$/i.test(text.slice(h.index + h.length, at0))).pop();
+        ?? allHitsW.filter((h) => h.index + h.length <= at0 && h.index + h.length >= at0 - 40 && /^\s*(?:\([^)]*\)\s*)?(?:with|at|about|roughly|around)?\s*(?:probability\s+|weight\s+|frequency\s+)?(?:of\s+)?(?:(?:only|just|exactly|precisely|merely|fully|slightly|well|somewhere|anywhere|a\s+(?:bit|little))\s+)*$/i.test(text.slice(h.index + h.length, at0))).pop();
       if (!lab) continue;
       // S23: "B avoids X 25% of the time" is the other option's figure (S24: any complement verb, labels blanked).
       if (PAVOID.test(bareW.slice(Math.max(0, lab.index - 50), lab.index))) lab = { ...lab, option: (3 - lab.option) as 1 | 2 };
