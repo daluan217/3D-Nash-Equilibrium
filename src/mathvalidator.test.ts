@@ -350,6 +350,13 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['A plays Cooperate more often than Defect.', 'A is more likely to play Defect than Cooperate.', 'B plays Advance twice as often as Retreat.', 'B puts more weight on Advance than on Retreat.']) check('G2 at one half neither option leads', bad(s, HALF), s);
 }
 
+// ── G3: a joint figure asked and then denied is no claim; the same figure asserted still is ──
+{
+  const MIX = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }), claims = (s: string) => validateProseClaims(null, s, MIX, computeAllNE(MIX), false, L).issues.length > 0;
+  check('G3 a joint figure asked and denied stands', !claims('Both players get 0 at Defect and Advance? No: A gets 0 and B gets 2.'));
+  for (const s of ['Both players get 0 at Defect and Advance.', 'Both players get 0 at Defect and Advance? Yes, they do.', 'Both players get 0 at Defect and Advance. No player gains.']) check('G3 an asserted joint figure still flags', claims(s), s);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,

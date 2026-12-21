@@ -2563,6 +2563,8 @@ export function validateProseClaims(
       //      single named recipient after the verb, so it is not the receiver.
       //      A real joint claim puts the verb first — "gives both A and B a
       //      payoff of 1" — leaving no giving verb between "both" and the figure.
+      // G3: "Both players get 0 at X and Y? No: …" asks the figure and denies it.
+      if (/^[^.;!?]*\?\s*no\b/i.test(flat.slice((m.index ?? 0) + m[0].length))) continue;
       if (/\b(?:both|each)\b[^.;]{0,60}?\b(?:gives?|giving|yields?|pays?|leaves?)\b[^.;]{0,30}?\b(?:payoffs?|receives?|gets?|earns?)\b/i.test(m[0])) continue;
       const cells = [[g.a11, g.b11], [g.a12, g.b12], [g.a21, g.b21], [g.a22, g.b22]];
       if (!cells.some(([a, b]) => Math.abs(a - v) < 1e-9 && Math.abs(b - v) < 1e-9)) {
