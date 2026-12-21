@@ -3073,10 +3073,29 @@ const MASS_OF = new RegExp(String.raw`(?:\b(?:the|an?|its|their|(?:player\s+)?[A
 const MASS_TO = new RegExp(String.raw`(?:(?<!\bno\s+|[\d.])(?<f1>${MASS_FIG})\s+${MASS}\s+(?:(?:that|of|for)\s+${MASS_SUBJ}?|(?:on|to)\s+)|\b${MASS}\s+(?:of\s+)?(?<f2>${MASS_FIG})\s+(?:on|to)\s+)$`, 'i');
 const MASS_LEAD = new RegExp(String.raw`(?<lead>(?:^|[.;:!?]|\b(?:and|while|but|so))\s*)with\s+(?:an?\s+)?(?:${MASS}\s+(?:of\s+)?(?<f1>${MASS_FIG})|(?<f2>${MASS_FIG})\s+${MASS})\s*,?\s+(?<subj>${MASS_SUBJ})$`, 'i');
 const MASS_A = new RegExp(String.raw`(\b(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD})\s+)an?\s+$`, 'i');   // "upwards of a 70% chance"
+// G2: a comparison of a player's two options is a figure too: "X more often than Y" is more than one half, "X twice as often as Y" is 2/3.
+const RATIO_N = String.raw`(?:about|roughly|around|nearly|almost|approximately|exactly|just|only)`;
+const RATIO = String.raw`(?:(?<dir>more|less)|(?<hedge>${RATIO_N}\s+)?(?<times>twice|(?:\d+(?:\.\d+)?|two|three|four|five|six|seven|eight|nine|ten)\s+times|half|(?:an?|one|two|three)[-\s](?:third|quarter|fifth)s?)\s+as)`;
+const RATIO_MID = new RegExp(String.raw`^\s+(?<psv>(?:is|was)\s+(?<not>not\s+)?(?:played|chosen|used|picked|selected)\s+)?${RATIO}\s+(?:often|frequently)\s+(?:than|as)\s+(?:(?:(?:player\s+)?[AB]|it|he|she|they)\s+(?:does\s+|do\s+|${PLAYV}\s+)|playing\s+)?$`, 'i');
+const RATIO_LIKELY = new RegExp(String.raw`\b(?:is|are)\s+(?<not>not\s+)?${RATIO}\s+likely\s+to\s+${PLAYV}\s+$`, 'i'), THAN = new RegExp(String.raw`^\s+(?:than|as)\s+(?:to\s+${PLAYV}\s+|(?:it\s+(?:does|puts)\s+)?(?:on|to)\s+)?$`, 'i');
+const RATIO_PUTS = new RegExp(String.raw`\b(?:(?<not>(?:does|do)(?:\s+not|n['’]t)\s+)?(?:put|place|assign|give)s?)\s+${RATIO}\s+(?:much\s+)?(?:weight|probability|mass)\s+(?:on|to)\s+$`, 'i');
+const RATES = new RegExp(String.raw`\b(?<not>(?:does|do)(?:\s+not|n['’]t)\s+)?(?:value|rate|rank)s?\s+$`, 'i');
 const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string => {
   const num = (w: string) => (/^\d/.test(w) ? Number(w) : MIX_WN[w.toLowerCase()]);
   let t = text.replace(/(\d)\s*per\s?cent\b/gi, '$1%').replace(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent\b/gi, (_, a: string, b?: string) => `${num(a) + (b ? num(b) : 0)}%`)
     .replace(/(?<!(?:[-–]|\bto|\band|\bor)\s*)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine)\s+times\s+(?:in|out\s+of)\s+(?:every\s+)?(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\b/gi, (m: string, a: string, b: string) => (num(b) >= num(a) && num(b) > 0 ? `${Number(((100 * num(a)) / num(b)).toFixed(2))}% of the time` : m));
+  const hs = findLabels(t, sets);
+  for (let i = hs.length - 2; i >= 0; i--) {
+    const h = hs[i], k = hs[i + 1]; if (h.player !== k.player || h.option === k.option) continue;
+    const gap = t.slice(h.index + h.length, k.index), lead = t.slice(0, h.index), rest = t.slice(k.index + k.length), lk = THAN.test(gap) ? RATIO_LIKELY.exec(lead) ?? RATIO_PUTS.exec(lead) : null, G = (lk ?? RATIO_MID.exec(gap))?.groups;
+    const eq = /^\s+and\s+$/i.test(gap) && /^\s+equally\b(?!\s+(?:often|frequently|likely))/i.test(rest) ? RATES.exec(lead) : null;
+    if (eq) t = `${lead.slice(0, eq.index)}is ${eq.groups!.not ? 'not ' : ''}indifferent between ${t.slice(h.index, k.index + k.length)}${rest.replace(/^\s+equally/i, '')}`;
+    if (!G) continue;
+    const f = /^(\S+?)[-\s]+(third|quarter|fifth)/i.exec(G.times ?? ''), r = !G.times ? 1 : /^twice/i.test(G.times) ? 2 : /^half/i.test(G.times) ? 0.5
+      : f ? (/^an?$/i.test(f[1]) ? 1 : num(f[1])) / { third: 3, quarter: 4, fifth: 5 }[f[2].toLowerCase()]! : num(G.times.split(/\s/)[0]);
+    const fig = G.dir ? `${G.dir} than 50%` : `${G.hedge ?? ''}${Number(((100 * r) / (1 + r)).toFixed(2))}%`;
+    t = `${lk ? `${lead.slice(0, lk.index)}${G.not ? 'does not play' : 'plays'} ` : `${lead}${G.not ? 'not ' : ''}`}${t.slice(h.index, h.index + h.length)} ${fig} of the time${rest}`;
+  }
   for (const h of findLabels(t, sets).reverse()) {
     const pre = t.slice(0, h.index), lab = t.slice(h.index, h.index + h.length), post = t.slice(h.index + h.length);
     const played = new RegExp(String.raw`\b${PLAYV}\s+$`, 'i').test(pre), w = MASS_WITH.exec(post);

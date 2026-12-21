@@ -328,6 +328,28 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('reach: decimals beside a corner, some printing 0 or 1', edge >= 60 && corner >= 8, `${edge} ${corner}`);
 }
 
+// ── G2: a comparison of a player's two options is judged ("more often than", "twice as often as", "more weight on X than on Y") ──
+// "A plays Cooperate more often than Defect" passed at 0.4 / 0.6, and the TRUE "B plays Retreat a third as often as Advance"
+// (0.25 / 0.75) flagged as a figure of 1/3. MIX by hand: Defect / Cooperate = 1.5, Advance / Retreat = 3.
+{
+  const MIX = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 });
+  const HALF = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 1, b11: 0, b12: 1, b21: 1, b22: 0 });
+  const bad = (s: string, g = MIX) => validateProseDirections(s, L, g).length > 0;
+  const ROWS: [string, boolean][] = [
+    ['B plays Advance more often than Retreat.', true], ['B plays Retreat more often than Advance.', false], ['A plays Defect more frequently than Cooperate.', true], ['A plays Cooperate more often than Defect.', false], ['A plays Cooperate less often than Defect.', true], ['A plays Defect less often than Cooperate.', false],
+    ['A plays Defect more often than it plays Cooperate.', true], ['A plays Cooperate more often than it plays Defect.', false], ['Defect is played more often than Cooperate.', true], ['Cooperate is played more often than Defect.', false], ['Defect is not played more often than Cooperate.', false], ['Cooperate is not played more often than Defect.', true],
+    ['A is more likely to play Defect than Cooperate.', true], ['A is more likely to play Cooperate than Defect.', false], ['A is not more likely to play Defect than Cooperate.', false], ['A is less likely to choose Cooperate than to choose Defect.', true], ['A is less likely to choose Defect than to choose Cooperate.', false],
+    ['B chooses Advance three times as often as Retreat.', true], ['B chooses Advance twice as often as Retreat.', false], ['B plays Retreat a third as often as Advance.', true], ['B plays Retreat half as often as Advance.', false], ['A plays Defect 1.5 times as often as Cooperate.', true], ['A plays Defect twice as often as Cooperate.', false],
+    ['A plays Cooperate two-thirds as often as Defect.', true], ['A plays Cooperate about half as often as Defect.', false], ['B is three times as likely to play Advance as Retreat.', true], ['B is twice as likely to play Advance as Retreat.', false],
+    ['A puts more weight on Defect than on Cooperate.', true], ['A puts more weight on Cooperate than on Defect.', false], ['B puts three times as much weight on Advance as on Retreat.', true], ['B puts twice as much weight on Advance as on Retreat.', false], ['A does not put more weight on Cooperate than on Defect.', true],
+    ['A does not play Cooperate more often than Defect.', true], ['A does not play Defect more often than Cooperate.', false], ['No equilibrium has A playing Cooperate more often than Defect.', true], ['No equilibrium has A playing Defect more often than Cooperate.', false],
+    ['If A plays Cooperate more often than Defect, B prefers Retreat.', true], ['If A plays Cooperate more often than Defect, B prefers Advance.', false], ['If A plays Cooperate half as often as Defect, B prefers Advance.', true], ['If A plays Cooperate half as often as Defect, B prefers Retreat.', false],
+    ['Against Cooperate, B rates Advance and Retreat equally.', false], ['Against Cooperate, B does not rate Advance and Retreat equally.', true], ['When A plays Cooperate 40% of the time, B values Advance and Retreat equally.', true], ['When A plays Cooperate half the time, B values Advance and Retreat equally.', false],
+    ['A earns more from Defect than from Cooperate against Retreat.', true], ['B chooses Advance more often than not.', true]];
+  for (const [s, truth] of ROWS) check(`G2 a comparison of two options is judged (${truth ? 'true stands' : 'false flags'})`, bad(s) !== truth, s);
+  for (const s of ['A plays Cooperate more often than Defect.', 'A is more likely to play Defect than Cooperate.', 'B plays Advance twice as often as Retreat.', 'B puts more weight on Advance than on Retreat.']) check('G2 at one half neither option leads', bad(s, HALF), s);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
