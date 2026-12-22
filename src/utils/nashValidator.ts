@@ -4435,6 +4435,16 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     }
   }
 
+  // R11 (real records): with the same two labels on both sides "against Beta, each firm prefers Alpha" is two claims, A's and B's: judged once each.
+  const same = ([[labels?.row1, labels?.col1], [labels?.row2, labels?.col2]] as const).every(([r, c]) => r?.trim() && r.trim().toLowerCase() === c?.trim().toLowerCase());
+  if (same && labels!.row1!.trim().toLowerCase() !== labels!.row2!.trim().toLowerCase()) {
+    const lab = String.raw`(?:the\s+)?(?:${labelPattern(labels!.row1!)}|${labelPattern(labels!.row2!)})\b`, no = (t: string) => (new RegExp(`^(?:the\\s+)?(?:${labelPattern(labels!.row1!)})$`, 'i').test(t) ? 1 : 2);
+    const each = String.raw`(?:each|both)(?:\s+(?!${lab})[a-z]+)?\s+(?:prefers?|favou?rs?|do(?:es)?\s+better\s+with)\s+(${lab})`, other = String.raw`(?:against|(?:when|if)\s+(?:its|the)\s+(?:rival|opponent|other)(?:\s+[a-z]+)?\s+(?:chooses|picks|plays|uses|takes))\s+(${lab})`;
+    for (const m of text.matchAll(new RegExp(String.raw`\b${other},\s+${each}(?!\s+(?:against|when|if)\b)|\b${each}\s+${other}`, 'gi'))) {
+      const own = no(m[2] ?? m[3]), opp = no(m[1] ?? m[4]); claimCount++;
+      for (const p of ['A', 'B'] as const) if (payoff(p, own, opp) <= payoff(p, (3 - own) as 1 | 2, opp)) issues.push(`prose has the direction backwards: ${describe(p, own, opp)}`);
+    }
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,

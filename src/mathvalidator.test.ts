@@ -655,6 +655,23 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['Not both players have a dominant option.', 'It would help if both players had a dominant option.', 'Both players mix, since neither has a dominant option.', 'Each player lacks a dominant option.']) row(true, s, ONE);
 }
 
+// ── R11: "against Beta, each firm prefers Alpha" is a claim about both players when they share both labels ──
+// Real record (the first row), false: against Beta A gets 8 from Alpha and 9 from Beta; against Alpha both do better with Alpha (7 > -3, 3 > -7).
+{
+  const N = { name: 'X', row1: 'Alpha', row2: 'Beta', col1: 'Alpha', col2: 'Beta', description: '' };
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, N, g); check(`R11 ${truth ? 'true' : 'false'} claim about each player`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'Neither standard is always best: against Beta, each firm prefers Alpha, while against Alpha, each prefers Beta.', { a11: 7, a12: 8, a21: -3, a22: 9, b11: 3, b12: -7, b21: -4, b22: 8 });
+  const rnd = seededRandom(2211), v = () => Math.floor(rnd() * 11) - 5, R = [N.row1, N.row2]; let both = 0;
+  for (let i = 0; i < 400; i++) {
+    const g = commitPayoffs({ a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() }), dA = [g.a11 - g.a21, g.a12 - g.a22], dB = [g.b11 - g.b12, g.b21 - g.b22];
+    for (const o of [0, 1]) for (const f of [0, 1]) {
+      const t = (o ? -dA[f] : dA[f]) > 0 && (o ? -dB[f] : dB[f]) > 0; if (t) both++;
+      for (const s of [`Against ${R[f]}, each firm prefers ${R[o]}.`, `Each firm prefers ${R[o]} when its rival chooses ${R[f]}.`, `Both do better with the ${R[o]} against ${R[f]}.`]) row(t, s, g);
+    }
+  }
+  check('R11 reach: claims true of both', both > 200, String(both));
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
