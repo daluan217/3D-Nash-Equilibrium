@@ -3425,7 +3425,7 @@ const neutralFor = (names: string[], i: number) => NEUTRAL[names.findIndex((n) =
 function neutralNames(text: string, names: string[]): string | null {
   if (names.some((n) => !n)) return null;
   for (const i of [0, 1, 2, 3].sort((x, y) => names[y].length - names[x].length)) text = text.replace(new RegExp(String.raw`(?<![\w’'-])${escapeRe(names[i])}(?![\w-])`, 'g'), neutralFor(names, i));
-  const loose = [...names.map(labelPattern), ...names.flatMap((n) => n.split(/[\s-]+/)).filter((w) => w.length > 2).map((w) => String.raw`\b${escapeRe(w.replace(/(?:ing|ed|e?s|e)$/, ''))}\w*`)];
+  const loose = [...names.map(labelPattern), ...names.flatMap((n) => n.split(/[\s-]+/)).filter((w) => w.length > 2 && !/^(?:the|and|for|not|all|always|never)$/i.test(w)).map((w) => String.raw`\b${escapeRe(w.replace(/(?:ing|ed|e?s|e)$/, ''))}(?:e|d|e?s|\w?ed|\w?ing)?\b`)]   // \"better\" is no form of \"Bet\";
   return loose.some((l) => new RegExp(l, 'i').test(text)) ? null : text;
 }
 

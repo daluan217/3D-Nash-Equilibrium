@@ -394,6 +394,12 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   const COAST = commitPayoffs({ a11: -6, a12: 4, a21: 9, a22: -5, b11: 6, b12: -8, b21: 5, b22: -8 }), route = (x: string, y: string) => `A chooses the Coastal Route or the Inland Route: ${x} is better against Night Departure, but ${y} is better against Day Departure.`;
   for (const [x, y, truth] of [['Coastal', 'Inland', true], ['Inland', 'Coastal', false]] as const) check('G4 a shortened name beside the full one is still read', (validateProseDirections(route(x, y), { row1: 'Coastal Route', row2: 'Inland Route', col1: 'Day Departure', col2: 'Night Departure' }, COAST).length === 0) === truth, route(x, y));
   check('G4 a message quotes the prose as written', validateProseDirections('A always Cooperate.', L, G.MIX).some((m) => m.includes('"A always Cooperate"')));
+  // G6: "better" is no form of "Bet", and the filler words of a name ("the", "always") are not a short form of it.
+  for (const v of [VOCAB[0], VOCAB[7], ['Hold the Line', 'Split the Bill', 'Even the Score', 'Favor the Rival']]) for (const [tpl, truth] of [
+    ['A does better by Q than P against T.', true], ['A does better by Q than P against S.', false], ['On the table, A gets 3 from Q rather than 0 from P against T.', true], ['On the table, A gets 1 from Q rather than 0 from P against T.', false], ['For the first player, P beats Q against S.', true], ['For the first player, Q beats P against S.', false]] as [string, boolean][]) {
+    const s = tpl.replace(/\b[PQST]\b/g, (c) => v['PQST'.indexOf(c)]);
+    check(`G6 a filler word or a longer word is no short name (${truth ? 'true stands' : 'false flags'})`, (validateProseDirections(s, { row1: v[0], row2: v[1], col1: v[2], col2: v[3] }, G.MIX).length === 0) === truth, s);
+  }
   // A text that also uses the name's words loosely is read as written; it must still see one option per name and no claim word inside a name.
   for (const [s, v, truth] of [
     ['Against Col 1, A never favors Row 2. Each row is one choice.', VOCAB[1], true], ['Against Row 1, B is indifferent between Col 1 and Col 2. Each row is one choice.', VOCAB[1], false],
