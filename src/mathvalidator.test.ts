@@ -547,6 +547,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const [hi, lo, t] of [[-4, -5, true], [-4, 0, false], [-5, -4, false]] as const) row(t, `Late Departure is better against the Express Route, which pays B ${hi} rather than ${lo} with Early Departure.`);
 }
 
+// ── R4: the first word of "Morning inspection" names it in lower case too, as the subject of a comparison ──
+// Real record (the first row), false: B gets -1 against 0 at Coastal, 8 against -7 at Offshore, so evening is better at Coastal and morning at Offshore.
+{
+  const G: GamePayoffs = { a11: -5, a12: -1, a21: 0, a22: 9, b11: -1, b12: 0, b21: 8, b22: -7 };
+  const N = { name: 'X', row1: 'Coastal route', row2: 'Offshore route', col1: 'Morning inspection', col2: 'Evening inspection', description: '' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, N, G); check(`R4 ${truth ? 'true' : 'false'} lower-case first word`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'The agency’s preferred inspection time changes with the route: morning is better against the coastal route, while evening is better against the offshore route.');
+  row(true, 'The agency’s preferred inspection time changes with the route: evening is better against the coastal route, while morning is better against the offshore route.');
+  for (const [t, s] of [[false, 'morning is better against the coastal route'], [true, 'evening is better against the coastal route'], [true, 'morning is strictly better against the offshore route'], [false, 'the evening is better against the offshore route'], [true, 'morning is worse against the coastal route'], [false, 'morning does better against the coastal route']] as const)
+    for (const lead of ['The time matters: ', 'A chooses first, and ', 'Once the inspectors arrive, ']) row(t, `${lead}${s}.`);
+  row(true, 'The coastal route needs a boat, and by morning the crew is ready.');   // a plain word otherwise
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

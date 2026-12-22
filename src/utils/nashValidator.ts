@@ -3634,7 +3634,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const scenarioName = ambiguous(n.player, n.names[0]) ? undefined : n.names[0], hd = scenarioName && head(n.player, n.option);
     return [...new Map([scenarioName, ...n.names.slice(1)].filter((x): x is string => !!x && x.trim().length > 0).map((x) => [norm(x), x])).values()]
       .map((x) => ({ player: n.player, option: n.option, re: new RegExp(labelPattern(x), 'gi') }))
-      .concat(hd ? [{ player: n.player, option: n.option, re: new RegExp(`\\b${hd}\\b`, 'g') }] : []);
+      // In lower case only as the subject of a comparison ("changes with the route: morning is better against …"): elsewhere it is a plain word.
+      .concat(hd ? [{ player: n.player, option: n.option, re: new RegExp(`\\b${hd}\\b|(?<=(?:^|[:;,.]\\s|\\b(?:while|whereas|and|but|so|that)\\s)\\s*(?:the\\s+)?)${hd.toLowerCase()}(?=\\s+(?:is|does)\\s+(?:strictly\\s+)?(?:better|best|worse|worst)\\b)`, 'g') }] : []);
   });
   text = canonMix(text, sets);
   // S25c: an aside with no label, figure or claim word (", of course,", "(the bold move)", "— in short —") is dropped where it
