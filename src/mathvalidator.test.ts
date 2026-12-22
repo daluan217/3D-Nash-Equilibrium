@@ -644,6 +644,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── R10: "both players are pinned to their dominant options" gives each player a dominant option ──
+// Real record (the first row), false: Patch Now is dominant for A (-4 > -6, -5 > -9); B gets 2 against 1 at Patch Now but 1 against 6 at Monitor.
+{
+  const ONE: GamePayoffs = { a11: -4, a12: -5, a21: -6, a22: -9, b11: 2, b12: 1, b21: 1, b22: 6 }, TWO: GamePayoffs = { a11: 4, a12: 2, a21: 1, a22: 0, b11: 3, b12: 1, b21: 5, b22: 2 }, WEAK: GamePayoffs = { ...TWO, b21: 5, b22: 5 };
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, L, g).filter((x) => /both players/.test(x)); check(`R10 ${truth ? 'true' : 'false'} dominant option for both`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const s of ['The payoff surfaces are warped by this interaction, but there is no interior joint flat spot; the equilibrium lies at a corner where both players are pinned to their dominant options.',
+    'Both players have a dominant strategy.', 'Each player has a dominant option.', 'A and B both have dominant strategies.', 'The equilibrium is the corner where both players use those dominant options.']) { row(true, s, TWO); row(false, s, ONE); row(false, s, WEAK); }
+  row(true, 'Both players have a weakly dominant strategy.', WEAK); row(false, 'Both players have a weakly dominant strategy.', ONE);
+  for (const s of ['Not both players have a dominant option.', 'It would help if both players had a dominant option.', 'Both players mix, since neither has a dominant option.', 'Each player lacks a dominant option.']) row(true, s, ONE);
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

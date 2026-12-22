@@ -4481,6 +4481,13 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       if (named && named !== owner) continue;                      // attribution disagrees — leave it
       judgeDom(owner, (/\bdominated\b/i.test(m[0]) ? 3 - claimed.option : claimed.option) as 1 | 2, /\bweakly\b/i.test(m[0]));
     }
+    // R10 (13 real records): "both players are pinned to their dominant options" gives each player one.
+    for (const m of text.matchAll(/\b(?:both\s+(?:players|sides|firms|parties|companies|teams|\w+[eo]rs)|each\s+(?:player|side|firm|party|company|team)|(?:player\s+)?A\s+and\s+(?:player\s+)?B(?:\s+(?:both|each))?)\b[^.;:]{0,60}?\b(weakly\s+)?dominant\s+(?:strateg(?:y|ies)|options?|choices?|actions?|moves?|plans?)\b/gi)) {
+      if (/\b(?:no|not|never|neither|nor|if|unless|whether|would|without|lacks?|than|but|while|whereas)\b|n['’]t\b/i.test(text.slice(Math.max(0, (m.index ?? 0) - 25), m.index).split(/[.;:]/).pop()! + m[0])) continue;
+      claimCount++;
+      const none = (['A', 'B'] as const).filter((p) => !([1, 2] as const).some((o) => { const d = ([1, 2] as const).map((q) => payoff(p, o, q) - payoff(p, (3 - o) as 1 | 2, q)); return m[1] ? d.every((x) => x >= 0) && d.some((x) => x > 0) : d.every((x) => x > 0); }));
+      if (none.length) issues.push(`prose gives both players a dominant option, but ${none.join(' and ')} ${none.length > 1 ? 'have' : 'has'} none`);
+    }
     // S25c: the option named AFTER the noun: "B's dominant strategy is (to play) X", "B has a dominant choice: X".
     const DOM_N = /(?:\b(?:player\s+)?([AB])['’]s|\b(?:player\s+)?([AB])\s+has\s+an?)\s+(?:(?:only|unique|single|clear)\s+)?(?:(?:strictly|weakly)\s+)?dominant\s+(?:strategy|option|choice|move|action|play|plan|response|reply)\s*(?:(?:is|remains|stays|becomes)\s+(?:(?:therefore|thus|clearly|simply|plainly|then|still|obviously|always)\s+)?(?:to\s+(?:play|choose|pick|use|take)\s+)?|[:—–]\s*)(?:the\s+|an?\s+)?$/i;
     for (const sentence of text.split(/(?<=[.!?])\s+|;\s*/)) {
