@@ -4439,7 +4439,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           : `${cellBOf(g, 1, opt)} vs ${cellBOf(g, 1, other)} and ${cellBOf(g, 2, opt)} vs ${cellBOf(g, 2, other)}`}`);
       }
     };
-    const DOM = /\b(?:is|remains|stays|becomes)\s+(?:(?:(?:player\s+|[A-Z]\w+\s+)?([AB])['’]s|(?:the\s+)?[\w’'-]+['’]s|its|their)\s+)?(?:the\s+|a\s+)?(?:strictly\s+|weakly\s+)?(?:dominant(?:\s+strategy|\s+option|\s+choice|\s+move)?|dominated)\b|\b(?:(?:strictly|weakly)\s+)?dominates\b/i;
+    const DOM = /(?:\b(?:is|remains|stays|becomes)|(?<=\bmak(?:es|ing)\s[^,.;:]{1,40}))\s+(?:(?:(?:player\s+|[A-Z]\w+\s+)?([AB])['’]s|(?:the\s+)?[\w’'-]+['’]s|its|their)\s+)?(?:the\s+|a\s+)?(?:strictly\s+|weakly\s+)?(?:dominant(?:\s+strategy|\s+option|\s+choice|\s+move)?|dominated)\b|\b(?:(?:strictly|weakly)\s+)?dominates\b/i;
     for (const sentence of text.split(/(?<=[.!?])\s+|;\s*/)) {
       const m = DOM.exec(sentence);
       if (!m) continue;
@@ -4458,7 +4458,10 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // one named; taking the nearest label instead picks the option that was
       // just said to lose, which flagged 6 correct training golds.
       const comparative = /\b(?:better|beats?|outperforms?|stronger|higher|dominates?)\b[^.;]{0,60}?\bthan\b|\bprefers?\b[^.;]{0,60}?\b(?:to|over|rather\s+than|instead\s+of)\b/i.test(sentence);
-      const claimed = comparative ? owned[0] : owned[owned.length - 1];
+      // R6 (3 real records): "Once B skips inspection, A does better with X than Y, so X is the supplier's dominant strategy": the option right
+      // before the verb is the one meant, not the frame's; with only a role noun, "so it is …" is the comparison's own player's.
+      const adj = owned.find((h) => /^\s*$/.test(sentence.slice(h.index + h.length, m.index))), lost = owned.find((h) => /\b(?:than|over|to)\s+(?:the\s+)?$/i.test(sentence.slice(0, h.index)));
+      const claimed = adj ?? (comparative ? owned.find((h) => named || !lost || h.player === lost.player)! : owned[owned.length - 1]);
       if (!named && !comparative && (m.index ?? 0) - (claimed.index + claimed.length) > 6) continue;
       const owner = claimed.player;
       if (named && named !== owner) continue;                      // attribution disagrees — leave it

@@ -584,6 +584,23 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const k of ['1', '3', 'Infinity']) check('R5 reach: games by number of equilibria', (seen[k] ?? 0) > 50, `${k}: ${seen[k]}`);
 }
 
+// ── R6: "Once B skips inspection, A does better with X, so X is the supplier's dominant strategy": the option before the verb is the one judged ──
+// Real records (the first row of each game). By hand: in G1 Standard pays A 3 against 4 at Inspect and -1 against -2 at Skip; in G2 Audit pays 3 against -2
+// at File Early and 1 against 6 at File Late. Neither is dominant; Skip Inspection is B's (3 > -6, 9 > 3).
+{
+  const G1: GamePayoffs = { a11: 4, a12: -2, a21: 3, a22: -1, b11: -6, b12: 3, b21: 3, b22: 9 }, G2: GamePayoffs = { a11: 3, a12: 1, a21: -2, a22: 6, b11: -3, b12: -8, b21: 5, b22: -1 };
+  const N1 = { name: 'X', row1: 'Express', row2: 'Standard', col1: 'Inspect', col2: 'Skip Inspection', description: '' }, N2 = { name: 'X', row1: 'Audit', row2: 'Observe', col1: 'File Early', col2: 'File Late', description: '' };
+  const row = (truth: boolean, s: string, l: typeof N1, g: GamePayoffs) => { const i = validateProseDirections(s, l, g); check(`R6 ${truth ? 'true' : 'false'} dominance after a frame`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'Once the retailer skips inspection, the supplier does better with Standard than Express, so Standard is the supplier’s dominant strategy.', N1, G1);
+  row(false, 'Against Skip Inspection, Standard is better than Express, so it is the supplier’s dominant strategy.', N1, G1);
+  row(true, 'Once the supplier picks Standard, the retailer does better with Skip Inspection than Inspect, so Skip Inspection is the retailer’s dominant strategy.', N1, G1);
+  row(true, 'Against Express, Skip Inspection is better than Inspect, so it is the retailer’s dominant strategy.', N1, G1);
+  row(false, 'Against File Early, Audit is better for the inspector than Observe, making Audit the inspector’s dominant strategy.', N2, G2);
+  // At Audit B gets -3 against -8, at Observe 5 against -1: File Early is B's dominant option.
+  row(true, 'Against Audit, File Early is better for the filer than File Late, making File Early the filer’s dominant strategy.', N2, G2);
+  row(false, 'Against Audit, File Early is better for the filer than File Late, making File Late the filer’s dominant strategy.', N2, G2);
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
