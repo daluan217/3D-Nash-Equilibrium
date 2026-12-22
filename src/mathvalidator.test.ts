@@ -560,6 +560,30 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The coastal route needs a boat, and by morning the crew is ready.');   // a plain word otherwise
 }
 
+// ── R5: how many equilibria there are: a continuum holds infinitely many ──
+// Real records (the first two): the game's equilibrium set is an edge, so neither "the sole equilibrium" nor "the two equilibria" is true.
+{
+  const N = { name: 'X', row1: 'Highway', row2: 'Back Road', col1: 'Local', col2: 'Express', description: '' };
+  const flags = (s: string, g: GamePayoffs) => validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), N).issues.filter((i) => /prose (?:counts|calls the equilibrium|asserts)/.test(i));
+  const row = (truth: boolean, s: string, g: GamePayoffs) => check(`R5 ${truth ? 'true' : 'false'} number of equilibria`, (flags(s, g).length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${flags(s, g).join(' | ')}`);
+  const EDGE: GamePayoffs = { a11: -6, a12: -7, a21: 7, a22: -7, b11: -7, b12: -5, b21: -8, b22: -3 };   // y = 0 for every x: both rows pay A -7 against Express
+  row(false, 'The two equilibria are (Back Road, Express) and (Highway, Express).', EDGE);
+  row(false, 'The sole equilibrium has A choose Highway and B choose Express.', EDGE);
+  row(true, 'There are two pure equilibria.', EDGE); row(true, 'Every mix of A with Express is an equilibrium, so there is a continuum rather than a single equilibrium.', EDGE);
+  const rnd = seededRandom(2205), v = () => Math.floor(rnd() * 7) - 3, seen: Record<string, number> = {};
+  for (let i = 0; i < 1500; i++) {
+    const g = commitPayoffs({ a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() }), o = oracle(g);
+    const inf = o.ne.some(([x, y]) => !o.bx.includes(x) || !o.by.includes(y)), isPure = ([x, y]: [number, number]) => x % 1 === 0 && y % 1 === 0, pure = o.ne.filter(isPure).length, k = inf ? Infinity : o.ne.length; seen[k] = (seen[k] ?? 0) + 1;
+    ['one', 'two', 'three'].forEach((w, j) => { const e = j ? 'equilibria' : 'equilibrium', is = j ? 'are' : 'is';
+      for (const s of [`There ${is} exactly ${w} ${e}.`, `The game has ${w} ${e}: see below.`, `There ${is} ${w} ${e}, as the matrix shows.`]) row(k === j + 1, s, g);
+    });
+    row(k === 1, 'The sole equilibrium is easy to find.', g); row(pure <= 1, 'The sole pure equilibrium is easy to find.', g);
+    if (inf || k - pure === 1) row(!inf, 'The sole mixed equilibrium is easy to find.', g);
+    if (inf) row(false, 'The two equilibria are easy to find.', g);
+  }
+  for (const k of ['1', '3', 'Infinity']) check('R5 reach: games by number of equilibria', (seen[k] ?? 0) > 50, `${k}: ${seen[k]}`);
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

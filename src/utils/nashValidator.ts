@@ -4257,8 +4257,11 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   // direction is judged: computeAllNE can under-report continua on degenerate
   // games, so "sole" is decidably wrong when the solver ALREADY holds two or
   // more, and never flagged the other way.
+  // R5 (87 real records): a continuum holds infinitely many (mixed ones too), so "sole" and every finite count are wrong there. "The
+  // sole mixed equilibrium" counts the mixed ones only.
   {
-    const truthCount = computeAllNE(g).length;
+    const cont = hasEquilibriumContinuum(g), ne = computeAllNE(g), truthCount = cont ? Infinity : ne.length;
+    const show = (k: number) => (k === Infinity ? 'a continuum of them' : String(k));
     const soleRe = /\b(?:the\s+)?(?:sole|only|single|unique|one\s+and\s+only)\s+(?:pure\s+|mixed\s+|nash\s+)*equilibrium\b/i;
     const m = soleRe.exec(text);
     const before = m ? text.slice(Math.max(0, (m.index ?? 0) - 30), m.index) : '';
@@ -4267,10 +4270,16 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     // claim is a continuum") asserts the opposite of what this check reads.
     const contrast = /\b(?:rather\s+than|instead\s+of|not|than|beyond|isolat\w*)\s*(?:a|an|the)?\s*$/i.test(before)
       || /\bcontinu(?:um|a|ous)\w*\b/i.test(text);
-    if (truthCount > 1 && m && !contrast
+    const kind = m && /\b(?:pure|mixed)\b/i.exec(m[0])?.[0].toLowerCase(), many = kind === 'pure' || (kind && !cont) ? ne.filter((e) => e.type === kind).length : truthCount;
+    if (many > 1 && m && !contrast
       && !/\b(?:no|not|isn['’]t|besides|apart\s+from|other\s+than)\b[^.;]{0,20}\b(?:sole|only|single|unique)\b/i.test(text)) {
-      issues.push(`prose calls the equilibrium the sole one, but the game has ${truthCount}`);
+      issues.push(`prose calls the equilibrium the sole one, but the game has ${show(many)}`);
       claimCount++;
+    }
+    // A kind or a place ("two pure equilibria", "two equilibria in pure strategies", "one equilibrium at X") counts only some of them.
+    for (const c of text.matchAll(/\b(?:(?:there\s+(?:is|are)|(?:the|this)\s+game\s+(?:therefore\s+|thus\s+)?has)\s+(?:exactly\s+|only\s+|just\s+)?(one|two|three|four)\s+(?:nash\s+)?equilibri(?:um|a)\b(?=\s*[:.;]|\s*,(?!\s*(?:and|plus|with)\b)|\s*$)|the\s+(two|three|four)\s+(?:nash\s+)?equilibria\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b)(?![^.]*\b(?:another|second|other\s+equilibri\w+|plus|besides|also|both\s+pure\b[^.]*\bmixed)\b)/gi)) {
+      const w = (c[1] ?? c[2]).toLowerCase(), k = ['one', 'two', 'three', 'four'].indexOf(w) + 1; claimCount++;
+      if (k !== truthCount && (c[1] || cont) && !contrast) issues.push(`prose counts ${w} equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(truthCount)}`);
     }
   }
 
