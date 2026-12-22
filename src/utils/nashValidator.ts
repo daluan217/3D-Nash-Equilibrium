@@ -3114,6 +3114,16 @@ const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string 
   }
   return t;
 };
+// H1: "cares whether it plays X or Y", "has a (strict) preference between X and Y", "prefers one option to the other" and "it matters to B
+// whether it plays X or Y" all say B is not indifferent; "never" of one is "always" of the other, so one judge reads them all.
+const OPT_N = String.raw`(?:options?|actions?|moves?|choices?|strateg(?:y|ies))`;
+const CARE_OBJ = String.raw`(?:whether\s+(?:(?:it|they|he|she)\s+|to\s+)${PLAYV}\s+|(?<w>which\s+(?:(?:of\s+(?:its|the)\s+(?:two\s+)?)?${OPT_N}|one|of\s+(?:them|the\s+two))\s+(?:(?:it|they|he|she)\s+|to\s+)${PLAYV}\b))`;
+const CARES = new RegExp(String.raw`(?<!\b(?:almost|nearly|hardly)\s+)\b(?:(?<q>always|never)\s+|(?<n>(?:does|do)(?:\s+not|n['’]t))\s+(?:always\s+)?(?:(?:really|actually|ever)\s+)?)?(?:(?<v>cares?|minds?)\s+(?:about\s+)?${CARE_OBJ}|(?:has|have)\s+(?:(?<no>no)|an?|any)\s+(?:(?:strict|clear|definite|real|genuine|strong|firm)\s+)?preference(?=\s+between\b|\s*(?:[.,;:!?]|$))|(?:strictly\s+)?prefers?\s+one(?:\s+of\s+(?:its|the)(?:\s+two)?)?(?:\s+${OPT_N})?(?<o>\s+(?:to|over)\s+(?:the\s+)?other\b))`, 'gi');
+const MATTERS = new RegExp(String.raw`\bit\s+(?:(?<q>always|never)\s+|(?<n>does(?:\s+not|n['’]t))\s+(?:always\s+)?)?(?:matters?|makes?\s+(?:a|any|(?<no>no))\s+difference)\s+(?:to|for)\s+(?<p>(?:player\s+)?[AB])\s+(?<v>)${CARE_OBJ}`, 'gi');
+const canonTie = (text: string): string => [CARES, MATTERS].reduce((t, re) => t.replace(re, (...a) => {
+  const G = a[a.length - 1] as Record<string, string | undefined>, no = !!G.no !== !!G.n, q = G.q?.toLowerCase();   // the plain sense is "not indifferent"
+  return `${G.p ? `${G.p} ` : ''}is ${q ? ((q === 'never') !== no ? 'always ' : 'never ') : no ? '' : 'not '}indifferent${G.w || G.o ? ' between its two options' : G.v !== undefined ? ' between ' : ''}`;
+}), text).replace(/(\bindifferent between (?:the )?[^,;:.!?]{1,60}?) or (?=[^,;:.!?]{1,60}\s*(?:[,;:.!?]|$))/g, '$1 and ');
 /** Test seam: the stated-mix reader, for its reach probe and its unit checks. */
 export const __frameMixForTest = (t: string, h: { index: number; length: number }) => frameMix(t, h);
 
@@ -3193,7 +3203,7 @@ function equilibriumPredicates(text: string, g: GamePayoffs): { text: string; is
   text = text.replace(new RegExp(String.raw`\b(?:without\s+(?:an?|any)\s+|no\s+)(pure|mixed)(?:-strategy)?\s+(?:nash\s+)?equilibri(?:um|a)\b(?:\s+(?:exists?|is\s+(?:available|present)|can\s+(?:exist|be\s+found)|at\s+all))?${end}`, 'gi'), (span: string, kind: string, at: number) => conditional(at) || existenceEnds.has(at + span.length) ? span : judge(span, /^pure$/i.test(kind) ? pure : mixed, true));
   // A bare negative mix claim can name a pure equilibrium; a sentential denial excludes every matching equilibrium.
   text = text.replace(new RegExp(String.raw`\b(?:player\s+)?([AB])\s+(?:(does(?:\s+not|n['’]t)?|never|always)\s+)?(?:mix(?:es)?|randomi[sz](?:e|es))\b${end}`, 'gi'), (span: string, player: string, mode: string | undefined, at: number) => {
-    if (!/^[AB]$/.test(player) || conditional(at)) return span;
+    if (!/^[AB]$/.test(player) || conditional(at) || /\bhow(?:ever)?\s+$/i.test(text.slice(0, at))) return span;   // "however A mixes" asserts no mix
     const mixes = rects.some((r) => player === 'A' ? r.x1 > 0 && r.x0 < 1 : r.y1 > 0 && r.y0 < 1);
     const playsPure = rects.some((r) => player === 'A' ? r.x0 === 0 || r.x1 === 1 : r.y0 === 0 || r.y1 === 1);
     const yes = /^never$/i.test(mode ?? '') ? !mixes : /^always$/i.test(mode ?? '') ? !playsPure : /\bnot\b|n['’]t\b/i.test(mode ?? '') ? playsPure : mixes;
@@ -3448,7 +3458,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   const issues: string[] = [];
   let claimCount = 0;
   if (!text) return { issues, claims: 0 };
-  const sent = sentential(text, labels, g);   // S28: denials set straight, opaque frames and open questions cut
+  const sent = sentential(canonTie(text), labels, g);   // S28: denials set straight, opaque frames and open questions cut
   text = sent.text; issues.push(...sent.issues); claimCount += sent.claims;
   const ep = equilibriumPredicates(text, g);
   text = ep.text; issues.push(...ep.issues); claimCount += ep.claims;
@@ -3675,9 +3685,20 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       && /\b(?:prefers?|favou?rs?|better|best|worse|worst|superior|inferior|preferable|optimal|beats|dominates|outperforms|more|higher|greater|larger|less|lower|smaller|good|well|much)\b/i.test(v),
     inv: (/\b(?:worse|worst|weakest|weaker|lower|smaller|loses?|inferior|behind|falls|drops|decreases|down|shrinks)\b/i.test(v) || /\bless\b/i.test(v) !== /\bcostly\b/i.test(v)) !== no }; };
   const BOTH_WAYS = new RegExp(String.raw`\b(?:whether|regardless|irrespective|no\s+matter|either|dominant|in\s+both|both\s+(?:columns|rows|cases)|always|whatever|whichever)\b|${OPP_UNIV}|${ANY_UNIV}`, 'i');
-  // G7: "always indifferent" ties both columns; pinned to a frame or an equilibrium ("in equilibrium B is always …") it does not.
-  const alwaysTie = (lead: string, rest: string) => /\b(?:always|constantly|invariably|everywhere)\s+(?:\w+\s+)?$/i.test(lead) && !/(?:\b(?:not|never|no)|n['’]t)\s+(?:\w+\s+){0,3}$/i.test(lead) && /^\s*[.!?]?\s*$/.test(rest)
-    && !/\b(?:equilibri\w*|against|versus|facing|at|in|on|under|with|when\w*|if|once|given|where|there|here|then|unless|until|while)\b/i.test(lead);
+  // G7, H1: an "always" tie holds against both columns (1), a "never" one at no mix (-1); pinned to a frame or an equilibrium
+  // ("in equilibrium B is always …"), denied or hedged it is neither (0).
+  const PINNED = /\b(?:equilibri\w*|against|versus|facing|at|in|on|under|with|when\w*|if|once|given|where|there|here|then|unless|until|while|except\w*|after|whether|what\w*|which\w*|regardless|irrespective|matter|either|each|both|pure)\b/i;
+  const everTie = (lead: string, rest: string): 1 | -1 | 0 => {
+    const m = /\b(?:(?<!\b(?:not|never|no|almost|nearly|hardly|practically|virtually|\w+n['’]t)\s+(?:\w+\s+){0,2})(?:always|constantly|invariably|everywhere|(never))\s+(?:\w+\s+)?|(never)\s+is\s+(?:player\s+)?[AB]\s+)$/i.exec(lead);
+    return !m || PINNED.test(lead) || PINNED.test(rest) || !/^\s*(?:[.!?,;:—–]|$)/.test(rest) ? 0 : m[1] || m[2] ? -1 : 1;
+  };
+  const everBad = (q: 1 | -1, d: number[]) => (q === 1 ? d.some((x) => x !== 0) : !(d.every((x) => x > 0) || d.every((x) => x < 0)));
+  // "No mix of A makes B indifferent", "there is no mix at which …", "nothing A does makes …"; "at every mix", "whatever mix A uses".
+  const P_IND = (k: string) => String.raw`(?:player\s+)?(?<${k}>[AB])\s+(?:(?:is|becomes|would\s+be)\s+)?(?:\w+\s+)?indifferent\b`, IND_END = String.raw`(?=\s*(?:between\s[^,;:.!?]{1,80})?(?:[,;:.!?]|$))`;
+  const OF_P = String.raw`(?:\s+(?:of|by|for)\s+(?:player\s+)?[AB])?`, MAKE = '(?:makes?|leaves?|keeps?|renders?)', NO_PT = String.raw`(?:at|under|for)\s+no\s+(?:possible\s+)?(?:mix\w*|point)${OF_P}`;
+  const NO_MIX = new RegExp(String.raw`\bno\s+mix\w*\b[^,;]*?\b${MAKE}\s+${P_IND('p1')}|\b(?:there\s+(?:is|exists)\s+no\s+(?:\w+\s+)?(?:mix\w*|point|shelf|probability)${OF_P}\s+(?:where|(?:at|for|on|under)\s+which|(?:that|which)\s+${MAKE})|${NO_PT}\s+is)\s+${P_IND('p2')}|(?<![\w’'])(?<p3>[AB])\s+is\s+(?:indifferent\b(?:\s+between\s[^,;:.!?]{1,80}?)?\s+${NO_PT}|${NO_PT}\s+indifferent\b)|(?:\bnothing\s+(?:that\s+)?(?:player\s+)?[AB]\s+(?:does|can\s+do)\s+(?:can\s+)?|(?<![\w’'])[AB](?:['’]s\s+(?:own\s+)?mix\w*)?\s+(?:can(?:not|\s+not|['’]t)|can\s+never)\s+(?:ever\s+)?)${MAKE}\s+${P_IND('p4')}${IND_END}`, 'gi');
+  const EACH_MIX = String.raw`(?:(?:at|under|against|for)\s+(?:every|each|any|all)\s+(?:possible\s+)?mix\w*|(?:whatever|whichever|no\s+matter\s+(?:what|which))\s+mix\w*|(?:however|(?:no\s+matter|regardless\s+of)\s+how)\s+(?:player\s+)?[AB]\s+(?:mixes|randomi[sz]es)|(?:regardless|irrespective)\s+of\s+(?:(?:player\s+)?[AB]['’]s|the)\s+mix\w*)`;
+  const ANY_MIX = new RegExp(String.raw`(?<![\w’'])(?<p1>[AB])\s+is(?<neg>n['’]t|\s+not|\s+never)?\s+(?:\w+\s+)?indifferent\b[^,;]*?\b${EACH_MIX}|\b${EACH_MIX}[^,;]{0,30},\s+${P_IND('p2')}${IND_END}`, 'gi');
   const INDIFF = /\bindifferent\s+between\b/i;
   const SEP = /,|;|\bbut\b|\band\b|\bwhile\b|\bwhereas\b/i;
 
@@ -5217,8 +5238,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           || (/^tie[sd]?$/i.test(tie[0]) && !/^\s+(?:with|to|down|up)\b/i.test(tail) && !/\bit\s+$/i.test(pre));
         if (!pair || (hits.length > mine.length && !bw)) continue;
         claimCount++;
-        const d = ([1, 2] as const).map((q) => payoff(who, 1, q) - payoff(who, 2, q));
-        if (neg ? d.every((x) => x === 0) : bw ? d.some((x) => x !== 0) : d.every((x) => x > 0) || d.every((x) => x < 0))
+        const d = ([1, 2] as const).map((q) => payoff(who, 1, q) - payoff(who, 2, q)), nm = (t: string) => t.replace(/_+(?:\s*(?:and|or)\s+(?:the\s+)?_+)?\s*/g, '');
+        const q = bw || PINNED.test(nm(blank(clause, hits)).replace(/\bwith\s*(?=[.!?]?\s*$)/i, '')) ? 0 : everTie(nm(blank(clause, hits).slice(0, tieAt)), '');
+        if (q ? everBad(q, d) : neg ? d.every((x) => x === 0) : bw ? d.some((x) => x !== 0) : d.every((x) => x > 0) || d.every((x) => x < 0))
           issues.push(`prose says ${who}'s options ${neg ? 'never tie' : `tie${bw ? ' against every opponent option' : ''}`} with no single frame, but ${describe(who, 1, 1)}; ${describe(who, 1, 2)}`);
         continue;
       }
@@ -5371,11 +5393,22 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         if (neg ? z(d0) && z(d1) : fr[2] ? !(z(d0) && z(d1)) : (d0 > 1e-12 && d1 > 1e-12) || (d0 < -1e-12 && d1 < -1e-12))
           issues.push(`prose says ${pl} is ${neg ? 'not ' : ''}indifferent when the opponent's option 1 has probability ${[q0, q1].map((q) => +q.toFixed(4)).join(' to ')}, but there ${pl}'s option 1 vs option 2 differ by ${+d0.toFixed(3)} to ${+d1.toFixed(3)}`);
       }
+      // H1: "always / never indifferent [between …]": judged here, whatever follows ("…, so A can mix freely").
+      const ever = [...clause.matchAll(/\bindifferent\b/gi)].some((im) => {
+        const at = im.index ?? 0, b = blank(clause, hits), ob = /^\s+between\s+(?:(?:the|its|their|his|her|(?:player\s+)?[AB]['’]s)\s+)?(?:_+\s+(?:and|or)\s+(?:the\s+)?_+|(?:\w+\s+){0,2}(?:options?|actions?|moves?|choices?|strateg(?:y|ies)|two))/i.exec(b.slice(at + 11));
+        const q = everTie(b.slice(0, at), b.slice(at + 11 + (ob?.[0].length ?? 0))), own = [...new Set(hits.filter((h) => h.index > at && h.index < at + 11 + (ob?.[0].length ?? 0)).map((h) => h.player))];
+        const P = (own[0] ?? /(?<![\w’'])(?:[Pp]layer\s+)?([AB])\s+(?:\w+\s+){0,3}$/.exec(b.slice(0, at))?.[1]) as 'A' | 'B' | undefined;
+        if (!q || !P || own.length > 1) return false;
+        claimCount++;
+        if (everBad(q, ([1, 2] as const).map((o) => payoff(P, 1, o) - payoff(P, 2, o)))) issues.push(`prose says ${P} is ${q === 1 ? 'always' : 'never'} indifferent, but ${describe(P, 1, 1)}; ${describe(P, 1, 2)}`);
+        return true;
+      });
       // S26f: a labelless indifference ("B is indifferent against X", "against X, the inspector is indifferent between the gates")
       // ties the subject's options: judged at a pure opponent frame (complements flipped), on both columns under a both-ways
       // frame, else existentially (S26b; letter subject, no frame word). The subject is a letter, else the player opposite the
       // frame. A named pair is the INDIFF block's below, a mixed frame S19e's above; an unread frame word leaves it unjudged.
-      if (!MIXING.test(clause)) for (const im of clause.matchAll(/\bindifferent\b/gi)) {
+      const noMix = clause.search(NO_MIX) >= 0;
+      if (!ever && !noMix && !MIXING.test(clause)) for (const im of clause.matchAll(/\bindifferent\b/gi)) {
         const at = im.index ?? 0, ob = /^\s+between\s+[^,;:]*?(?=\s+(?:against|versus|vs\.?|facing|when|whenever|if|once|under|with|given|whether|regardless|irrespective|no\s+matter|whatever|whichever|for|unless|except\w*|so|because|since|and|but|or|while|whereas|at)\b|[,;:.!?)—–]|$)/i.exec(clause.slice(at + 11)), oEnd = at + 11 + (ob?.[0].length ?? 0);
         if (hits.some((h) => h.index >= at && h.index < oEnd)) continue;
         const pre = clause.slice(0, at), cm = [...pre.matchAll(/[;:—–]|\b(?:but|and|while|whereas|though|although|yet|so|because|since|which|where|that)\b/gi)].pop(), from = cm ? (cm.index ?? 0) + cm[0].length : 0;
@@ -5393,7 +5426,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         const bwH = hits.filter((h) => h.player !== who && h.index >= from && h.index < to && !fr.includes(h) && !frameMix(clause, h)
           && /\b(?:whether|regardless\s+of\s+whether|no\s+matter\s+whether)\b[^,;]{0,40}?(?:\bor\s+)?(?:the\s+|an?\s+)?$/i.test(clause.slice(Math.max(from, h.index - 60), h.index)));
         if (!who || fp.length > 1 || fp[0] === who || fr.length + bwH.length < hits.filter((h) => h.index >= from && h.index < to).length || fr.some((h) => frameMix(clause, h))) continue;
-        const bw = /\b(?:whether|regardless|irrespective|no\s+matter|whatever|whichever|(?:for|against|under|at)\s+(?:either|each|every|any|both|all))\b/i.test(segT) || (!fr.length && alwaysTie(pre, clause.slice(oEnd))), d = ([1, 2] as const).map((q) => payoff(who, 1, q) - payoff(who, 2, q));
+        const bw = /\b(?:whether|regardless|irrespective|no\s+matter|whatever|whichever|(?:for|against|under|at)\s+(?:either|each|every|any|both|all))\b/i.test(segT) , d = ([1, 2] as const).map((q) => payoff(who, 1, q) - payoff(who, 2, q));
         if (!fr.length && !bw && (!letter || FW.test(segT) || /\b(?:if|unless|whether|were|neither|nor|no|nobody|none|suppose\w*)\b/i.test(clause.slice(from, at)))) continue;
         claimCount++;
         const T = bw ? [1, 2] : [...new Set(fr.map((h) => h.option))], bad = fr.length || bw ? (neg ? T.every((q) => d[q - 1] === 0) && !bw || (bw && d.every((x) => x === 0)) : T.some((q) => d[q - 1] !== 0)) : neg ? d.every((x) => x === 0) : d.every((x) => x > 0) || d.every((x) => x < 0);
@@ -5401,21 +5434,23 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       }
       // S26j: under a mix word ("leaves a flat shelf where A becomes indifferent") the claim is that SOME mix ties the subject's
       // options: false when one strictly beats the other in both columns. Affirmed, unhedged forms only (0/3183 real hits).
-      if (MIXING.test(clause)) for (const im of clause.matchAll(/(?:(?<![\w’'])(?:player\s+)?([AB])\s+(?:is|becomes|stays|remains|was)\s+(?:\w+\s+){0,2}|\b(?:makes?|leaves?|keeps?|renders?|making|leaving|keeping)\s+(?:player\s+)?([AB])\s+(?:\w+\s+)?)indifferent\b/g)) {
+      if (!noMix && MIXING.test(clause)) for (const im of clause.matchAll(/(?:(?<![\w’'])(?:player\s+)?([AB])\s+(?:is|becomes|stays|remains|was)\s+(?:\w+\s+){0,2}|\b(?:makes?|leaves?|keeps?|renders?|making|leaving|keeping)\s+(?:player\s+)?([AB])\s+(?:\w+\s+)?)indifferent\b/g)) {
         const P = (im[1] ?? im[2]) as 'A' | 'B', d = ([1, 2] as const).map((q) => payoff(P, 1, q) - payoff(P, 2, q));
         if (/\b(?:not|never|no|nobody|nothing|none|neither|nor|cannot|without|if|were|would|could|might|suppos\w*|unless|whether|impossible|fails?|outside|only|hardly|scarcely|barely)\b|n['’]t\b/i.test(clause.slice(0, (im.index ?? 0) + im[0].length))) continue;
         claimCount++;
         if (d.every((x) => x > 0) || d.every((x) => x < 0)) issues.push(`prose says some mix leaves ${P} indifferent, but ${describe(P, 1, 1)}; ${describe(P, 1, 2)}`);
       }
       // G7: a tie at EVERY mix needs both columns level; a tie at NO mix is false where one mix levels them.
-      for (const qm of clause.matchAll(/\b[Nn]o\s+mix\w*\b[^,;]*?\b(?:makes?|leaves?|keeps?|renders?)\s+(?:player\s+)?(?<p1>[AB])\s+(?:\w+\s+)?indifferent\b|(?<![\w’'])(?<p2>[AB])\s+is(?<neg>n['’]t|\s+not|\s+never)?\s+(?:\w+\s+)?indifferent\b[^,;]*?\b(?:at|under|against|for)\s+(?<q>every|each|any|all)\s+(?:possible\s+)?mix\w*/g)) {
-        const { p1, p2, neg, q } = qm.groups!, P = (p1 ?? p2) as 'A' | 'B', d = ([1, 2] as const).map((o) => payoff(P, 1, o) - payoff(P, 2, o)), none = !!p1 || !!neg, flat = d.every((x) => x === 0);
-        if (neg && q !== 'any') continue;   // "not indifferent at every mix": at some, or at none?
+      for (const [re, none] of [[NO_MIX, true], [ANY_MIX, false]] as const) for (const qm of clause.matchAll(re)) {
+        const G = qm.groups!, P = (G.p1 ?? G.p2 ?? G.p3 ?? G.p4) as 'A' | 'B', neg = none || !!G.neg;
+        if (!/[AB]/.test(P) || (G.neg && !/\bany\b/i.test(qm[0])) || /\b(?:if|unless|suppose)\b/i.test(clause.slice(0, qm.index))) continue;   // "not indifferent at every mix": at some, or at none?
         claimCount++;
-        if (none ? flat || d[0] * d[1] < 0 : !flat) issues.push(`prose says ${P} is indifferent at ${none ? 'no' : 'every'} mix, but ${describe(P, 1, 1)}; ${describe(P, 1, 2)}`);
+        const d = ([1, 2] as const).map((o) => payoff(P, 1, o) - payoff(P, 2, o)), flat = d.every((x) => x === 0);
+        if (neg ? flat || d[0] * d[1] < 0 : !flat) issues.push(`prose says ${P} is indifferent at ${neg ? 'no' : 'every'} mix, but ${describe(P, 1, 1)}; ${describe(P, 1, 2)}`);
       }
       if (!hits.length) continue;
       const ind = INDIFF.exec(clause);
+      if (ind && (ever || noMix)) continue;
       if (ind && MIXING.test(blank(clause, hits))) continue;   // "Hold Firm" is a name, not "holds B indifferent"
       if (ind) {
         claimCount++;
@@ -5438,7 +5473,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           const leadOppsI = hits.filter((h) => h.player !== player && h.index > leadCut && h.index < ind.index).map((h) => h.option);
           const trailOppsI = hits.filter((h) => h.player !== player && h.index >= winStart && h.index < winEnd).map((h) => h.option);
           const opps = leadOppsI.length ? leadOppsI : trailOppsI;
-          const targets: (1 | 2)[] = opps.length ? [...new Set(opps)] : (BOTH_WAYS.test(rest.slice(0, sep)) || alwaysTie(leadText, rest) || (/\b(?:whatever|whichever|regardless|irrespective|no\s+matter)\b/i.test(leadText.slice(Math.max(0, leadCut))) && !/\bequilibri/i.test(clause)) ? [1, 2] : []);
+          const targets: (1 | 2)[] = opps.length ? [...new Set(opps)] : (BOTH_WAYS.test(rest.slice(0, sep)) || (/\b(?:whatever|whichever|regardless|irrespective|no\s+matter)\b/i.test(leadText.slice(Math.max(0, leadCut))) && !/\bequilibri/i.test(clause)) ? [1, 2] : []);
           // S26c: "is not / never / no longer indifferent" denies the tie; unframed, a tie is false only if one option wins both
           // columns (no mix levels them), a denial only if both columns tie (S26b's existential reading).
           const neg = /(?:\b(?:not|never|no\s+longer)|n['’]t)\s+(?:\w+\s+){0,2}$/i.test(leadText), d = ([1, 2] as const).map((q) => payoff(player, 1, q) - payoff(player, 2, q));

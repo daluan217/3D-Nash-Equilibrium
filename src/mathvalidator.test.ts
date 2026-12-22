@@ -424,6 +424,28 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
     check('G7 control: a tie at some mix, or a denied "always", stands', !bad(s, MIX), s);
 }
 
+// ── H1: a tie or a strict preference claimed at EVERY mix, at NONE or at SOME ──
+// Truth by hand from B's cells, over every mix of A, pure ones included. MIX: level at x = 0.4 only. FLAT: level everywhere.
+// DOM: Advance strictly better everywhere. PART: level at pure Cooperate only (so "no mix" is left unread there).
+{
+  const GAMES: Record<string, GamePayoffs> = { MIX: commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }), FLAT: commitPayoffs({ a11: 1, a12: 2, a21: 0, a22: 0, b11: 1, b12: 1, b21: 3, b22: 3 }), DOM: commitPayoffs({ a11: 4, a12: 2, a21: 1, a22: 0, b11: 3, b12: 1, b21: 5, b22: 2 }), PART: commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 1, b12: 1, b21: 3, b22: 0 }) };
+  const X = 'between Advance and Retreat', W = 'whether it plays Advance or Retreat', judge = (s: string, g: string, truth: boolean, what: string) => check(`H1 ${what} (${truth ? 'true stands' : 'false flags'})`, (validateProseDirections(s, L, GAMES[g]).length === 0) === truth, `${g} ${s}`);
+  for (const [what, truth, list] of [
+    ['a tie at every mix', { MIX: false, FLAT: true, DOM: false, PART: false }, ['Advance and Retreat always pay B the same.', `B never cares ${W}.`, 'B never cares which option it plays.', 'B always gets the same payoff from Advance and Retreat.', 'Advance and Retreat always tie for B.', `It never matters to B ${W}.`,
+      `B never has a strict preference ${X}.`, `B is always indifferent ${X}, so its choice says nothing.`, 'B never strictly prefers one option to the other.', 'B always finds Advance and Retreat equally attractive.', `B never minds ${W}.`]],
+    ['a tie at no mix, pure ones included', { MIX: false, FLAT: false, DOM: true, PART: false }, [`B is never indifferent ${X}.`, `B always has a strict preference ${X}.`, 'B is never indifferent.', 'B is never indifferent between its two options.', 'Advance and Retreat never pay B the same.', 'Advance and Retreat are never equally good for B.', 'B always strictly prefers one option to the other.', `B always cares ${W}.`,
+      `Never is B indifferent ${X}.`, `B will never be indifferent ${X}, so it always has one best reply.`, 'B is never indifferent, so there is no mixed equilibrium.']],
+    ['a tie at some mix', { MIX: true, FLAT: true, DOM: false, PART: true }, [`B does not always have a strict preference ${X}.`, `B does not care ${W}.`, `It does not matter to B ${W}.`, `B has no strict preference ${X}.`]],
+    ['a strict preference at some mix', { MIX: true, FLAT: false, DOM: true, PART: true }, [`B cares ${W}.`, `B has a strict preference ${X}.`, 'Advance and Retreat do not always pay B the same.', `It is not true that B never cares ${W}.`]],
+    ['no mix ties', { MIX: false, FLAT: false, DOM: true }, ['There is no mix of A at which B is indifferent.', 'At no mix of A is B indifferent.', 'B is indifferent at no mix of A.', 'Nothing A does makes B indifferent.', "A's mix cannot make B indifferent.", 'There is no flat shelf where B is indifferent.', `B is at no point indifferent ${X}.`]],
+    ['every mix ties', { MIX: false, FLAT: true, DOM: false, PART: false }, ["B is indifferent regardless of A's mix.", 'However A mixes, B is indifferent.', `Whatever mix A uses, B is indifferent ${X}.`]],
+  ] as [string, Record<string, boolean>, string[]][]) for (const s of list) for (const [g, t] of Object.entries(truth)) judge(s, g, t, what);
+  // On MIX: a frame pins the claim to its own mix; other subjects and hedges are no such claim.
+  for (const [s, t] of [[`In equilibrium B never cares ${W}.`, true], ['In equilibrium Advance and Retreat always pay B the same.', true], [`Against Cooperate, B is never indifferent ${X}.`, true], [`When A plays Cooperate, B always has a strict preference ${X}.`, true], [`B is never indifferent ${X} against a pure option.`, true],
+    [`B is never indifferent ${X}: against Cooperate it prefers Retreat, against Defect Advance.`, true], [`Against Cooperate, B does not care ${W}.`, false], [`When A plays Cooperate 40% of the time, B does not care ${W}.`, true], [`When A plays Cooperate 70% of the time, B does not care ${W}.`, false], [`When A plays Cooperate 40% of the time, B always has a strict preference ${X}.`, false],
+    [`B is never indifferent ${X} unless A plays Cooperate 40% of the time.`, true], [`B is never indifferent ${X} unless A plays Cooperate 70% of the time.`, false], [`B is almost never indifferent ${X}.`, true], ['B never cares whether A is happy.', true], ['The two firms always pay B the same fee.', true], ['There is no point in B being indifferent.', true]] as [string, boolean][]) judge(s, 'MIX', t, 'a framed or unrelated wording');
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
