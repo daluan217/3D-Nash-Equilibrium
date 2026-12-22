@@ -511,6 +511,30 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('R1 reach: paragraphs about a continuum', inner > 800, String(inner));
 }
 
+// ── R2: an option that "does better with" the other player's option does better against it ──
+// Real record (the first row). Truth by hand: against Review, Standard pays A 2 and Flexible -2; against Skip Review, -8 and -4. B gets -7 against -1 at Standard.
+{
+  const G: GamePayoffs = { a11: 2, a12: -8, a21: -2, a22: -4, b11: -7, b12: -1, b21: -9, b22: -1 };
+  const N = { name: 'X', row1: 'Standard Contract', row2: 'Flexible Contract', col1: 'Review', col2: 'Skip Review', description: '' };
+  const row = (truth: boolean, s: string, l = N, g = G) => { const i = validateProseDirections(s, l, g); check(`R2 ${truth ? 'true' : 'false'} "does better with"`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'The contractor’s tradeoff flips with the client’s choice: the Standard Contract does better with Review, while the Flexible Contract does better with Skip Review.');
+  row(false, 'The contractor’s tradeoff flips with the client’s choice: the Standard Contract does better with Skip Review, while the Flexible Contract does better with Review.');
+  row(true, 'Against the Standard Contract, B does better with Skip Review.');   // a player as the subject still chooses the option
+  row(false, 'Against the Standard Contract, B does better with Review.');
+  row(true, 'The client facing the Standard Contract does better with Skip Review.');
+  row(false, 'The client facing the Standard Contract does better with Review.');
+  const rnd = seededRandom(2202), v = () => Math.floor(rnd() * 11) - 5;
+  for (let i = 0; i < 400; i++) {
+    const g = commitPayoffs({ a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() }), dA = [g.a11 - g.a21, g.a12 - g.a22], dB = [g.b11 - g.b12, g.b21 - g.b22];
+    for (const r of [0, 1]) for (const c of [0, 1]) {
+      const [a, b] = [r ? -dA[c] : dA[c], c ? -dB[r] : dB[r]];
+      if (a) row(a > 0, `The ${r ? N.row2 : N.row1} does better with ${c ? N.col2 : N.col1}.`, N, g);
+      if (b) row(b < 0, `${c ? N.col2 : N.col1} performs worse with the ${r ? N.row2 : N.row1}.`, N, g);
+      if (b) row(b > 0, `${c ? N.col2 : N.col1} does better with the ${r ? N.row2 : N.row1}.`, N, g);
+    }
+  }
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

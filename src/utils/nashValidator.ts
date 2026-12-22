@@ -3543,6 +3543,12 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   // (never after a negation: "not much better"); a denying one ("rarely / in no way better") reads "not"; "hardly / scarcely
   // better" (barely? not?) is left unread. A hedge aside KEEP would hold (", not surprisingly,", ", more likely,") reads ", surely,".
   const NLAB = [labels?.row1, labels?.row2, labels?.col1, labels?.col2].filter((x): x is string => !!x?.trim()).map(labelPattern).join('|') || '(?!)';
+  // R2 (real record): "the Standard Contract does better with Review" has an OPTION as subject and the other player's option as object: it
+  // does better against it. Only a player chooses ("B does better with Review"); "B facing X does better with Y" keeps B as the subject.
+  const pats = (ls: (string | undefined)[]) => ls.filter((x): x is string => !!x?.trim()).map(labelPattern).join('|') || '(?!)';
+  const [RL, CL] = [pats([labels?.row1, labels?.row2]), pats([labels?.col1, labels?.col2])];
+  if (![labels?.row1, labels?.row2].some((l) => l && [labels?.col1, labels?.col2].some((k) => k?.trim().toLowerCase() === l.trim().toLowerCase())))
+    for (const [own, opp] of [[RL, CL], [CL, RL]]) text = text.replace(new RegExp(String.raw`(?<!\b(?:against|facing|versus|vs\.?|to|under|with|given|by|play\w*|cho\w+|pick\w*|us(?:e|es|ing)|tak\w+|select\w*|adopt\w*)\s+(?:(?:the|an?)\s+|[AB]['’]s\s+)?)\b(${own})\s+(does|performs|fares|works)\s+(better|best|worse|worst)\s+with\s+(?=(?:(?:the|an?)\s+)?(?:${opp})\b)`, 'gi'), '$1 $2 $3 against ');
   const NEVER_LEAD = String.raw`never|nowhere|not\s+once|at\s+no\s+(?:point|time)|under\s+no\s+circumstances?|on\s+no\s+occasion|in\s+no\s+(?:case|column|row|situation|scenario)|in\s+neither\s+(?:column|row|case)`;
   const CMPW = String.raw`(?=(?:the\s+)?(?:better|worse|best|worst|higher|lower|greater|larger|bigger|smaller|more|less|preferable|superior|inferior)\b)`;
   const HEDGE = String.raw`(?:not\s+(?:surprisingly|unexpectedly|unusually)|no\s+(?:doubt|wonder|question)|without\s+(?:a\s+)?(?:doubt|question)|of\s+course)`;
