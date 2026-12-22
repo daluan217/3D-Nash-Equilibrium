@@ -3378,6 +3378,26 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
     const base = v[5] === 'es' && /(?:x|ch|sh|ss|o)$/i.test(v[4]) ? v[4] : v[4] + (v[5] === 'es' ? 'e' : '');
     return `${v[1]}does not ${v[2]}${base}${rest}`;
   };
+  // D1: excluded middle. A P the judges refute makes "not P" true: nothing is left to judge. These stay as they were: "or" (its false half refutes nothing), "not never", "any" ("not
+  // better in either column", S28q denies each) and a presupposition ("the unique equilibrium is …", false either way with two).
+  const refuted = (p: string) => !new RegExp(ANY_UNIV, 'i').test(p) && !/\bor\b|\bnot\s+never\b|\b(?:unique|only|sole)\b[^.]*\bequilibri/i.test(p) && validateProseClaims(null, `${p}.`, g, computeAllNE(g), false, labels).issues.length > 0;
+  const deny = (p: string) => { if (!refuted(p)) return negate(p); claims++; return ''; };
+  // A clause that denies a payoff figure or "X is B's dominant option" itself: the judges of those read no "not".
+  const DENIED = /(?:\b(?:not|never|cannot)|n['’]t)\s+(?:\w+\s+){0,2}?(?:(?:pay|get|earn|receive|give|yield|net|score|bring|return)s?\b[^%]{0,50}?(?<![\w.])[-−]?\d+(?:\.\d+)?(?![\d%]|\s*(?:%|per\s?cent|times?\b))|(?:player\s+)?[AB]['’]s\s+(?:\w+\s+)?dominant\s+(?:option|strategy|choice|action|move)\b)/i;
+  const deniedClause = (c: string): string => {
+    if (!DENIED.test(c) || /\b(?:probabilit\w*|chance|of\s+the\s+time)\b/i.test(c)) return c;
+    const p = negate(c.trim())?.replace(/\bsometimes\s+/i, '');   // the figure judge reads a bare "A gets 3" as "in some cell"
+    if (!p || DENIED.test(p)) return c; // a second denial inside would recurse
+    if (refuted(p)) { claims++; return ''; }
+    // "does not get 5" with no single cell named may mean "not everywhere"; "never" and a named cell are judged.
+    const cell = ([[labels?.row1, labels?.row2], [labels?.col1, labels?.col2]] as const).every((own) => own.some((l) => !!l?.trim() && new RegExp(labelPattern(l), 'i').test(c)));
+    if ((cell || /\bnever\b|\bdominant\b/i.test(c)) && validateProseDirectionsDetailed(`${p}.`, labels, g).claims > 0) {
+      claims++;
+      issues.push(`prose denies "${p}", but it holds`);
+      return '';
+    }
+    return c;
+  };
   // "not (P and Q)" is false iff P and Q each hold (each part's denial flags); "not (either P or Q)", iff either does.
   const denyAll = (p: string): void => {
     const or = new RegExp(String.raw`\s+or\s+(?=(?:${SUBJ})\s)`, 'i').test(p);
@@ -3411,14 +3431,14 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
     if (npQuestion && ANS.test(sents[k + 2] ?? '')) {
       const ans = ANS.exec(sents[k + 2])!, body = s.replace(/\?\s*$/, '');
       sents[k + 2] = sents[k + 2].slice(ans[0].length);
-      s = `${ans[1] && /^yes$/i.test(ans[1]) ? body : negate(body) ?? ''}.`;
+      s = `${ans[1] && /^yes$/i.test(ans[1]) ? body : deny(body) ?? ''}.`;
     }
     if (/\?\s*$/.test(s) && (Q.test(s.trim()) || WHQ.test(s.trim()))) {
       const q = Q.exec(s.trim()), ans = ANS.exec(sents[k + 2] ?? '');
       const p = q && !/^[ab]$/.test(q[5]) ? `${q[1]}${q[2] ? `${q[2].replace(/\s*,?\s*$/, '')}, ` : ''}${q[5]} ${q[3].toLowerCase()} ${q[6]}` : null;
       if (p && ans) sents[k + 2] = sents[k + 2].slice(ans[0].length);
       const no = ans && (ans[1] ? !/^yes$/i.test(ans[1]) : !!ans[2]);
-      s = p && ans ? (no ? negate(p) ?? '' : p) : p && q![4] ? p : '';
+      s = p && ans ? (no ? deny(p) ?? '' : p) : p && q![4] ? p : '';
       if (s) s = `${s[0].toUpperCase()}${s.slice(1)}.`;
     }
     for (let m: RegExpExecArray | null, from = 0; s && ((OP.lastIndex = from), (m = OP.exec(s))); ) {
@@ -3426,7 +3446,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
       let pEnd: number, p: string | null;
       if (m[7] !== undefined) {   // "That P is false": the predicate goes with it
         pEnd = opEnd + m[8].length + new RegExp(String.raw`^\s+${FALSEP}`, 'i').exec(s.slice(opEnd + m[8].length))![0].length;
-        p = negate(m[8]);
+        p = deny(m[8]);
         if (p === null) denyAll(m[8]);
       } else {
         const tail = s.slice(opEnd);
@@ -3434,7 +3454,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
         // "Suppose P; then Q" frames Q: the frame judges read it.
         if (m[5] !== undefined && (m.index > 0 || /[;:]|,\s*(?:then|so)\b|\bthen\b/i.test(tail))) { from = opEnd; continue; }
         const body = m[6] !== undefined ? s.slice(opEnd, pEnd).replace(new RegExp(String.raw`^(${AUX})\s+(${SUBJ})\s+`, 'i'), '$2 $1 ') : s.slice(opEnd, pEnd);
-        p = m[3] !== undefined || m[6] !== undefined ? negate(body) : null;
+        p = m[3] !== undefined || m[6] !== undefined ? deny(body) : null;
         if (p === null && m[4] === undefined && m[5] === undefined) denyAll(body);
       }
       const head = s.slice(0, m.index), rest = s.slice(pEnd);
@@ -3442,7 +3462,7 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
       s = p ? `${head}${m[1]}${p}${rest}` : head ? `${head}${rest}` : rest.replace(/^\s*[;:,]?\s*(?:(?:but|and|yet|so)\s+)?/i, '');
       from = p ? m.index + m[1].length + p.length : head.length;
     }
-    sents[k] = s;
+    sents[k] = DENIED.test(s) ? s.replace(/[.!]\s*$/, '').split(/(\s*[;:]\s*|,?\s+(?:so|and|but|while|whereas|because|since|yet|though|although)\s+)/i).map((c, i) => (i % 2 ? c : deniedClause(c))).join('') + (/[.!]\s*$/.exec(s)?.[0] ?? '') : s;
   }
   return { text: sents.join(''), issues, claims };
 }

@@ -446,6 +446,57 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
     [`B is never indifferent ${X} unless A plays Cooperate 40% of the time.`, true], [`B is never indifferent ${X} unless A plays Cooperate 70% of the time.`, false], [`B is almost never indifferent ${X}.`, true], ['B never cares whether A is happy.', true], ['The two firms always pay B the same fee.', true], ['There is no point in B being indifferent.', true]] as [string, boolean][]) judge(s, 'MIX', t, 'a framed or unrelated wording');
 }
 
+// ── D1: a claim or its denial is true ──
+// On one game a claim or its denial is true, so the pair may never both flag, and the denial of a false claim stands.
+// Expected truths are read off the matrices. MIX: Defect pays A 0 against Advance and 3 against Retreat; neither player has a dominant option.
+// DOM: Advance is B's dominant option (3 > 1, 5 > 2).
+{
+  const MIX: GamePayoffs = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }, DOM: GamePayoffs = { a11: 4, a12: 2, a21: 1, a22: 0, b11: 3, b12: 1, b21: 5, b22: 2 };
+  const L = { name: 'X', row1: 'Cooperate', row2: 'Defect', col1: 'Advance', col2: 'Retreat', description: '' };
+  const flags = (s: string, g: GamePayoffs) => validateProseClaims(null, s, g, computeAllNE(g), false, L).issues;
+  const row = (truth: boolean, s: string, g = MIX) => { const i = flags(s, g); check(`D1 ${truth ? 'the denial of a false claim stands' : 'the denial of a true claim is flagged'}`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const [no, yes] of [['5', '0'], ['3', '0'], ['1', '0']]) for (const f of [(v: string) => `Defect does not pay A ${v} against Advance.`, (v: string) => `Defect doesn't pay A ${v} against Advance.`, (v: string) => `Against Advance, Defect does not pay A ${v}.`,
+    (v: string) => `A does not get ${v} from Defect against Advance.`, (v: string) => `When B plays Advance, A does not earn ${v} from Defect.`, (v: string) => `It is not true that Defect pays A ${v} against Advance.`, (v: string) => `Defect does not pay A ${v} against Advance, so A should look at the other column.`,
+    (v: string) => `It is false that A gets ${v} from Defect against Advance.`]) { row(true, f(no)); row(false, f(yes)); }
+  for (const s of ['A never gets 5 from Defect.', "Retreat is not B's dominant option.", "Retreat isn't B's dominant option.", "It is not true that Retreat is B's dominant option.", "Is Retreat B's dominant option? No.", 'Both players do not get 5 at Defect and Advance.', 'Defect does not pay A more than 5 against Advance.', 'Defect does not pay A more than 0 against Advance.', 'Cooperate does not pay A less than 1 against Advance.', 'Cooperate does not pay A only 1 against Retreat.', 'Defect pays A 0, not 5, against Advance.']) row(true, s);
+  row(false, 'A never gets 3 from Defect.'); row(false, "Is Retreat B's dominant option? Yes.");
+  for (const s of ["Advance is not B's dominant option.", "It is false that Advance is B's dominant strategy.", "Is Advance B's dominant strategy? No."]) row(false, s, DOM);
+  for (const s of ["Retreat is not B's dominant option.", "It is false that Retreat is B's dominant strategy.", "Advance is B's dominant option."]) row(true, s, DOM);
+  // The pair law itself, over every single-clause row of the hand-written fixtures. "any" and "the only equilibrium" keep their documented reading.
+  let pairs = 0;
+  for (const f of ['s23', 's28', 's28cp', 's28e', 's28h', 's28j', 's28k', 's28np', 's28q', 's28w']) for (const l of readFileSync(`src/fixtures/mathvalidator-${f}.txt`, 'utf8').split('\n')) {
+    const s = l.slice(2).trim(); if (!/^[TF]\t[A-Z][^.;:?!,(—–]*\.$/.test(l) || /\b(?:and|but|or|while|whereas|because|since|so|though|yet|than|neither|either|if|unless|except|when\w*|once|given|any|unique|only|sole)\b|not true|false|^(?:It|That|Suppose)\b/i.test(s)) continue;
+    const low = /^(?:A|B|Cooperate|Defect|Advance|Retreat|Player|Nash)\b/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+    for (const g of [MIX, DOM]) { pairs++; check('D1 a claim and its denial are never both flagged', !flags(s, g).length || !flags(`It is not true that ${low}`, g).length, s); }
+  }
+  check('D1 reach: claim and denial pairs', pairs > 300, String(pairs));
+}
+
+// ── Wrong reports: an exact integer oracle writes the true claim list; the list passes and every single-fault copy of it must fail ──
+{
+  type C = { type: string; x: number; y: number }; type Q = readonly [number, number];
+  const rnd = seededRandom(25), pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)], reach: Record<string, number> = {};
+  for (let i = 0; i < 6000; i++) {
+    const V = i % 3 ? Array.from({ length: 19 }, (_, k) => k - 9) : [-1, 0, 1, 2], g: GamePayoffs = { a11: pick(V), a12: pick(V), a21: pick(V), a22: pick(V), b11: pick(V), b12: pick(V), b21: pick(V), b22: pick(V) };
+    const p = g.a11 - g.a21, q = g.a12 - g.a22, r = g.b11 - g.b12, s = g.b21 - g.b22;   // each player's gain from option 1 at the opponent's pure options
+    const ne = ([xn, xd]: Q, [yn, yd]: Q) => { const a = p * yn + q * (yd - yn), b = r * xn + s * (xd - xn); return (a > 0 ? xn === xd : a < 0 ? xn === 0 : true) && (b > 0 ? yn === yd : b < 0 ? yn === 0 : true); };
+    // The set is a union of cells of the grid cut at each player's indifference: grid points and the midpoints between them decide it.
+    const axis = (u: number, v: number): Q[] => [[0, 1], ...(u * v < 0 ? [[Math.abs(v), Math.abs(u) + Math.abs(v)] as Q] : []), [1, 1]], mids = (a: Q[]): Q[] => a.slice(1).map((v, k) => [a[k][0] * v[1] + v[0] * a[k][1], 2 * a[k][1] * v[1]]);
+    const X = axis(r, s), Y = axis(p, q), XM = mids(X), YM = mids(Y), at = (type: string, x: Q, y: Q): C => ({ type, x: x[0] / x[1], y: y[0] / y[1] });
+    const cont: C[] = [...XM.flatMap((x) => [...Y, ...YM].filter((y) => ne(x, y)).map((y) => at('continuum', x, y))), ...YM.flatMap((y) => X.filter((x) => ne(x, y)).map((x) => at('continuum', x, y)))];
+    const pts: C[] = X.flatMap((x, a) => Y.filter((y, b) => ne(x, y) && ![a - 1, a].some((k) => XM[k] && ne(XM[k], y)) && ![b - 1, b].some((k) => YM[k] && ne(x, YM[k]))).map((y) => at(x[0] % x[1] || y[0] % y[1] ? 'mixed' : 'pure', x, y)));
+    const T = [...(cont.length ? [pick(cont)] : []), ...pts], d = Math.floor(rnd() * T.length), m = pts.find((c) => c.type === 'mixed');
+    const t = (k: string, want: boolean, c: C[]) => { reach[k] = (reach[k] ?? 0) + 1; check(`wrong report: ${want ? 'the exact list passes' : k + ' fails'}`, validateReport({ claimedEquilibria: c, prose: '' } as never, g).ok === want, JSON.stringify({ g, T, c })); };
+    t('exact', true, T); t('an empty list', false, []);
+    if (T.length > 1) t(`a list without its ${T[d].type} equilibrium`, false, T.filter((_, j) => j !== d));
+    t(`a ${T[d].type} equilibrium of the wrong type`, false, T.map((c, j) => (j === d ? { ...c, type: pick(['pure', 'mixed', 'continuum'].filter((x) => x !== c.type)) } : c)));
+    const [x, y] = pick<[Q, Q]>([[[0, 1], [0, 1]], [[0, 1], [1, 1]], [[1, 1], [0, 1]], [[1, 1], [1, 1]], [[1, 2], [1, 2]], [[1, 4], [3, 4]], [[1, 3], [1, 1]]]); if (!ne(x, y)) t('an added point that is no equilibrium', false, [...T, at(x[0] % x[1] || y[0] % y[1] ? 'mixed' : 'pure', x, y)]);
+    if (m && Math.abs(m.x - 0.5) > 0.01) t('a mirrored x*', false, T.map((c) => (c === m ? { ...c, x: 1 - c.x } : c)));
+    if (m && Math.abs(m.x - m.y) > 0.01) t('x* and y* exchanged', false, T.map((c) => (c === m ? { ...c, x: c.y, y: c.x } : c)));
+  }
+  check('wrong report: reach', Object.keys(reach).length === 11 && Object.values(reach).every((n) => n >= 90), JSON.stringify(reach));
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
