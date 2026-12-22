@@ -3415,7 +3415,28 @@ export function validateProseDirections(text: string, labels: OptionLabels | nul
 }
 
 /** Same check, also reporting how many preference claims were parsed (0 = nothing verifiable). */
+/** G4: an option's name carries no claim, so its words ("Hold Firm", "Even Split", the 1 of "Col 1") must not be read as one. Every
+ *  name is swapped for a neutral word before any judge reads the text.
+ *  shortcut: all or nothing. A text that also shortens or inflects a name ("Coastal is better") is read as written; upgrade by
+ *  resolving short names first. */
+const NEUTRAL = ['Zorvex', 'Quilmar', 'Brantol', 'Dwimble'];
+/** Both players may have the same option ("Swerve"): one name, one word. */
+const neutralFor = (names: string[], i: number) => NEUTRAL[names.findIndex((n) => n.toLowerCase() === names[i].toLowerCase())];
+function neutralNames(text: string, names: string[]): string | null {
+  if (names.some((n) => !n)) return null;
+  for (const i of [0, 1, 2, 3].sort((x, y) => names[y].length - names[x].length)) text = text.replace(new RegExp(String.raw`(?<![\w’'-])${escapeRe(names[i])}(?![\w-])`, 'g'), neutralFor(names, i));
+  const loose = [...names.map(labelPattern), ...names.flatMap((n) => n.split(/[\s-]+/)).filter((w) => w.length > 2).map((w) => String.raw`\b${escapeRe(w.replace(/(?:ing|ed|e?s|e)$/, ''))}\w*`)];
+  return loose.some((l) => new RegExp(l, 'i').test(text)) ? null : text;
+}
+
 export function validateProseDirectionsDetailed(rawText: string, labels: OptionLabels | null | undefined, g: GamePayoffs): { issues: string[]; claims: number } {
+  const names = [labels?.row1, labels?.row2, labels?.col1, labels?.col2].map((n) => (n ?? '').trim()), text = neutralNames(rawText ?? '', names);
+  if (text === null) return judgeDirections(rawText, labels, g);
+  const [row1, row2, col1, col2] = names.map((_, i) => neutralFor(names, i)), r = judgeDirections(text, { ...labels, row1, row2, col1, col2 }, g);
+  return { ...r, issues: r.issues.map((m) => names.reduce((t, n, i) => t.replaceAll(NEUTRAL[i], () => n), m)) };
+}
+
+function judgeDirections(rawText: string, labels: OptionLabels | null | undefined, g: GamePayoffs): { issues: string[]; claims: number } {
   // ONE normalisation, here, for every check below. Deciding this per regex gave
   // seven sites seven different ideas of what a minus is, and the validators
   // failed in BOTH directions: three checks missed 100% of false claims written
@@ -3543,7 +3564,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
   };
   const sets = named.flatMap((n) => {
     const scenarioName = ambiguous(n.player, n.names[0]) ? undefined : n.names[0], hd = scenarioName && head(n.player, n.option);
-    return [scenarioName, ...n.names.slice(1)].filter((x): x is string => !!x && x.trim().length > 0)
+    return [...new Map([scenarioName, ...n.names.slice(1)].filter((x): x is string => !!x && x.trim().length > 0).map((x) => [norm(x), x])).values()]
       .map((x) => ({ player: n.player, option: n.option, re: new RegExp(labelPattern(x), 'gi') }))
       .concat(hd ? [{ player: n.player, option: n.option, re: new RegExp(`\\b${hd}\\b`, 'g') }] : []);
   });
@@ -5385,7 +5406,7 @@ export function validateProseDirectionsDetailed(rawText: string, labels: OptionL
       }
       if (!hits.length) continue;
       const ind = INDIFF.exec(clause);
-      if (ind && MIXING.test(clause)) continue;
+      if (ind && MIXING.test(blank(clause, hits))) continue;   // "Hold Firm" is a name, not "holds B indifferent"
       if (ind) {
         claimCount++;
         const after = hits.filter((h) => h.index > ind.index + ind[0].length);

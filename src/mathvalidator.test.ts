@@ -366,6 +366,41 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
     check(`G5 ${truth ? 'true figures of a shared-option game stand' : 'a split that misses 1 still flags'}`, (validateProseDirections(s, same, g).length === 0) === truth, s);
 }
 
+// ── G4: an option's NAME carries no claim: the verdict may not depend on what the options are called ──
+{
+  const G = { MIX: commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }), TIE: commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 3, b12: 3, b21: 2, b22: 0 }), PURE: commitPayoffs({ a11: 4, a12: -7, a21: 7, a22: -1, b11: 3, b12: -8, b21: -5, b22: -4 }) };
+  // Truths by hand from the cells above: P and Q are A's options, S and T are B's.
+  const ROWS: [keyof typeof G, string, boolean][] = [
+    ['MIX', 'Against S, A never favors Q.', true], ['MIX', 'Against S, A never favors P.', false],
+    ['TIE', 'Against P, B is indifferent between S and T.', true], ['MIX', 'Against P, B is indifferent between S and T.', false],
+    ['MIX', 'Q earns 0 against S and 3 against T.', true], ['MIX', 'Q earns 0 against S and 2 against T.', false],
+    ['MIX', 'With Q, A gets 3 against T and 0 against S.', true], ['MIX', 'With Q, A gets 3 against T and 1 against S.', false],
+    ['MIX', 'A favors P over Q 40% of the time.', true], ['MIX', 'A favors P over Q 60% of the time.', false],
+    ['MIX', 'Against S: A prefers P.', true], ['MIX', 'Against S: A prefers Q.', false], ['MIX', 'Against T: A prefers Q.', true], ['MIX', 'Against T: A prefers P.', false], ['MIX', 'Against T: A prefers P. The other option is Q.', false],
+    ['PURE', 'Q beats P for A against S.', true], ['PURE', 'P beats Q for A against S.', false],
+    ['MIX', 'A plays P with probability 0.4.', true], ['MIX', 'A plays P with probability 0.6.', false],
+  ];
+  const VOCAB = [['Cooperate', 'Defect', 'Advance', 'Retreat'], ['Row 1', 'Row 2', 'Col 1', 'Col 2'], ['Plan 7', 'Plan 8', 'Site 3', 'Site 4'], ['Plan A', 'Plan B', 'Site C', 'Site D'], ['Hold Firm', 'Yield Ground', 'Launch Early', 'Wait Quietly'],
+    ['Audit', 'Skip Audit', 'Pay Tax', 'Avoid Tax'], ['Mix Media', 'Level Fields', 'Even Split', 'Favor Trade'], ['Never Fold', 'Always Bet', 'Call Half', 'Fold Zero']];
+  for (const v of VOCAB) for (const [g, tpl, truth] of ROWS) {
+    const s = tpl.replace(/\b[PQST]\b/g, (c) => v['PQST'.indexOf(c)]), out = validateProseDirections(s, { row1: v[0], row2: v[1], col1: v[2], col2: v[3] }, G[g]);
+    check(`G4 a ${truth ? 'true' : 'false'} claim ${truth ? 'stands' : 'is flagged'} whatever the options are called`, (out.length === 0) === truth, `${g} ${s} -> ${JSON.stringify(out)}`);
+    check('G4 a message quotes the options by their own names', !/zorvex|quilmar|brantol|dwimble/i.test(out.join()), out.join());
+  }
+  // Both players may have the same two options.
+  for (const [r, c] of [['Swerve', 'Collide'], ['Hold Firm', 'Yield Ground']]) for (const [s, truth] of [[`If A plays ${r}, B prefers ${c}.`, true], [`If A plays ${r}, B prefers ${r}.`, false]] as const)
+    check('G4 options shared by both players are judged', (validateProseDirections(s, { row1: r, row2: c, col1: r, col2: c }, G.MIX).length === 0) === truth, s);
+  // Shortened names stay readable next to the full ones: against Night Departure A gets 4 from Coastal and -5 from Inland.
+  const COAST = commitPayoffs({ a11: -6, a12: 4, a21: 9, a22: -5, b11: 6, b12: -8, b21: 5, b22: -8 }), route = (x: string, y: string) => `A chooses the Coastal Route or the Inland Route: ${x} is better against Night Departure, but ${y} is better against Day Departure.`;
+  for (const [x, y, truth] of [['Coastal', 'Inland', true], ['Inland', 'Coastal', false]] as const) check('G4 a shortened name beside the full one is still read', (validateProseDirections(route(x, y), { row1: 'Coastal Route', row2: 'Inland Route', col1: 'Day Departure', col2: 'Night Departure' }, COAST).length === 0) === truth, route(x, y));
+  check('G4 a message quotes the prose as written', validateProseDirections('A always Cooperate.', L, G.MIX).some((m) => m.includes('"A always Cooperate"')));
+  // A text that also uses the name's words loosely is read as written; it must still see one option per name and no claim word inside a name.
+  for (const [s, v, truth] of [
+    ['Against Col 1, A never favors Row 2. Each row is one choice.', VOCAB[1], true], ['Against Row 1, B is indifferent between Col 1 and Col 2. Each row is one choice.', VOCAB[1], false],
+    ['Against Hold Firm, B is indifferent between Launch Early and Wait Quietly. It is hard to hold firm.', VOCAB[4], false], ['Against Hold Firm, B prefers Wait Quietly. It is hard to hold firm.', VOCAB[4], true],
+  ] as [string, string[], boolean][]) check(`G4 a name used loosely elsewhere: a ${truth ? 'true claim stands' : 'false claim is flagged'}`, (validateProseDirections(s, { row1: v[0], row2: v[1], col1: v[2], col2: v[3] }, G.MIX).length === 0) === truth, s);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
