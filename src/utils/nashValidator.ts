@@ -3073,7 +3073,9 @@ const MASS_GETS = new RegExp(String.raw`^\s+(?:has|gets|receives)\s+${MASS_HAS}`
 const MASS_ITS = new RegExp(String.raw`^['’]s\s+${MASS}\s+${MASS_IS}(?=${MASS_FIG})`, 'i'), MASS_EQ = new RegExp(String.raw`^\s+${MASS_IS}(?=${MASS_FIG})`, 'i');
 const MASS_OF = new RegExp(String.raw`(?:\b(?:the|an?|its|their|(?:player\s+)?[AB]['’]s)\s+)?\b${MASS}\s+(?:of|that|on|for)\s+(?<subj>${MASS_SUBJ}?)$`, 'i');
 const MASS_TO = new RegExp(String.raw`(?:(?<!\bno\s+|[\d.])(?<f1>${MASS_FIG})\s+${MASS}\s+(?:(?:that|of|for)\s+${MASS_SUBJ}?|(?:on|to)\s+)|\b${MASS}\s+(?:of\s+)?(?<f2>${MASS_FIG})\s+(?:on|to)\s+)$`, 'i');
-const MASS_LEAD = new RegExp(String.raw`(?<lead>(?:^|[.;:!?]|\b(?:and|while|but|so))\s*)with\s+(?:an?\s+)?(?:${MASS}\s+(?:of\s+)?(?<f1>${MASS_FIG})|(?<f2>${MASS_FIG})\s+${MASS})\s*,?\s+(?<subj>${MASS_SUBJ})$`, 'i');
+const MASS_LEAD = new RegExp(String.raw`(?<lead>(?:^|[.;:!?]|\b(?:and|while|but|so))\s*)with\s+(?:an?\s+)?(?:${MASS}\s+(?:of\s+)?(?<f1>${MASS_FIG})|(?<f2>${MASS_FIG})\s+${MASS})\s*,?\s+(?<subj>${MASS_SUBJ})$|(?<lead3>(?:^|[.;:!?]|\b(?:in|at)\s+equilibrium\s*,|(?<!(?:%|\d)\s*)\b(?:and|while|but|so))\s*)(?<f3>${MASS_FIG})\s+(?:of\s+)?the\s+time\s*,?\s+(?<subj3>${MASS_SUBJ})$`, 'i');
+const MOST_LEAD = new RegExp(String.raw`((?:^|[.;:!?]|\b(?:in|at)\s+equilibrium\s*,)\s*)(most\s+of\s+the\s+time|more\s+often\s+than\s+not)\s*,?\s+(${MASS_SUBJ})$`, 'i');
+const RATIO_OF = new RegExp(String.raw`^\s+(?:(?:in|with|at)\s+(?:the\s+|an?\s+)?(?:ratio|proportions?|odds)\s+(?:of\s+)?(?<a>\d+)\s*(?::|to|-to-)\s*(?<b>\d+)|(?:(?:in|with|at)\s+(?:the\s+|an?\s+)?)?(?<c>\d+)\s*(?::|to|-to-)\s*(?<d>\d+)(?:\s+(?:ratio|proportions?|odds))?)(?=\s*(?:[.,;:!?)]|$)|\s+(?:and|but|so|while|when|if|in|at)\b)`, 'i');
 const MASS_A = new RegExp(String.raw`(\b(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD})\s+)an?\s+$`, 'i');   // "upwards of a 70% chance"
 // G2: a comparison of a player's two options is a figure too: "X more often than Y" is more than one half, "X twice as often as Y" is 2/3.
 const RATIO_N = String.raw`(?:about|roughly|around|nearly|almost|approximately|exactly|just|only)`;
@@ -3082,14 +3084,36 @@ const RATIO_MID = new RegExp(String.raw`^\s+(?<psv>(?:is|was)\s+(?<not>not\s+)?(
 const RATIO_LIKELY = new RegExp(String.raw`\b(?:is|are)\s+(?<not>not\s+)?${RATIO}\s+likely\s+to\s+${PLAYV}\s+$`, 'i'), THAN = new RegExp(String.raw`^\s+(?:than|as)\s+(?:to\s+${PLAYV}\s+|(?:it\s+(?:does|puts)\s+)?(?:on|to)\s+)?$`, 'i');
 const RATIO_PUTS = new RegExp(String.raw`\b(?:(?<not>(?:does|do)(?:\s+not|n['’]t)\s+)?(?:put|place|assign|give)s?)\s+${RATIO}\s+(?:much\s+)?(?:weight|probability|mass)\s+(?:on|to)\s+$`, 'i');
 const RATES = new RegExp(String.raw`\b(?<not>(?:does|do)(?:\s+not|n['’]t)\s+)?(?:value|rate|rank)s?\s+$`, 'i');
+// H2: a count of rounds ("one out of four times", "in one of every four rounds", "once every four rounds", "a one-in-four chance") and a
+// share of them ("in 25% of rounds", "1/4 of the time") become "V% of the time"; "one of two routes", "wins one out of four audits" do not.
+const TMS = '(?:times?|rounds?|games?|plays|turns?|periods?|encounters?|trials?|matches|occasions?)', CNT = '(?:\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten)';
+const COUNT = new RegExp(String.raw`(?<!(?:[-–/.]|\bto|\band|\bor)\s*)(?<!\d)(?<in>\b(?:in|on)\s+)?\b(?:(?<tw>once|twice)|(?<a>${CNT})(?<t1>\s+${TMS})?)[-\s]+(?:(?:in|out[-\s]of|of)(?:[-\s]+(?:every|each))?|(?<per>every|each))[-\s]+(?<b>${CNT})\b(?:(?<t2>\s+(?:of\s+the\s+time|${TMS})\b)|(?<ch>\s+(?=${MASS}\b)))?`, 'gi');
+const SHARE = new RegExp(String.raw`(?:\b(?:in|on|for)\s+)?(?<f>${MASS_FIG})\s+of\s+(?:(?:the|all|its|their)\s+){0,2}${TMS}\b`, 'gi'), ORD: Record<string, number> = { other: 2, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
+const PCT = (v: number) => `${Number((100 * v).toFixed(2))}%`, QUAL = new RegExp(String.raw`^\s+(?:(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD}|exactly|precisely|just|only|merely)\s+){0,2}$`, 'i');
 const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string => {
   const num = (w: string) => (/^\d/.test(w) ? Number(w) : MIX_WN[w.toLowerCase()]);
-  let t = text.replace(/(\d)\s*per\s?cent\b/gi, '$1%').replace(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent\b/gi, (_, a: string, b?: string) => `${num(a) + (b ? num(b) : 0)}%`)
-    .replace(/(?<!(?:[-–]|\bto|\band|\bor)\s*)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine)\s+times\s+(?:in|out\s+of)\s+(?:every\s+)?(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\b/gi, (m: string, a: string, b: string) => (num(b) >= num(a) && num(b) > 0 ? `${Number(((100 * num(a)) / num(b)).toFixed(2))}% of the time` : m));
+  let t = text.replace(/(\d)\s*per\s?cent\b/gi, '$1%').replace(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent\b/gi, (_, a: string, b?: string) => `${num(a) + (b ? num(b) : 0)}%`);
+  const named = findLabels(t, sets), inName = (at: number, n: number) => named.some((h) => h.index < at + n && at < h.index + h.length);
+  t = t.replace(COUNT, (m: string, ...x) => {
+    const G = x.pop() as Record<string, string | undefined>, at = x[x.length - 2] as number, src = x[x.length - 1] as string, a = G.tw ? (/^once$/i.test(G.tw) ? 1 : 2) : num(G.a!), b = num(G.b!), pre = src.slice(0, at), post = src.slice(at + m.length), timed = G.tw || G.t1 || G.t2;
+    if (!(a <= b && b > 0) || inName(at, m.length) || (G.per && !G.tw && !G.t1)) return m;
+    if (G.ch) return `${G.in ?? ''}${PCT(a / b)} `;
+    if (!G.t2 && !MIX_END.test(post) && !/^\s+(?:[AB]|[Pp]layer)\b/.test(post)) return m;   // "one round in two minutes", "one out of four audits"
+    if (new RegExp(String.raw`\b${MASS}\s+(?:of\s+)?$`, 'i').test(pre)) return PCT(a / b);
+    return timed || named.some((h) => h.index < at && QUAL.test(src.slice(h.index + h.length, at))) ? `${PCT(a / b)} of the time` : m;
+  }).replace(new RegExp(String.raw`(?:\b(?:in|on)\s+)?\bevery\s+(other|second|third|fourth|fifth)\s+${TMS}\b`, 'gi'), (_, o: string) => `${PCT(1 / ORD[o.toLowerCase()])} of the time`)
+    .replace(/\b(an?|one|two|three)([-\s])fourth(s?)\b/gi, '$1$2quarter$3').replace(SHARE, (m: string, ...x) => {
+      const f = (x.pop() as Record<string, string>).f, q = /(0?\.\d+|\d\s*\/\s*\d{1,2})$|(an?|one|two|three|four|five|six|seven|eight|nine)[-\s](sixth|seventh|eighth|ninth|tenth)s?$/i.exec(f);
+      const v = !q ? 0 : q[1] ? (q[1].includes('/') ? Number(q[1].split('/')[0]) / Number(q[1].split('/')[1]) : Number(q[1])) : (/^an?$/i.test(q[2]) ? 1 : num(q[2])) / ORD[q[3].toLowerCase()];
+      return inName(x[x.length - 2] as number, m.length) ? m : `${q && v <= 1 ? f.slice(0, q.index) + PCT(v) : f} of the time`;
+    });
   const hs = findLabels(t, sets);
   for (let i = hs.length - 2; i >= 0; i--) {
     const h = hs[i], k = hs[i + 1]; if (h.player !== k.player || h.option === k.option) continue;
     const gap = t.slice(h.index + h.length, k.index), lead = t.slice(0, h.index), rest = t.slice(k.index + k.length), lk = THAN.test(gap) ? RATIO_LIKELY.exec(lead) ?? RATIO_PUTS.exec(lead) : null, G = (lk ?? RATIO_MID.exec(gap))?.groups;
+    // "X and Y in the ratio 3:1 / with odds 3 to 1 / 3:1" states X's share.
+    const rt = /^\s+and\s+(?:the\s+)?$/i.test(gap) ? RATIO_OF.exec(rest) : null, ra = Number(rt?.groups!.a ?? rt?.groups!.c), rb = Number(rt?.groups!.b ?? rt?.groups!.d);
+    if (rt && ra + rb > 0) { t = `${lead}${t.slice(h.index, h.index + h.length)} with probability ${PCT(ra / (ra + rb))}${rest.slice(rt[0].length)}`; continue; }
     const eq = /^\s+and\s+$/i.test(gap) && /^\s+equally\b(?!\s+(?:often|frequently|likely))/i.test(rest) ? RATES.exec(lead) : null;
     if (eq) t = `${lead.slice(0, eq.index)}is ${eq.groups!.not ? 'not ' : ''}indifferent between ${t.slice(h.index, k.index + k.length)}${rest.replace(/^\s+equally/i, '')}`;
     if (!G) continue;
@@ -3098,6 +3122,8 @@ const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string 
     const fig = G.dir ? `${G.dir} than 50%` : `${G.hedge ?? ''}${Number(((100 * r) / (1 + r)).toFixed(2))}%`;
     t = `${lk ? `${lead.slice(0, lk.index)}${G.not ? 'does not play' : 'plays'} ` : `${lead}${G.not ? 'not ' : ''}`}${t.slice(h.index, h.index + h.length)} ${fig} of the time${rest}`;
   }
+  // Odds of ONE option do not say which way they run: its mix is some mix, never "probability 1" of "1 to 3".
+  t = t.replace(/\b(with|at)\s+(?:odds\s+(?:of\s+)?\d+\s*(?::|to|-to-)\s*\d+|\d+\s*(?::|to|-to-)\s*\d+\s+odds)\b/gi, '$1 some probability');
   for (const h of findLabels(t, sets).reverse()) {
     const pre = t.slice(0, h.index), lab = t.slice(h.index, h.index + h.length), post = t.slice(h.index + h.length);
     const played = new RegExp(String.raw`\b${PLAYV}\s+$`, 'i').test(pre), w = MASS_WITH.exec(post);
@@ -3108,9 +3134,10 @@ const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string 
     if (has) { put(pre, has, has.groups!.f1 ?? has.groups!.f2); continue; }
     if (its) { put(pre, its); continue; }
     if (eq) { put(pre.slice(0, of!.index) + of!.groups!.subj, eq); continue; }
-    const to = MASS_TO.exec(pre), lead = MASS_LEAD.exec(pre);
+    const to = MASS_TO.exec(pre), lead = MASS_LEAD.exec(pre), most = MOST_LEAD.exec(pre);
+    if (most) { t = `${pre.slice(0, most.index)}${most[1]}${most[3]}${lab} ${most[2]}${post}`; continue; }
     if (to) t = `${pre.slice(0, to.index).replace(MASS_A, '$1')}${to.groups!.f1 ?? to.groups!.f2} probability on ${lab}${post}`;
-    else if (lead) t = `${pre.slice(0, lead.index)}${lead.groups!.lead}${lead.groups!.subj}${lab} with probability ${lead.groups!.f1 ?? lead.groups!.f2}${post}`;
+    else if (lead) { const G = lead.groups!; t = `${pre.slice(0, lead.index)}${G.lead ?? G.lead3}${G.subj ?? G.subj3}${lab} with probability ${G.f1 ?? G.f2 ?? G.f3}${post}`; }
   }
   return t;
 };

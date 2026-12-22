@@ -446,6 +446,26 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
     [`B is never indifferent ${X} unless A plays Cooperate 40% of the time.`, true], [`B is never indifferent ${X} unless A plays Cooperate 70% of the time.`, false], [`B is almost never indifferent ${X}.`, true], ['B never cares whether A is happy.', true], ['The two firms always pay B the same fee.', true], ['There is no point in B being indifferent.', true]] as [string, boolean][]) judge(s, 'MIX', t, 'a framed or unrelated wording');
 }
 
+// ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
+// By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
+{
+  const M = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }), judge = (s: string, truth: boolean, what: string) => check(`H2 ${what} (${truth ? 'true stands' : 'false flags'})`, (validateProseDirections(s, L, M).length === 0) === truth, s);
+  const W = ['', 'one', 'two', 'three', 'four', 'five'], S = (n: number) => (n === 1 ? '' : 's');
+  const FORMS: ((a: string, b: string, n: number) => string)[] = [(a, b) => `${a} out of ${b} times`, (a, b) => `${a} out of every ${b} times`, (a, b, n) => `${a} time${S(n)} out of ${b}`, (a, b, n) => `${a} time${S(n)} in every ${b}`, (a, b) => `${a} in ${b}`, (a, b) => `${a} out of every ${b}`, (a, b) => `${a} in ${b} times`, (a, b) => `in ${a} of every ${b} rounds`, (a, b) => `in ${a} out of ${b} rounds`,
+    (a, b) => `on ${a} of every ${b} occasions`, (a, b, n) => `${n === 1 ? 'once' : n === 2 ? 'twice' : `${a} times`} every ${b} rounds`, (a, b, n) => `${a} round${S(n)} in ${b}`, (a, b) => `with a ${a}-in-${b} chance`, (a, b) => `with probability ${a} in ${b}`];
+  for (const f of FORMS) for (const [a, b] of [[1, 4], [3, 4], [2, 5], [3, 5]]) for (const w of [true, false]) {
+    const q = f(w ? W[a] : `${a}`, w ? W[b] : `${b}`, a), r = a / b;
+    for (const [P, X, p] of [['B', 'Advance', 0.75], ['B', 'Retreat', 0.25], ['A', 'Cooperate', 0.4], ['A', 'Defect', 0.6]] as const) { judge(`${P} plays ${X} ${q}.`, r === p, 'an affirmed count'); judge(`${P} does not play ${X} ${q}.`, r !== p, 'a denied count'); }
+    if (!/^(?:in|on|with)/.test(q)) { judge(`B plays Advance at least ${q}.`, r <= 0.75, 'a bounded count'); judge(`B plays Advance less than ${q}.`, false, 'a bounded count'); judge(`A plays Defect at most ${q}.`, r >= 0.6, 'a bounded count'); }
+    judge(`If B plays Advance ${q}, A is indifferent.`, r === 0.75, 'a count as a frame'); judge(`If B plays Advance ${q}, A prefers Defect.`, r < 0.75, 'a count as a frame');
+  }
+  for (const [s, t] of [['One out of four times, B plays Advance.', false], ['Three out of four times, B plays Advance.', true], ['70% of the time, B plays Advance.', false], ['75% of the time, B plays Advance.', true], ['In 25% of rounds, B plays Advance.', false], ['B plays Advance in 25% of the rounds.', false], ['B plays Advance in 75% of all rounds.', true],
+    ['B plays Advance 1/4 of the time.', false], ['B plays Advance 3/4 of the time.', true], ['B plays Advance three-fourths of the time.', true], ['B plays Advance one fourth of the time.', false], ['B plays Advance a tenth of the time.', false], ['B plays Advance every other round.', false], ['B plays Retreat every fourth round.', true], ['Most of the time, B plays Retreat.', false], ['Most of the time, B plays Advance.', true],
+    ['B plays Advance and Retreat in the ratio 1:3.', false], ['B plays Advance and Retreat in a 3-to-1 ratio.', true], ['A plays Cooperate and Defect with odds 3 to 2.', false], ['A plays Cooperate and Defect with odds 2 to 3.', true], ['B plays Retreat with odds 1 to 3.', true]] as [string, boolean][]) judge(s, t, 'a share, an order or a ratio');
+  for (const q of ['one out of four', '1 out of 4', 'three out of every four', 'one in four', 'one of every four']) for (const s of [`Advance wins ${q} audits.`, `B plays Advance, which wins ${q} audits.`, `Advance fails ${q} times in the field.`, `B plays Advance because ${q} customers want it.`, `Advance serves ${q} customers.`]) judge(s, true, 'a count of something else');
+  for (const s of ['B chooses one of two options, Advance or Retreat.', 'B plays Advance in two of the four cells.', 'A does better with Defect in one of two cases.', 'B plays Advance twice in one season.', 'B plays Advance two times in a row.', 'B plays Advance one round in two minutes.', 'B plays Advance one to three times in four.', 'B plays Advance and Retreat, 3 and 1 seasons old.']) judge(s, true, 'a count of something else');
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
