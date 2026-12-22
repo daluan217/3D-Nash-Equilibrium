@@ -623,6 +623,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── R9: players who share a label are told apart by the owner the sentence names ──
+// Real records (the first two rows), false: A gets 2 from North and -9 from South against South; at Premium B gets 1 from Premium and -5 from Discount.
+{
+  const N = { name: 'X', row1: 'North route', row2: 'South route', col1: 'North route', col2: 'South route', description: '' }, D = { ...N, row1: 'Premium bid', row2: 'Discount bid', col1: 'Premium bid', col2: 'Discount bid' };
+  const row = (truth: boolean, s: string, g: GamePayoffs, l = N) => { const i = validateProseDirections(s, l, g); check(`R9 ${truth ? 'true' : 'false'} shared-label preference`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'A favors the South route against B’s South route and the North route against B’s North route, while B favors the South route against A’s North route and the North route against A’s South route.', { a11: -7, a12: 2, a21: 6, a22: -9, b11: -9, b12: 6, b21: 7, b22: 1 });
+  row(false, 'B likewise prefers Discount bid to Premium against either A’s bid, making Discount and Discount the sole equilibrium.', { a11: 3, a12: -5, a21: 5, a22: -4, b11: 1, b12: -5, b21: -8, b22: -7 }, D);
+  // Real, true: B gets 8 against -5 at Main and -1 against -4 at Detour, A 8 against -8 and -5 against -7.
+  row(true, 'For each leader, the main route is better regardless of the other’s choice: for A it pays 8 rather than -8 against B’s main route and -5 rather than -7 against B’s detour, while for B it pays 8 rather than -5 against A’s main route and -1 rather than -4 against A’s detour.',
+    { a11: 8, a12: -5, a21: -8, a22: -7, b11: 8, b12: -5, b21: -1, b22: -4 }, { ...N, row1: 'Main route', row2: 'Detour', col1: 'Main route', col2: 'Detour' });
+  const rnd = seededRandom(2209), v = () => Math.floor(rnd() * 11) - 5, R = [N.row1, N.row2];
+  for (let i = 0; i < 300; i++) {
+    const g = commitPayoffs({ a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() }), dif = { A: [g.a11 - g.a21, g.a12 - g.a22], B: [g.b11 - g.b12, g.b21 - g.b22] };
+    for (const [P, Q] of [['A', 'B'], ['B', 'A']] as const) for (const o of [0, 1]) {
+      const [x, y] = [R[o], R[1 - o]], d = dif[P].map((z) => (o ? -z : z));
+      for (const f of [0, 1]) if (d[f]) for (const s of [`${P} prefers the ${x} to the ${y} against ${Q}’s ${R[f]}.`, `${P} does better with the ${x} when ${Q} takes the ${R[f]}.`, `The ${x} is better for ${P} against ${Q}’s ${R[f]}.`]) row(d[f] > 0, s, g);
+      if (d[0] && d[1]) row(d[0] > 0 && d[1] > 0, `${P} prefers the ${x} whether ${Q} chooses the ${R[0]} or the ${R[1]}.`, g);
+    }
+  }
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
