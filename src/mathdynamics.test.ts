@@ -20,6 +20,8 @@ import {
 } from './utils/gameEngine';
 import { readFileSync } from 'node:fs';
 import { makeTraces, buildSurfaces, applyPlotHoverContract } from './utils/plotting';
+import { describeGeometry } from './utils/geometry';
+import { seededRandom } from './testing/prng';
 import type { GamePayoffs, NashEquilibrium, SimState } from './types';
 
 let checks = 0;
@@ -1240,6 +1242,58 @@ for (const [kind, cell] of Object.entries(KINDS)) {
     }
   }
   check('D23 reach: scales, large opponent-only offsets, continua and interior roots', games === 720 && runs === 2880 && ties > 40 && mixed > 40, JSON.stringify({ games, runs, ties, mixed }));
+}
+
+// D24: the rules of the game do not know the players' or the options' names. Exchanging the players (transpose, swap the payoffs), the
+// rows or the columns must carry the equilibrium set, the listed equilibria and the geometry across, and exchanging the players must
+// carry every frame of both dynamics and the settled markers across too. No expected value comes from the code under test.
+{
+  const rnd = seededRandom(24), pk = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)];
+  const scales = [Array.from({ length: 19 }, (_, i) => i - 9), [-2, -1, 0, 1, 2], [0, 0.001, -0.001, 0.002, 0.1, 1, 3, 99.999, 100, -100, -0.1]];
+  const near = (a: number, b: number, t = 1e-9) => Math.abs(a - b) <= t || (Number.isNaN(a) && Number.isNaN(b));
+  type R4 = { x0: number; x1: number; y0: number; y1: number };
+  const key = (r: R4) => [r.x0, r.x1, r.y0, r.y1].map((v) => (Math.round(v * 1e9) / 1e9 + 0).toFixed(9)).join(), same = (a: R4[], b: R4[]) => a.map(key).sort().join('|') === b.map(key).sort().join('|');
+  const swapG = (g: GamePayoffs): GamePayoffs => ({ a11: g.b11, a12: g.b21, a21: g.b12, a22: g.b22, b11: g.a11, b12: g.a21, b21: g.a12, b22: g.a22 });
+  const maps = {
+    players: { g: swapG, r: (r: R4): R4 => ({ x0: r.y0, x1: r.y1, y0: r.x0, y1: r.x1 }) },
+    rows: { g: (g: GamePayoffs): GamePayoffs => ({ a11: g.a21, a12: g.a22, a21: g.a11, a22: g.a12, b11: g.b21, b12: g.b22, b21: g.b11, b22: g.b12 }), r: (r: R4): R4 => ({ ...r, x0: 1 - r.x1, x1: 1 - r.x0 }) },
+    cols: { g: (g: GamePayoffs): GamePayoffs => ({ a11: g.a12, a12: g.a11, a21: g.a22, a22: g.a21, b11: g.b12, b12: g.b11, b21: g.b22, b22: g.b21 }), r: (r: R4): R4 => ({ ...r, y0: 1 - r.y1, y1: 1 - r.y0 }) },
+  };
+  const reach = { games: 0, mixed: 0, continua: 0, runs: 0, settled: 0 };
+  for (let i = 0; i < 900; i++) {
+    const V = scales[i % 3], g = commitPayoffs({ a11: pk(V), a12: pk(V), a21: pk(V), a22: pk(V), b11: pk(V), b12: pk(V), b21: pk(V), b22: pk(V) });
+    const set = equilibriumSet(g), all = computeAllNE(g), geo = describeGeometry(g); reach.games++;
+    if (all.some((n) => n.type === 'mixed')) reach.mixed++;
+    if (set.some((q) => q.x0 !== q.x1 || q.y0 !== q.y1)) reach.continua++;
+    for (const [nm, m] of Object.entries(maps)) {
+      const h = m.g(g), got = computeAllNE(h), q = describeGeometry(h), tag = `${nm} ${JSON.stringify(g)}`, p = nm === 'players';
+      check('D24 exchanging players, rows or columns carries the equilibrium set across', same(set.map(m.r), equilibriumSet(h)), tag);
+      // 0.001: at an exact half-thousandth r3 rounds half up, so x and 1 - x sum the payoff to either neighbour.
+      check('D24 ... and every listed equilibrium with its kind and payoffs', all.length === got.length && all.every((n) => { const w = m.r({ x0: n.x, x1: n.x, y0: n.y, y1: n.y }); return got.some((k) => k.type === n.type && near(k.x, w.x0) && near(k.y, w.y0) && near(k.eA, p ? n.eB : n.eA, n.type === 'mixed' ? 0.0010001 : 1e-9) && near(k.eB, p ? n.eA : n.eB, n.type === 'mixed' ? 0.0010001 : 1e-9)); }), tag);
+      const w = p ? [geo.twistB, geo.twistA, geo.yStar, geo.xStar] : [-geo.twistA, -geo.twistB, nm === 'rows' ? 1 - geo.xStar : geo.xStar, nm === 'cols' ? 1 - geo.yStar : geo.yStar];
+      const f = p ? [geo.hasFlatShelfForB, geo.hasFlatShelfForA] : [geo.hasFlatShelfForA, geo.hasFlatShelfForB];
+      check('D24 ... and the twists, level mixes and flat shelves', near(q.twistA, w[0]) && near(q.twistB, w[1]) && near(q.xStar, w[2], 1e-6 * (1 + Math.abs(w[2]))) && near(q.yStar, w[3], 1e-6 * (1 + Math.abs(w[3]))) && q.hasFlatShelfForA === f[0] && q.hasFlatShelfForB === f[1], tag);
+    }
+    if (i % 5) continue;
+    const h = swapG(g), alh = computeAllNE(h), x0 = pk([0, 1, 0.217, 0.5, 0.0004]), y0 = pk([0, 1, 0.817, 0.5, 0.9996]), step = pk([0.01, 0.05, 0.333, 0.999]);
+    for (const mode of ['shrink', 'regret'] as const) for (const mover of ['A', 'B'] as const) {
+      const pay = (n: NashEquilibrium, who: 'A' | 'B') => (who === 'A' ? n.eA : n.eB), other = mover === 'A' ? 'B' : 'A';
+      const best = (l: NashEquilibrium[], who: 'A' | 'B') => l.filter((n) => n.type === 'pure').sort((a, b) => pay(b, who) - pay(a, who));
+      const c = best(all, mover), ch = best(alh, other);
+      if (c.length > 1 && pay(c[0], mover) === pay(c[1], mover)) continue;   // a tied commitment is broken by list order, not by the game
+      const s = makeState(x0, y0, g), t = makeState(y0, x0, h), tag = `${mode} ${mover} ${x0},${y0} step ${step} ${JSON.stringify(g)}`; let ok = true; reach.runs++;
+      for (let k = 0; k < 3000 && ok && !(s.converged && t.converged); k++) {
+        doStep(g, s, mover, step, all, c[0] ?? null, () => {}, () => {}, () => {}, mode); doStep(h, t, other, step, alh, ch[0] ?? null, () => {}, () => {}, () => {}, mode);
+        ok = near(s.exactX, t.exactY) && near(s.exactY, t.exactX) && s.converged === t.converged && s.convergedIsNE === t.convergedIsNE && near(s.domXLo, t.domYLo) && near(s.domYHi, t.domXHi);
+      }
+      check('D24 exchanging the players mirrors every frame of the dynamics', ok, tag);
+      if (!ok || !s.converged) continue;
+      reach.settled++;
+      const a = shownPoint(g, s), b = shownPoint(h, t), ta = makeTraces(dummySurf, g, s, 'both', all, false, mode) as any[], tb = makeTraces(dummySurf, h, t, 'both', alh, false, mode) as any[];
+      check('D24 ... and the settled point and both markers', near(a.x, b.y) && near(a.y, b.x) && ([['A', 'B'], ['B', 'A']] as const).every(([u, v]) => { const [m1, m2] = [[ta, u], [tb, v]].map(([l, n]) => (l as any[]).find((z) => z.name === `Current position (${n})`)); return m1 && m2 && near(m1.x[0], m2.y[0]) && near(m1.y[0], m2.x[0]) && near(m1.z[0], m2.z[0]); }), tag);
+    }
+  }
+  check('D24 reach', reach.mixed > 50 && reach.continua > 200 && reach.runs > 500 && reach.settled > 400, JSON.stringify(reach));
 }
 
 // ── Final reporting ───────────────────────────────────────────────────────────
