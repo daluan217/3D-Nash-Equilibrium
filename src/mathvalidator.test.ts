@@ -535,6 +535,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── R3: "the Standard Route, which pays B 6 rather than 0 with Early Departure" contrasts B's own two options there ──
+// Real record (the first row). Truth by hand: at the Standard Route B gets 6 from Late and 0 from Early; at the Express Route -4 and -5.
+{
+  const G: GamePayoffs = { a11: -8, a12: -6, a21: 8, a22: -8, b11: 0, b12: 6, b21: -5, b22: -4 };
+  const N = { name: 'X', row1: 'Standard Route', row2: 'Express Route', col1: 'Early Departure', col2: 'Late Departure', description: '' };
+  const row = (truth: boolean, s: string) => { const i = [...validateProseDirections(s, N, G), ...validateProseClaims(null, s, G, computeAllNE(G), false, N).issues]; check(`R3 ${truth ? 'true' : 'false'} pair of B payoffs in one row`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'B’s Late Departure does better whether A takes the Standard Route, which pays B 6 rather than 0 with Early Departure, so it is B’s dominant option.');
+  for (const [hi, lo, t] of [[6, 0, true], [6, 1, false], [5, 0, false], [0, 6, false], [6, -5, false]] as const) row(t, `Late Departure is better against the Standard Route, which pays B ${hi} rather than ${lo} with Early Departure.`);
+  for (const [hi, lo, t] of [[6, 0, true], [6, 1, false], [5, 0, false]] as const) row(t, `The Standard Route pays B ${hi} compared with ${lo} with Early Departure.`);
+  for (const [hi, lo, t] of [[-4, -5, true], [-4, 0, false], [-5, -4, false]] as const) row(t, `Late Departure is better against the Express Route, which pays B ${hi} rather than ${lo} with Early Departure.`);
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

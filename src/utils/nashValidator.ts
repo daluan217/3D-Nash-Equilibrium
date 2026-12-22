@@ -5900,6 +5900,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           }, [m[0], m[1]]) !== null;
           // S23: the pair belongs to the claim's own frame ("against Retreat (3 rather than 1)" is false when only Advance pays that).
           const consistent = ords.some((f) => (mixAt ? atMix(mixAt, f) : (opps.length && !trailBoth && !BOTH_WAYS.test(segFull) ? targets : cols).some((opp) => Math.abs(pay(f, opp) - hi) < 1e-9 && Math.abs(pay((3 - f) as 1 | 2, opp) - lo) < 1e-9)));
+          // R3 (real record): "the Standard Route, which pays B 6 rather than 0 with Early Departure" contrasts B's own two options there.
+          if (!consistent && c.rcp && targets.length === 1 && Math.abs(pay(c.own.option, targets[0]) - lo) < 1e-9 && Math.abs(pay(c.own.option, (3 - targets[0]) as 1 | 2) - hi) < 1e-9) continue;
           if (!consistent) issues.push(`prose compares ${hi} with ${lo} for ${player}'s option ${c.own.option}, but no single opponent option pays those two values`);
         }
         if (c.fig !== undefined) {   // "against Q, it pays N": that option's cell in the frame
