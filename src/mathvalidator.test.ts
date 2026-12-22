@@ -497,6 +497,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('wrong report: reach', Object.keys(reach).length === 11 && Object.values(reach).every((n) => n >= 90), JSON.stringify(reach));
 }
 
+// ── R1: the expected payoff at an inner point of a continuum is a payoff of the game (the shipped renderer states one) ──
+{
+  const G = commitPayoffs({ a11: 0, a12: 2, a21: 2, a22: 0, b11: 2, b12: 0, b21: 1, b22: 1 });   // x = 0 while y is in [0.5, 1]: E[A] = 2y, E[B] = 1
+  const bad = (prose: string, g: GamePayoffs) => validateReport({ claimedEquilibria: [], prose } as never, g).mismatches.filter((m) => m.kind.startsWith('prose')).map((m) => m.detail);
+  for (const v of ['1.5', '1', '1.25', '2']) check('R1 a payoff on the continuum stands', !bad(`At a representative point of it the expected payoffs are E[A] = ${v} and E[B] = 1.`, G).length, v);
+  for (const v of ['0.5', '0.9', '2.5', '-1.5']) check('R1 a payoff off the continuum is flagged', bad(`At a representative point of it the expected payoffs are E[A] = ${v} and E[B] = 1.`, G).length > 0, v);
+  const rnd = seededRandom(27), v = () => Math.floor(rnd() * 7) - 3; let inner = 0;
+  for (let i = 0; i < 4000; i++) {
+    const g = commitPayoffs({ a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() }), p = tieProseFull(g, null).prose; if (/representative point/.test(p)) inner++;
+    check('R1 the shipped paragraph passes the number screen', !bad(p, g).length, `${JSON.stringify(g)} ${bad(p, g)[0]} :: ${p}`);
+  }
+  check('R1 reach: paragraphs about a continuum', inner > 800, String(inner));
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

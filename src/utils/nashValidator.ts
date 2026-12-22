@@ -158,6 +158,11 @@ function checkProse(
     allowed.some((a) =>
       Math.abs(a - v) <= (approx ? Math.max(0.05, Math.abs(a) * 0.02) : Math.max(0.01, Math.abs(a) * 0.005)));
 
+  // R1: a true expected payoff at an inner point of a continuum is no cell and no corner's payoff ("At a representative point of it … E[B] = 1.5").
+  // E is linear along each edge of a component, so its corners bound every value on it.
+  const spans = continuumComps.flatMap((r) => [EA, EB].map((F) => [r.x0, r.x1].flatMap((x) => [r.y0, r.y1].map((y) => F(x, y, g)))));
+  const onContinuum = (v: number) => spans.some((e) => v >= Math.min(...e) && v <= Math.max(...e));
+
   // E[A]/E[B] forms are matched too — `\b([AB])=` can never see them (the `]`
   // blocks the word boundary), so those citations went unvalidated. Their
   // legitimate values (equilibrium payoffs) are already in the allowlist; a
@@ -166,7 +171,7 @@ function checkProse(
   // exposure is nil in practice.
   for (const m of prose.matchAll(/(?:\bE\[([AB])\]|\b([AB]))\s*([=≈≃~])\s*(-?\d+(?:\.\d+)?)/g)) {
     const value = Number(m[4]);
-    if (!Number.isFinite(value) || near(value, allowedPayoffs, m[3] !== '=')) continue;
+    if (!Number.isFinite(value) || near(value, allowedPayoffs, m[3] !== '=') || onContinuum(value)) continue;
     const who = m[1] ? `E[${m[1]}]` : m[2];
     out.push({
       kind: 'prose-bad-payoff',
