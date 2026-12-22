@@ -611,6 +611,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── R8: "the startup's Launch now option is better" is a claim about Launch now ──
+// Real record (the first row), false: against Promote A gets 0 from Launch now and 1 from Wait, against Keep quiet -1 and 1.
+{
+  const G: GamePayoffs = { a11: 0, a12: -1, a21: 1, a22: 1, b11: -6, b12: -8, b21: 7, b22: 5 }, N = { name: 'X', row1: 'Launch now', row2: 'Wait', col1: 'Promote', col2: 'Keep quiet', description: '' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, N, G); check(`R8 ${truth ? 'true' : 'false'} "X option is better"`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'The startup’s Launch now option is better whether the rival Promotes or Keeps quiet, while the rival’s Promotion option is better whether the startup Launches now or Waits.');
+  for (const noun of ['', ' option', ' choice', ' strategy', ' action', ' move']) for (const [opp, frame] of [['Promote', 'against Promote'], ['', 'whether B plays Promote or Keep quiet']]) {
+    row(false, `The startup’s Launch now${noun} is better ${frame}.`); row(true, `The startup’s Wait${noun} is better ${frame}.`);
+    if (opp) { row(true, `A’s Wait${noun} pays 1 ${frame}.`); row(false, `A’s Launch now${noun} pays 1 ${frame}.`); }
+  }
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
