@@ -407,6 +407,23 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   ] as [string, string[], boolean][]) check(`G4 a name used loosely elsewhere: a ${truth ? 'true claim stands' : 'false claim is flagged'}`, (validateProseDirections(s, { row1: v[0], row2: v[1], col1: v[2], col2: v[3] }, G.MIX).length === 0) === truth, s);
 }
 
+// ── G7: "always indifferent" claims a tie against BOTH opponent options, not at some mix ──
+{
+  // By hand: in MIX B gets 0 / 3 against Cooperate and 2 / 0 against Defect (level only at x = 0.4); in FLAT B gets 1 / 1 and 3 / 3.
+  const MIX = commitPayoffs({ a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 }), FLAT = commitPayoffs({ a11: 1, a12: 2, a21: 0, a22: 0, b11: 1, b12: 1, b21: 3, b22: 3 });
+  const bad = (s: string, g: GamePayoffs) => validateProseDirections(s, L, g).length > 0, X = 'between Advance and Retreat';
+  for (const s of [`B is always indifferent ${X}.`, `B is constantly indifferent ${X}.`, `B is always exactly indifferent ${X}.`, `Whatever A plays, B is indifferent ${X}.`, `No matter what A does, B is indifferent ${X}.`, `B is indifferent ${X} whatever A does.`, 'B is always indifferent.', 'B is always indifferent between its two options.', 'Whatever A plays, B is indifferent.'])
+    { check('G7 an "always" tie is false where one mix levels', bad(s, MIX), s); check('G7 an "always" tie stands where every cell ties', !bad(s, FLAT), s); }
+  // B ties against Cooperate only: "not always" is true.
+  check('G7 control: "not always" stands where one column ties', !bad(`B is not always indifferent ${X}.`, commitPayoffs({ a11: 1, a12: 2, a21: 0, a22: 0, b11: 1, b12: 1, b21: 3, b22: 0 })));
+  // DOM: B gets 3 / 1 and 5 / 2, level at no mix of A.
+  const DOM = commitPayoffs({ a11: 4, a12: 2, a21: 1, a22: 0, b11: 3, b12: 1, b21: 5, b22: 2 });
+  for (const [s, mix, flat, dom] of [[`B is indifferent ${X} at every mix of A.`, false, true, false], [`B is not indifferent ${X} at any mix of A.`, false, false, true], [`No mix of A makes B indifferent ${X}.`, false, false, true], ['No mixture leaves B indifferent.', false, false, true]] as [string, boolean, boolean, boolean][])
+    for (const [g, t] of [[MIX, mix], [FLAT, flat], [DOM, dom]] as [GamePayoffs, boolean][]) check(`G7 a tie at every or no mix is judged (${t ? 'true stands' : 'false flags'})`, bad(s, g) !== t, s);
+  for (const s of [`B is indifferent ${X}.`, `B is not always indifferent ${X}.`, `In equilibrium B is always indifferent ${X}.`, `B is always indifferent ${X} in equilibrium.`, `Whatever A plays off the path, in equilibrium B is indifferent ${X}.`, `When A plays Cooperate 40% of the time, B is always indifferent ${X}.`, 'In equilibrium B is always indifferent.'])
+    check('G7 control: a tie at some mix, or a denied "always", stands', !bad(s, MIX), s);
+}
+
 // ── S18c: payoff FIGURES in prose are held to the cell the sentence names ──────────────────────────────────────
 // Before S18c only "N against X" and "N rather than M against X" were read: "A gets 5 from Defect", "B earns 9" and
 // "Defect and Retreat yields payoffs 7 and 8" passed. Each true sentence has a false twin that differs only in a figure,
