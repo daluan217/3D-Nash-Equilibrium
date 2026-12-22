@@ -5987,7 +5987,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // "… at East Hub, 4 rather than -2": a bare pair right after an opponent label is the same statement, verb elided.
       // S26h: so does ", which gives A N rather than M" hung on the claim's own label ("Given that B will always audit fully, A's
       // best reply is Comply Fully, which gives A -2 rather than -9 for Cut Corners", real, true): the claim's frame is its column.
-      for (const pm of clause.matchAll(new RegExp(String.raw`,\s+(?:(?:(?:thus|thereby|so)\s+)?(?:earning|paying|getting|yielding|netting|receiving|collecting|scoring)\s+(?:(?:player\s+)?([AB])\s+|it\s+)?(?:a\s+payoff\s+of\s+)?|(which)\s+(?:(?:also|still|then)\s+)?(?:gives|pays|earns|yields|nets|returns)\s+(?:(?:player\s+)?([AB])\s+|her\s+|him\s+|it\s+|them\s+)?(?:a\s+payoff\s+of\s+)?)?${PAIR}`, 'gi'))) {
+      for (const pm of clause.matchAll(new RegExp(String.raw`,\s+(?:(?:(?:thus|thereby|so)\s+)?(?:earning|paying|getting|yielding|netting|receiving|collecting|scoring|giving)\s+(?:(?:player\s+)?([AB])\s+|it\s+)?(?:a\s+payoff\s+of\s+)?|(which)\s+(?:(?:also|still|then)\s+)?(?:gives|pays|earns|yields|nets|returns)\s+(?:(?:player\s+)?([AB])\s+|her\s+|him\s+|it\s+|them\s+)?(?:a\s+payoff\s+of\s+)?)?${PAIR}`, 'gi'))) {
         const at = pm.index ?? 0, ant = claims.filter((c) => c.end <= at).pop(), fr = ant && tgt.get(ant);
         const [, l1, wh, l2, N0, M0] = pm, who = l1 ?? l2;
         if (wh && (!ant || ant.own.index + ant.own.length !== at)) continue;

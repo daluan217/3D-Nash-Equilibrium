@@ -601,6 +601,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'Against Audit, File Early is better for the filer than File Late, making File Late the filer’s dominant strategy.', N2, G2);
 }
 
+// ── R7: ", giving B 9 rather than -6" states the claim's two payoffs, as ", paying …" does ──
+// Real record (the first row), false: Coordinate pays B 6 against -6 at Conservative and 9 against 3 at Ambitious; 9 and -6 share no line.
+{
+  const G: GamePayoffs = { a11: 7, a12: 8, a21: 9, a22: 9, b11: 6, b12: -6, b21: 9, b22: 3 }, N = { name: 'X', row1: 'Conservative', row2: 'Ambitious', col1: 'Coordinate', col2: 'Work alone', description: '' };
+  for (const [hi, lo, truth] of [[9, -6, false], [6, -6, true], [9, 3, true], [6, 3, false]] as const) for (const verb of ['giving', 'paying']) {
+    const s = `Coordinate is likewise better for B whether A chooses Conservative or Ambitious, ${verb} B ${hi} rather than ${lo}.`, i = validateProseDirections(s, N, G);
+    check(`R7 ${truth ? 'true' : 'false'} pair after "giving"`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`);
+  }
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {
