@@ -971,10 +971,14 @@ function testProseDirectionCheck() {
     'shared-word labels (Kick Left / Dive Left) must still be read: A gets -12 vs 2 there');
   assert(validateProseDirections('A wants Kick Right against Dive Left and Kick Left against Dive Right.', pkGL, PKG).length === 0,
     'correct sentence in shared-word labels must pass');
-  // Genuinely ambiguous labels still fall back to Row/Col only.
+  // Ambiguous labels fall back to Row/Col, unless the sentence names the owner (R9): A gets 3 from Cooperate, 5 from Defect.
   const dupL = { row1: 'Cooperate', row2: 'Defect', col1: 'Cooperate', col2: 'Defect' };
-  assert(validateProseDirections('Cooperate is better for A against Cooperate.', dupL, PD).length === 0,
-    'identical labels across players must not be attributed');
+  assert(validateProseDirections('Cooperate is better for A against Cooperate.', dupL, PD).length > 0,
+    'identical labels are attributed to the owner the sentence names, and this claim is false');
+  assert(validateProseDirections('Defect is better for A against Cooperate.', dupL, PD).length === 0,
+    'its true twin stands (5 against 3)');
+  for (const said of ['Cooperate is better against Cooperate.', 'Cooperate beats Defect against Cooperate.', 'Cooperate is the better reply to Cooperate.', 'Cooperate is best when the other side picks Cooperate.'])
+    assert(validateProseDirections(said, dupL, PD).length === 0, `a shared label with no clear owner is still skipped: ${said}`);
   assert(validateProseDirections('Against Row 1, B prefers Col 1 to Col 2.', dupL, PD).length > 0,
     'generic Row/Col names stay readable under ambiguous labels (B gets 3 vs 5)');
   // C12 draw 52: role nouns, not letters, in a dependence claim on a dominant player.
@@ -1170,9 +1174,11 @@ function testProseDirectionCheck() {
     'the correct "makes X best" passes');
   assert(validateReport({ claimedEquilibria: [{ type: 'mixed', x: 0.667, y: 0.333 }, { type: 'pure', x: 1, y: 1 }, { type: 'pure', x: 0, y: 0 }], prose: 'A mixes with x=0.667 on Row 1 and x=0.333 on Row 2, while B uses y=0.333 on Col 1 and y=0.667 on Col 2.', geometryClaims: null } as any, BOSg).ok,
     'complements written with the coordinate letter are true statements');
-  // Overlapping label vocabularies are skipped, never guessed.
-  assert(validateProseDirections('B prefers Downtown against A’s Downtown.', { row1: 'Downtown', row2: 'Campus', col1: 'Downtown', col2: 'Campus' }, TIE).length === 0,
-    'overlapping labels must be skipped');
+  // Overlapping labels are read where the owner is named (R9): B gets 2 from Downtown, 4 from Campus.
+  assert(validateProseDirections('B prefers Downtown against A’s Downtown.', { row1: 'Downtown', row2: 'Campus', col1: 'Downtown', col2: 'Campus' }, TIE).length > 0,
+    'overlapping labels are read where the sentence names both owners, and this claim is false');
+  assert(validateProseDirections('B prefers Campus against A’s Downtown.', { row1: 'Downtown', row2: 'Campus', col1: 'Downtown', col2: 'Campus' }, TIE).length === 0,
+    'its true twin stands (4 against 2)');
   // Statements the declared claims cannot carry (validateProseClaims reads the prose).
   const BFLAT: GamePayoffs = { a11: 4, a12: 1, a21: 2, a22: 3, b11: 2, b12: 2, b21: 5, b22: 5 }; // B fully indifferent; two pure corners
   const bflatTruth = computeAllNE(BFLAT);
