@@ -1636,6 +1636,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── C1: "both equilibria" and "the game's two equilibria" count two, as "the two equilibria" does ──
+// Real records (rows 1, 2), false: A plays one option, B ties, and the reverse: a continuum each.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const row = (truth: boolean, s: string, g: GamePayoffs, L = ['Inland route', 'Coastal route', 'Day crew', 'Night crew']) => { const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g); check(`C1 ${truth ? 'true' : 'false'} count of two`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  const tie = G(7, -6, 7, 8, -8, -8, 3, -5), one = G(5, 5, 0, 0, 5, 0, 5, 0);
+  row(false, 'The expected-payoff surfaces are warped by the strategic interaction, but both equilibria lie on an edge rather than at an interior joint flat spot.', tie);
+  row(false, 'The game’s two equilibria are Inland route with Day crew and Coastal route with Day crew.', tie);
+  for (const s of ['So both equilibria lie at corners.', 'Thus both equilibria sit on the boundary.']) { row(false, s, tie); row(false, s, one); row(true, `There are two pure equilibria. ${s}`, tie); }
+  row(true, 'The solver reported two corners, and both equilibria reported here use the Day crew.', tie); row(true, 'The solver reported two corners, and both equilibria use the Day crew.', tie); row(true, 'There are two pure equilibria. Both equilibria are corners.', tie); row(true, 'There is a continuum, not both equilibria alone.', tie);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
