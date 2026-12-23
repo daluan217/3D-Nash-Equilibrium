@@ -871,7 +871,7 @@ for (const [kind, cell] of Object.entries(KINDS)) {
   };
   const F: [string, GamePayoffs, 'shrink' | 'regret', number, number, number, string, string, number][] = [
     ['s1', { a11: 0, a12: 0, a21: -0.999, a22: 1.001, b11: 0, b12: 0.001, b21: 0, b22: -1.999 }, 'shrink', 0.25, 1, 0.9996,
-      'Step 1 (A): x=more than 0.999, y=more than 0.999  E[A]=greater than -0.001  E[B]=0', '━━ Mixed NE: x=more than 0.999, y=0.5  E[A]=0  E[B]=0', 14],
+      'Step 1 (A): x=more than 0.999, y=more than 0.999  E[A]=greater than -0.001  E[B]=0', '━━ Mixed NE: x=more than 0.999, y=0.501  E[A]=0  E[B]=0', 14],
     ['s2', { a11: 0, a12: 0, a21: -9.996, a22: 0.004, b11: 0, b12: 5.005, b21: 0, b22: -4.995 }, 'shrink', 0.1, 0.9996, 0,
       'Step 4 (B): x=1.000, y=less than 0.001  E[A]=0  E[B]=5.003', '━━ Mixed NE: x=0.5, y=less than 0.001  E[A]=0  E[B]=0', 27],
     ['r1', { a11: 0, a12: 0, a21: -1.333, a22: 0.667, b11: 0, b12: 1.565, b21: 0, b22: -0.435 }, 'regret', 0.05, 1, 0.0004,

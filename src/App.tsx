@@ -1546,7 +1546,7 @@ export default function App() {
   // Custom stepper for the start-point fields (replaces the native spinners)
   const stepStartPoint = (axis: 'x' | 'y', dir: 1 | -1) => {
     const base = commitStartCoordinate(axis === 'x' ? x0 : y0);
-    const next = Math.max(0, Math.min(1, Math.round((base + dir * 0.01) * 1000) / 1000));
+    const next = Math.max(0, Math.min(1, r3(base + dir * 0.01)));
     // not-a-rendering: canonicalising the INPUT FIELD's own text after the
     // stepper already rounded to the 3-dp grid — not a display of a computed
     // probability (which goes through fmtProbFixed).

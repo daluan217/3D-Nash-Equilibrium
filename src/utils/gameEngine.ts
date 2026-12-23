@@ -141,17 +141,17 @@ export const PRESETS: Record<string, PresetGame> = {
 };
 
 // ── Payoff functions ─────────────────────────────────────────────────────────
-// A payoff EXACTLY 0 at a point the app holds exactly returns 0, not float dust: a mixed NE's
-// exact zero printed "E[A]=less than 0.001" (BLUE-LOOP-MATH-22 F10). Dust is < 1e-12, so the
-// exact check only runs below 1e-9 and a nonzero value is never touched.
+// A payoff EXACTLY 0, or exactly a half thousandth, at a point the app holds exactly returns that value, not
+// float dust: a mixed NE's exact zero printed "E[A]=less than 0.001" (BLUE-LOOP-MATH-22 F10), and -0.3125 held
+// as -0.31249999999999994 rounded to -0.312 (Z1). Dust is < 1e-12, so the exact check only runs within 1e-9.
 export function EA(x: number, y: number, g: GamePayoffs): number {
   const v = x * y * g.a11 + x * (1 - y) * g.a12 + (1 - x) * y * g.a21 + (1 - x) * (1 - y) * g.a22;
-  return v !== 0 && Math.abs(v) < 1e-9 && exactlyZero(x, y, g, [g.a11, g.a12, g.a21, g.a22]) ? 0 : v;
+  return undust(v, x, y, [g.a11, g.a12, g.a21, g.a22]);
 }
 
 export function EB(x: number, y: number, g: GamePayoffs): number {
   const v = x * y * g.b11 + x * (1 - y) * g.b12 + (1 - x) * y * g.b21 + (1 - x) * (1 - y) * g.b22;
-  return v !== 0 && Math.abs(v) < 1e-9 && exactlyZero(x, y, g, [g.b11, g.b12, g.b21, g.b22]) ? 0 : v;
+  return undust(v, x, y, [g.b11, g.b12, g.b21, g.b22]);
 }
 
 const milli = (v: number): number | null => { const m = Math.round(v * 1000); return Math.abs(v * 1000 - m) < 1e-6 ? m : null; };
@@ -183,12 +183,15 @@ function ratOf(v: number): [bigint, bigint] {
   }
   return [n, d];
 }
-/** Exact (BigInt) test that the payoff with cells c is 0 at (x, y). */
-function exactlyZero(x: number, y: number, g: GamePayoffs, c: number[]): boolean {
+/** v, or the zero or half thousandth beside it when the payoff with cells c at (x, y) is exactly that (BigInt test). */
+function undust(v: number, x: number, y: number, c: number[]): number {
+  const h = Math.round(v * 2000), near = h / 2000 || 0;
+  if (v === near || !(Math.abs(v - near) < 1e-9) || (h !== 0 && h % 2 === 0)) return v;   // `!(<)`: NaN leaves here
   const [xn, xd] = ratOf(x), [yn, yd] = ratOf(y);
   const k = c.map(exactOf), D = k.reduce((a, [, d]) => a * d, 1n);   // a common denominator
   const [k11, k12, k21, k22] = k.map(([n, d]) => n * (D / d));
-  return xn * (yn * k11 + (yd - yn) * k12) + (xd - xn) * (yn * k21 + (yd - yn) * k22) === 0n;
+  const e = xn * (yn * k11 + (yd - yn) * k12) + (xd - xn) * (yn * k21 + (yd - yn) * k22);
+  return e * 2000n === BigInt(h) * xd * yd * D ? near : v;
 }
 
 // ── Regret (independent NE oracle) ────────────────────────────────────────────
@@ -210,8 +213,14 @@ export function regretB(x: number, y: number, g: GamePayoffs): number {
   return Math.max(rB1, rB2) - (y * rB1 + (1 - y) * rB2);
 }
 
+/**
+ * THE rounding to 3 dp. An exact half goes away from zero for both signs (Z1): Math.round sends -5812.5 up,
+ * so a zero-sum game printed E[A] = -5.812 beside E[B] = 5.813. A half is the float nearest k/2000, because
+ * v * 1000 can miss it (2.0035 * 1000 = 2003.4999999999998).
+ */
 export function r3(v: number): number {
-  return Math.round(v * 1000) / 1000;
+  const a = Math.abs(v), h = Math.round(a * 2000);
+  return Math.sign(v) * (a === h / 2000 ? Math.ceil(h / 2) : Math.round(a * 1000)) / 1000;
 }
 
 /**
@@ -820,6 +829,8 @@ export function payoffTexRhs(v: number): string {
  * resolution.
  */
 export function fmtPayoffPair(p: number, q: number): { p: string; q: string } {
+  // 3 dp goes through r3: a bare toFixed(3) drops a half whose float lies below it (1.0005 -> 1.000), beside a headline that keeps it (Z1).
+  const at = (v: number, dp: number) => collapseNegZeroDisplay((dp === 3 ? r3(v) : v).toFixed(dp));
   if (!Number.isFinite(p) || !Number.isFinite(q)) {
     return { p: r3(p).toFixed(3), q: r3(q).toFixed(3) };
   }
@@ -829,7 +840,7 @@ export function fmtPayoffPair(p: number, q: number): { p: string; q: string } {
     // indifference branch when |p-q| < 5e-4) but exported, so it holds here too
     // (Opus review of #181, 2026-09-08).
     for (let dp = 3; dp <= 8; dp++) {
-      const s = collapseNegZeroDisplay(p.toFixed(dp));
+      const s = at(p, dp);
       if (!isFalseZeroAt(s, p)) return { p: s, q: s };
     }
     return { p: p.toExponential(2), q: q.toExponential(2) };
@@ -842,7 +853,7 @@ export function fmtPayoffPair(p: number, q: number): { p: string; q: string } {
     // side that widening never needed to separate (the other side already
     // differs at dp=3) would print "-0.000". Collapse that sign artifact the
     // same way the `p === q` branch already does.
-    const sp = collapseNegZeroDisplay(p.toFixed(dp)), sq = collapseNegZeroDisplay(q.toFixed(dp));
+    const sp = at(p, dp), sq = at(q, dp);
     if (sp !== sq && !isFalseZeroAt(sp, p) && !isFalseZeroAt(sq, q)) return { p: sp, q: sq };
   }
   return { p: p.toExponential(2), q: q.toExponential(2) };

@@ -858,7 +858,7 @@ function testFmtPayoffProseExhaustive() {
     [0.000196289, 'less than 0.001'],
     [-0.000133925, 'greater than -0.001'],
     [0.0005, '0.001'],       // r3 rounds half up; still a number, not a phrase
-    [-0.0005, 'greater than -0.001'],
+    [-0.0005, '-0.001'],     // Z1: a half rounds away from zero for both signs
   ];
   for (const [v, want] of phrases)
     assert(fmtPayoffProse(v) === want, `fmtPayoffProse(${v}): expected "${want}", got "${fmtPayoffProse(v)}"`);

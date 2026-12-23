@@ -337,9 +337,10 @@ for (const SCALE of [10, 100]) {
     `strict widening must expose the difference, got ${strict.pStr} / ${strict.qStr}`);
 
   // ROUNDING-BOUNDARY FIXTURE. Both row payoffs are -30.5625 and differ by
-  // 3.6e-15; -30.5625 is exactly r3's half-way point and Math.round breaks that
+  // 3.6e-15; -30.5625 is exactly r3's half-way point and Math.round broke that
   // tie towards +inf, so the dust used to decide which side each value landed
-  // on and the panel printed "-30.562 ≈ -30.563".
+  // on and the panel printed "-30.562 ≈ -30.563". Since Z1 the half goes away
+  // from zero, and EA returns the exact half, so each side alone prints it too.
   const g = { a11: -25, a12: -32, a21: 64, a22: -55, b11: 29, b12: -97, b21: -76, b22: 4 } as GamePayoffs;
   const mn = computeMixedNE(g)!;
   const L = indifferenceLines(g, mn.x, mn.y);
@@ -348,10 +349,13 @@ for (const SCALE of [10, 100]) {
     `the two row payoffs are equal in exact arithmetic (gap ${Math.abs(L.a.p - L.a.q)})`);
   ok(L.a.pStr === L.a.qStr,
     `a 3.6e-15 difference must not be rendered as a 0.001 one, got ${L.a.pStr} / ${L.a.qStr}`);
+  ok(L.a.pStr === '-30.563' && r3(L.a.p).toFixed(3) === '-30.563' && r3(L.a.q).toFixed(3) === '-30.563',
+    `-30.5625 prints as -30.563 on every side, got ${L.a.pStr} / ${r3(L.a.p)} / ${r3(L.a.q)}`);
   // Mutation: without the midpoint rule these two DO split. Recomputing the
-  // naive render here proves the fixture discriminates.
-  ok(r3(L.a.p).toFixed(3) !== r3(L.a.q).toFixed(3),
-    'the naive per-side render must still split on this fixture, or the fixture has stopped testing anything');
+  // naive render here proves the pair discriminates.
+  const near = indifferenceLine('Row 1', 'Row 2', 1.00049, 1.00051);
+  ok(near.pStr === near.qStr && r3(1.00049).toFixed(3) !== r3(1.00051).toFixed(3),
+    `two sides 2e-5 apart across a rounding boundary share one number, got ${near.pStr} / ${near.qStr}`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -7,7 +7,7 @@
  *   npx tsx src/mathexact.test.ts
  */
 import { computeAllNE, computeMixedNE, equilibriumSet, pointInRect, kindOf, fmtProb, indifferenceRoot,
-  EA, EB, fmtPayoff, payoffTexRhs, formatConvergenceLogLine, commitStartCoordinate, parseNumericInput, r3, commitPayoffs } from './utils/gameEngine';
+  EA, EB, fmtPayoff, fmtPayoffPair, payoffTexRhs, formatConvergenceLogLine, commitStartCoordinate, parseNumericInput, r3, commitPayoffs } from './utils/gameEngine';
 import { readFileSync } from 'node:fs';
 import { neValues, indifferenceLines } from './components/equilibriumPanel';
 import { tieProse } from './utils/tieProse';
@@ -489,6 +489,57 @@ for (let p = 1; p < 2000; p += 2) {
   const jm = 2 * ((p * 7) % 1000) + 1, k = (2000 - p) / 1000, q = p / 1000, j = (2000 - jm) / 1000, jq = jm / 1000;
   checkGame({ a11: j, a12: 0, a21: 0, a22: jq, b11: k, b12: 0, b21: 0, b22: q }, p % 16 === 1);
   checkGame({ a11: k, a12: 0, a21: 0, a22: q, b11: 1, b12: 0, b21: 0, b22: 1 }, p % 16 === 9);
+}
+// ── Z1: an exact half rounds away from zero for both signs, so a zero-sum game's two payoffs print as opposites ──
+// Every figure is held against this strict reading of the exact rational n/d (exactShown above allows both roundings at a half).
+{
+  const away = (n: bigint, d: bigint, zero: [string, string], pad: boolean) => {
+    if (n === 0n) return '0';
+    const a = n < 0n ? -n : n, k = (2000n * a + d) / (2n * d), s = pad ? (Number(k) / 1000).toFixed(3) : String(Number(k) / 1000);
+    return k === 0n ? zero[n < 0n ? 1 : 0] : n < 0n ? `-${s}` : s;
+  };
+  const payZ = (q: Q2) => away(q.n, q.d, ['less than 0.001', 'greater than -0.001'], true);
+  const probZ = (q: Q2) => { const s = away(q.n, q.d, ['less than 0.001', ''], false); return s === '1' && q.n !== q.d ? 'more than 0.999' : s; };
+  const zs = (a11: number, a12: number, a21: number, a22: number) => ({ a11, a12, a21, a22, b11: -a11, b12: -a12, b21: -a21, b22: -a22 }) as GamePayoffs;
+  for (const [g, a, b] of [[zs(-12, 10, -3, -13), '-5.813', '5.813'], [zs(-5, 0, 10, -1), '-0.313', '0.313']] as [GamePayoffs, string, string][]) {   // -5.8125 and -0.3125
+    const e = computeAllNE(g), v = neValues(e[0], g);
+    check('Z1 the reported games print opposite payoffs', e.length === 1 && v.a === a && v.b === b && fmtPayoff(e[0].eA) === a && fmtPayoff(e[0].eB) === b
+      && payoffTexRhs(EA(e[0].x, e[0].y, g)) === `= ${a}` && payoffTexRhs(EB(e[0].x, e[0].y, g)) === `= ${b}` && indifferenceLines(g, e[0].x, e[0].y).a.pStr === a, JSON.stringify([e, v]));
+  }
+  const rz = mulberry(0x21), reach = { half: 0, dust: 0, sub: 0, mixed: 0 };
+  for (let i = 0; i < 30000; i++) {
+    const s = [1, 1, 0.5, 0.125, 0.001][i % 5], c = () => (Math.floor(rz() * 41) - 20) * s, g = commitPayoffs(zs(c(), c(), c(), c())), { m, x, y } = rootsOf(g);
+    for (const e of computeAllNE(g)) {
+      const mix = e.type === 'mixed', qx: Q = mix ? [x!.n, x!.d] : [BigInt(e.x), 1n], qy: Q = mix ? [y!.n, y!.d] : [BigInt(e.y), 1n];
+      const pa = exactPay(m, 'a', qx, qy)[0], pb = exactPay(m, 'b', qx, qy)[0], v = neValues(e, g);
+      if (mix) reach.mixed++;
+      if ((2000n * pa.n) % pa.d === 0n && (1000n * pa.n) % pa.d !== 0n) { reach.half++; if (rawE(e.x, e.y, g, 'a') !== Number(2000n * pa.n / pa.d) / 2000) reach.dust++; }
+      if (/than/.test(v.a)) reach.sub++;
+      check('Z1 zero-sum: x*, y*, E[A] and E[B] print the exact value, a half away from zero', fmtProb(e.x) === probZ({ n: qx[0], d: qx[1] }) && fmtProb(e.y) === probZ({ n: qy[0], d: qy[1] })
+        && v.a === payZ(pa) && v.b === payZ(pb), JSON.stringify({ g, e, v, want: [payZ(pa), payZ(pb)] }));
+      check('Z1 zero-sum: the two stored payoffs cancel', e.eA + e.eB === 0, JSON.stringify({ g, e }));
+    }
+  }
+  check('Z1 reach: exact halves, halves held a float ulp off, sub-resolution payoffs', reach.half >= 100 && reach.dust >= 10 && reach.sub >= 50 && reach.mixed >= 5000, JSON.stringify(reach));
+  // Cells: the typed door, the stored row and the server's own line agree on every half and every 3-dp value in range.
+  const src = readFileSync(new URL('../server.ts', import.meta.url), 'utf8'), at = src.indexOf('if (!Number.isFinite(n)) return null;', src.indexOf('function cleanPayoffs('));
+  const server = new Function('n', src.slice(at, src.indexOf('}', at)).replace('out[key] =', 'return')) as (n: number) => number;
+  for (let k = 0; k <= 200000; k++) for (const sg of [1, -1]) {
+    const v = sg * k / 2000, want = sg * Math.ceil(k / 2) / 1000, got = commitPayoffs({ a11: v }).a11;
+    check('Z1 a typed, stored or sent cell rounds its half away from zero and a 3-dp cell not at all', got === want && server(v) === want && r3(v) === want, `${v}: ${got} / ${server(v)} want ${want}`);
+  }
+  // A row stored raw before 2026-06-17 (mathreload F4 as first reported): b11 is a negative half and loads as -0.514, as it does typed fresh.
+  const f4 = commitPayoffs({ a11: -5.3067, a12: -8.854, a21: -9.2666, a22: -4.1166, b11: -0.5135, b12: -1.3647, b21: 2.8025, b22: 6.8882 }), m4 = computeAllNE(f4).find((e) => e.type === 'mixed')!;
+  check('Z1 the stored F4 row loads -0.5135 as -0.514', f4.b11 === -0.514 && f4.b21 === 2.803 && m4.label === 'Mixed NE (x*=0.828, y*=0.545)' && JSON.stringify(neValues(m4, f4)) === '{"a":"-6.922","b":"0.058"}', JSON.stringify([f4, m4]));
+  check('Z1 a root on a half: y* = 1.001/2 = 0.5005 prints 0.501', fmtProb(indifferenceRoot(0.999, -1.001)) === '0.501', fmtProb(indifferenceRoot(0.999, -1.001)));
+  for (const v of [1.0005, 2.0035]) for (const sg of [1, -1]) {
+    const p = fmtPayoffPair(sg * v, 3).p; check('Z1 a strict line prints a half as the headline does', p === fmtPayoff(sg * v), `${sg * v}: ${p} vs ${fmtPayoff(sg * v)}`);
+  }
+  // 0.2515 * 1000 = 251.49999999999997: the payload's complement must come from the digits it printed.
+  for (let k = 1; k < 2000; k += 2) if (k / 2000 * 1000 < k / 2) {
+    const g = { a11: 1, a12: 0, a21: 0, a22: 1, b11: (2000 - k) / 1000, b12: 0, b21: 0, b22: k / 1000 } as GamePayoffs, t = buildGroundingPayload(g).match(/Row 1 with probability ([\d.]+) and Row 2 with probability ([\d.]+);/);
+    check('Z1 the payload prints two shares that sum to 1 at every half', !!t && Math.round(Number(t[1]) * 1000) === (k + 1) / 2 && Math.round(Number(t[2]) * 1000) === 1000 - (k + 1) / 2, `${k}/2000: ${t?.[0]}`);
+  }
 }
 // Reach: the sweep must actually exercise each class, or a pass means nothing.
 check('reach: mixed equilibria exercised', mixed > games / 20, `${mixed}/${games}`);

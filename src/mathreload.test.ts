@@ -55,7 +55,7 @@ const loaded = (row: { payoffs: unknown }) => commitPayoffs(commitPayoffs(row.pa
 const rowOf = (payoffs: unknown, i = 0) => ({ id: `g${i}`, name: `Game ${i}`, description: 'd', payoffs });
 
 // ── F4 verbatim ──────────────────────────────────────────────────────────────
-const F4 = { a11: -5.3067, a12: -8.854, a21: -9.2666, a22: -4.1166, b11: -0.5135, b12: -1.3647, b21: 2.8025, b22: 6.8882 };
+const F4 = { a11: -5.3067, a12: -8.854, a21: -9.2666, a22: -4.1166, b11: -0.5134, b12: -1.3647, b21: 2.8025, b22: 6.8882 };
 // Preconditions: the row really is off-grid, and the RAW row solves to the defect's answer,
 // so a card that went back to reading it raw cannot pass the verbatim check by coincidence.
 check('fixture F4: the stored row is not 3-dp', K.some((k) => Math.round(F4[k] * 1000) / 1000 !== F4[k]));

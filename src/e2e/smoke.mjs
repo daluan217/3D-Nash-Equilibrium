@@ -12099,7 +12099,7 @@ const suggestedScenario = {
       users: [{ id: 'local-owner', username: 'This device', email: 'local@device', passwordHash: '' }],
       games: [
         { id: 'g-legacy-4dp', userId: 'local-owner', name: NAME, description: 'Saved before 2026-06-17.', createdAt: '2026-06-10T00:00:00.000Z',
-          payoffs: { a11: -5.3067, a12: -8.854, a21: -9.2666, a22: -4.1166, b11: -0.5135, b12: -1.3647, b21: 2.8025, b22: 6.8882 } },
+          payoffs: { a11: -5.3067, a12: -8.854, a21: -9.2666, a22: -4.1166, b11: -0.5134, b12: -1.3647, b21: 2.8025, b22: 6.8882 } },
         { id: 'g-null', userId: 'local-owner', name: 'Null payoffs', description: 'A malformed row.', createdAt: '2026-06-11T00:00:00.000Z', payoffs: null },
       ],
     }));

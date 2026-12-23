@@ -186,9 +186,9 @@ export function indifferenceLine(
   // Not cosmetic. The two values straddle a rounding boundary often enough to
   // matter: on a=[[-25,-32],[64,-55]], b=[[29,-97],[-76,4]] both row payoffs are
   // -30.5625 and differ by 3.6e-15 of floating-point dust — but -30.5625 sits
-  // exactly on `r3`'s half-way point, and `Math.round` breaks that tie towards
-  // +∞, so the dust decides which side of the tie each value lands on and the
-  // panel printed "-30.562 ≈ -30.563". Rounding half a display unit in opposite
+  // exactly on `r3`'s half-way point, and `r3` then broke that tie towards
+  // +∞, so the dust decided which side of the tie each value landed on and the
+  // panel printed "-30.562 ≈ -30.563" (since Z1 `EA`/`EB` return the exact half and `r3` keeps it). Rounding half a display unit in opposite
   // directions is not information about the game. Below 5e-4 the difference is
   // not representable at 3dp at all, so there is nothing to lose by showing the
   // one number both values round to.

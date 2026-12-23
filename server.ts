@@ -3355,7 +3355,9 @@ function cleanPayoffs(value: any): GamePayoffs | null {
     if (typeof raw === "string" && raw.trim() === "") return null;
     const n = Number(raw);
     if (!Number.isFinite(n)) return null;
-    out[key] = Math.max(-100, Math.min(100, Math.round(n * 1000) / 1000));
+    // gameEngine's r3, spelled out: desktoppayoffs.contract.test.ts runs this function on its own (Z1).
+    const a = Math.abs(n), h = Math.round(a * 2000);
+    out[key] = Math.max(-100, Math.min(100, Math.sign(n) * (a === h / 2000 ? Math.ceil(h / 2) : Math.round(a * 1000)) / 1000));
   }
   return out;
 }

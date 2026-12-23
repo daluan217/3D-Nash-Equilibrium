@@ -21,7 +21,7 @@ export interface TieLabels { row1?: string; row2?: string; col1?: string; col2?:
  * A MATRIX CELL, printed. Safe here and ONLY here.
  *
  * Every payoff that reaches this module is a 3-dp multiple: `cleanPayoffs` in
- * server.ts applies `Math.round(n * 1000) / 1000` to every /api/report and
+ * server.ts applies `r3`'s formula to every /api/report and
  * /api/games body, and the UI's `commitPayoffInput` applies the identical r3 +
  * clamp before a value can be stored. `toFixed(3)` round-trips such a value
  * exactly, so the integer branch and the trailing-zero strip are cosmetic only.
@@ -55,9 +55,9 @@ const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(3).repla
  * `fmtPayoff` is the contract that already refuses both (its docstring names the
  * negative-zero case), and it is what App.tsx's own E[A]/E[B] readout uses, so
  * routing through it also removes a latent disagreement between the prose and
- * the box beside it: `num` rounds an exact .0005 tie half-away-from-zero (V8's
- * toFixed) while `r3` rounds it half-up, and the two printed different last
- * digits for the same quantity.
+ * the box beside it: at a .0005 tie `num` follows the float's binary value (V8's
+ * toFixed) while `r3` rounds the half away from zero, and the two can print
+ * different last digits for the same quantity.
  *
  * The trailing-zero strip is kept so the register does not change: `fmtPayoff`
  * alone would turn "E[A] = 3" into "E[A] = 3.000" on 469,654 of 1,600,000
