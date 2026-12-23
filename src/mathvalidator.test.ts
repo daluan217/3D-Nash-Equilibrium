@@ -1474,6 +1474,29 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, B('Morning', 'Evening')); row(false, B('Morning', 'Morning'));
 }
 
+// ── K3, K4: "the two equilibria" and "the two pure equilibria" are counts wherever they stand ──
+// Real records, false: a continuum (A plays Automated, B is indifferent) called two equilibria; four pure equilibria (all payoffs 0) called two.
+{
+  const row = (truth: boolean, s: string, g: GamePayoffs, L: string[]) => { const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g); check(`K3 ${truth ? 'true' : 'false'} count of equilibria`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, au = ['Manual', 'Automated', 'Inspect', 'Skip'], si = ['North Site', 'South Site', 'Morning', 'Afternoon'];
+  const edge = G(-1, -8, 5, -5, -2, 0, -6, -6), zero = G(0, 0, 0, 0, 0, 0, 0, 0), coord = G(1, 0, 0, 1, 1, 0, 0, 1), one = G(5, 5, 0, 0, 5, 0, 5, 0), three = G(-2, 2, -2, -9, 3, 3, -7, -8);
+  row(false, 'Once A automates, B is indifferent between Inspect and Skip, making the two equilibria (Automated, Inspect) and (Automated, Skip).', edge, au);
+  row(true, 'Once A automates, B is indifferent between Inspect and Skip, making the two pure equilibria (Automated, Inspect) and (Automated, Skip).', edge, au);
+  row(false, 'The two pure equilibria are therefore the North Site with Morning and the North Site with Afternoon, or the South Site with Morning and the South Site with Afternoon.', zero, si);
+  row(true, 'The four pure equilibria are therefore the North Site with Morning and the North Site with Afternoon, or the South Site with Morning and the South Site with Afternoon.', zero, si);
+  row(false, 'There is no flat shelf, while the two equilibria lie on the edge rather than at an interior joint flat spot.', G(-2, -2, 9, 5, 0, 4, 2, 2), au);   // real, false: A's second row, B tied
+  // Pure equilibria by hand: edge 2, zero 4, coord 2 (3 in all), one 1, three 3 (inside a continuum).
+  for (const [g, pure, all] of [[edge, 2, Infinity], [zero, 4, Infinity], [coord, 2, 3], [one, 1, 1], [three, 3, Infinity]] as const)
+    for (const [k, w] of [[2, 'two'], [3, 'three'], [4, 'four']] as const) for (const tail of ['are easy to find', 'sit at corners', 'follow at once']) {
+      row(k === pure, `The ${w} pure equilibria ${tail}.`, g, si); row(k === pure, `So the ${w} pure-strategy Nash equilibria ${tail}.`, g, si);
+      if (k >= all || all === Infinity) row(k === all, `The ${w} equilibria ${tail}.`, g, si);
+    }
+  row(true, 'There are two pure equilibria. The two equilibria lie at corners.', edge, au);
+  for (const t of ['Once A automates, the two equilibria reported here, one with Inspect and one with Skip, pay B the same.', 'The two equilibria shown above sit at corners.', 'The two pure equilibria are the ends of a continuum: A automates and B may mix at will.']) row(true, t, edge, au);
+  for (const t of ['A mixed equilibrium lies between the two pure equilibria.', 'The two pure equilibria and the mixed equilibrium make three in all.', 'Besides the two pure equilibria, there is a mixed one.']) row(true, t, coord, si);
+  row(true, 'The two equilibria in pure strategies are strict, and the two pure equilibria at the corners stay.', three, si);   // a place or a condition picks some of them out
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

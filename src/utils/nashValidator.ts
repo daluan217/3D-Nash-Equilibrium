@@ -4298,9 +4298,13 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       claimCount++;
     }
     // A kind or a place ("two pure equilibria", "two equilibria in pure strategies", "one equilibrium at X") counts only some of them.
-    for (const c of text.matchAll(/\b(?:(?:there\s+(?:is|are)|(?:the|this)\s+game\s+(?:therefore\s+|thus\s+)?has)\s+(?:exactly\s+|only\s+|just\s+)?(one|two|three|four)\s+(?:nash\s+)?equilibri(?:um|a)\b(?=\s*[:.;]|\s*,(?!\s*(?:and|plus|with)\b)|\s*$)|the\s+(two|three|four)\s+(?:nash\s+)?equilibria\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b)(?![^.]*\b(?:another|second|other\s+equilibri\w+|plus|besides|also|both\s+pure\b[^.]*\bmixed)\b)/gi)) {
+    for (const c of text.matchAll(/\b(?:(?:there\s+(?:is|are)|(?:the|this)\s+game\s+(?:therefore\s+|thus\s+)?has)\s+(?:exactly\s+|only\s+|just\s+)?(one|two|three|four)\s+(?:nash\s+)?equilibri(?:um|a)\b(?=\s*[:.;]|\s*,(?!\s*(?:and|plus|with)\b)|\s*$)|(?<!\b(?:not|than)\s+)the\s+(two|three|four)\s+(pure(?:-strategy)?\s+)?(?:nash\s+)?equilibria\b(?!\s+(?:in|at|on|with|where|that|which|whose|of|from|under|(?:just\s+|already\s+)?(?:reported|listed|shown|named|found|given|described|mentioned)|above|below|here)\b))(?![^.]*\b(?:another|second|other\s+equilibri\w+|plus|besides|also|both\s+pure\b[^.]*\bmixed)\b)/gi)) {
       const w = (c[1] ?? c[2]).toLowerCase(), k = ['one', 'two', 'three', 'four'].indexOf(w) + 1; claimCount++;
-      if (k !== truthCount && (c[1] || cont) && !contrast) issues.push(`prose counts ${w} equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(truthCount)}`);
+      // K3, K4 (real records): "making the two equilibria X and Y", "The two pure equilibria are …": pure ones are always countable. After "two
+      // pure equilibria", a later "the two equilibria lie at corners" means those.
+      const read = c[1] || c[3] || ((cont || k > truthCount) && (/^\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b/i.test(text.slice(c.index + c[0].length)) || !/\bpure\b/i.test(text)));
+      const has = c[3] ? ne.filter((e) => e.type === 'pure').length : truthCount;
+      if (k !== has && read && (c[3] || !contrast)) issues.push(`prose counts ${w} ${c[3] ? 'pure ' : ''}equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(has)}`);
     }
   }
 
