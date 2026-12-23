@@ -3282,6 +3282,25 @@ const matchJointPayoff = (p: string, g: GamePayoffs) => {
  *  X", "Does A prefer X? No.") becomes P with its one verb negated, for the direct-negation judges; "…? Yes." and a negative
  *  question ("Isn't X better?") become P. An opaque frame ("One might think that P", a bare "Suppose P.") and any other
  *  question assert nothing and are cut, as is a denial no single verb carries; "not (P and Q)" is judged here. */
+// R9 (8 real records): players who share a label ("North route" for both) lost every sentence written in it, though its owner is often
+// named: "A prefers the South route to the North route", "against B's South route", "is better for A". Those become Row/Col names, always read.
+// A sentence with a figure or a mix is left alone unless every label in it gets an owner: the judges of figures bind one to the nearest label.
+const pats = (ls: (string | undefined)[]) => ls.filter((x): x is string => !!x?.trim()).map(labelPattern).join('|') || '(?!)';
+const sharedLabels = (labels: OptionLabels | null | undefined) => [labels?.row1, labels?.row2].filter((l) => l?.trim() && [labels?.col1, labels?.col2].some((k) => k?.trim().toLowerCase() === l.trim().toLowerCase()));
+const ownLabels = (text: string, labels: OptionLabels | null | undefined): string => !sharedLabels(labels).length ? text : text.split(/((?<=[.!?;])\s+)/).map((sen) => {
+  let out = sen;
+  for (const [p, one, two, gen] of [['A', labels?.row1, labels?.row2, 'Row'], ['B', labels?.col1, labels?.col2, 'Col']] as const) {
+    if (!one?.trim() || !two?.trim() || one.trim().toLowerCase() === two.trim().toLowerCase()) continue;
+    const lab = String.raw`(?:(?:the|an?)\s+)?(?:${labelPattern(one)}|${labelPattern(two)})\b`, nm = (t: string) => `${gen} ${new RegExp(`^(?:(?:the|an?)\\s+)?(?:${labelPattern(one)})$`, 'i').test(t.trim()) ? 1 : 2}`;
+    const own = String.raw`(?<![\w'’-])${p}(?:\s+(?:likewise|also|similarly|always|still|instead|then|strictly))?\s+(?:prefers?|favou?rs?|chooses?|uses?|plays?|picks?|takes?|selects?|does\s+(?:better|best|worse|worst)\s+with)\s+`;
+    const re = new RegExp(String.raw`(${own})(${lab})|(?<![\w'’-])${p}['’]s\s+(${lab})|(${lab})(?=\s+(?:is|does)\s+(?:(?:likewise|also|strictly|always)\s+)?(?:better|best|worse|worst)\s+for\s+${p}\b)`, 'gi');
+    out = out.replace(re, (_, v: string | undefined, x: string | undefined, poss: string | undefined, subj: string | undefined) => (v ?? '') + nm((x ?? poss ?? subj)!))
+      // "A plays X a third as often as Y": Y is A's too.
+      .replace(new RegExp(String.raw`(\b${gen} [12]\s[^,;:.]{0,40}?\b(?:often|frequently)\s+(?:as|than)\s+)(${lab})`, 'gi'), (_, v: string, x: string) => v + nm(x));
+  }
+  // Nor under "once / unless / as long as B plays X with probability V": the mix judge takes that supposed mix for a stated one.
+  return /(?<!\b(?:Row|Col)\s)\d|\b(?:probabilit|mix|odds|random|percent|half|third|quarter|fifth|time|split|often|frequently)/i.test(out) && (/\b(?:once|after|unless|until|provided|as\s+(?:soon|long)\s+as)\b/i.test(out) || new RegExp(String.raw`\b(?:${pats([labels?.row1, labels?.row2, labels?.col1, labels?.col2])})\b`, 'i').test(out)) ? sen : out;
+}).join('');
 function sentential(text: string, labels: OptionLabels | null | undefined, g: GamePayoffs): { text: string; issues: string[]; claims: number } {
   // Tuple positions name the players even when labels collide; protect label punctuation before aside parsing.
   for (const [r, row] of [[1, labels?.row1], [2, labels?.row2]] as const) for (const [c, col] of [[1, labels?.col1], [2, labels?.col2]] as const) {
@@ -3395,8 +3414,10 @@ function sentential(text: string, labels: OptionLabels | null | undefined, g: Ga
     if (!p || DENIED.test(p)) return c; // a second denial inside would recurse
     if (refuted(p)) { claims++; return ''; }
     // "does not get 5" with no single cell named may mean "not everywhere"; "never" and a named cell are judged.
-    const cell = ([[labels?.row1, labels?.row2], [labels?.col1, labels?.col2]] as const).every((own) => own.some((l) => !!l?.trim() && new RegExp(labelPattern(l), 'i').test(c)));
-    if ((cell || /\bnever\b|\bdominant\b/i.test(c)) && validateProseDirectionsDetailed(`${p}.`, labels, g).claims > 0) {
+    // A label both players have names a cell only with its owner ("A's X against B's Y"); without one, the figure judge reads any cell.
+    const oc = ownLabels(c, labels), bare = new RegExp(pats(sharedLabels(labels)), 'i').test(oc);
+    const cell = !bare && ([[labels?.row1, labels?.row2, 'Row'], [labels?.col1, labels?.col2, 'Col']] as const).every(([x, y, gen]) => new RegExp(`${pats([x, y])}|\\b${gen} [12]\\b`, 'i').test(oc));
+    if ((cell || (bare ? /\bdominant\b/i : /\bnever\b|\bdominant\b/i).test(c)) && validateProseDirectionsDetailed(`${p}.`, labels, g).claims > 0) {
       claims++;
       issues.push(`prose denies "${p}", but it holds`);
       return '';
@@ -3545,20 +3566,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   const NLAB = [labels?.row1, labels?.row2, labels?.col1, labels?.col2].filter((x): x is string => !!x?.trim()).map(labelPattern).join('|') || '(?!)';
   // R2 (real record): "the Standard Contract does better with Review" has an OPTION as subject and the other player's option as object: it
   // does better against it. Only a player chooses ("B does better with Review"); "B facing X does better with Y" keeps B as the subject.
-  const pats = (ls: (string | undefined)[]) => ls.filter((x): x is string => !!x?.trim()).map(labelPattern).join('|') || '(?!)';
   const [RL, CL] = [pats([labels?.row1, labels?.row2]), pats([labels?.col1, labels?.col2])];
-  // R9 (8 real records): players who share a label ("North route" for both) lost every sentence written in it, though its owner is often
-  // named: "A prefers the South route to the North route", "against B's South route", "is better for A". Those become Row/Col names, always read.
-  // A sentence with a figure or a mix is left alone: the judges of figures bind one to the nearest label, and there not every label has an owner.
-  if ([labels?.row1, labels?.row2].some((l) => l?.trim() && [labels?.col1, labels?.col2].some((k) => k?.trim().toLowerCase() === l.trim().toLowerCase())))
-    for (const [p, one, two, gen] of [['A', labels?.row1, labels?.row2, 'Row'], ['B', labels?.col1, labels?.col2, 'Col']] as const) {
-      if (!one?.trim() || !two?.trim() || one.trim().toLowerCase() === two.trim().toLowerCase()) continue;
-      const lab = String.raw`(?:(?:the|an?)\s+)?(?:${labelPattern(one)}|${labelPattern(two)})\b`, nm = (t: string) => `${gen} ${new RegExp(`^(?:(?:the|an?)\\s+)?(?:${labelPattern(one)})$`, 'i').test(t.trim()) ? 1 : 2}`;
-      const own = String.raw`(?<![\w'’-])${p}(?:\s+(?:likewise|also|similarly|always|still|instead|then|strictly))?\s+(?:prefers?|favou?rs?|chooses?|uses?|plays?|picks?|takes?|selects?|does\s+(?:better|best|worse|worst)\s+with)\s+`;
-      const re = new RegExp(String.raw`(${own})(${lab})|(?<![\w'’-])${p}['’]s\s+(${lab})|(${lab})(?=\s+(?:is|does)\s+(?:(?:likewise|also|strictly|always)\s+)?(?:better|best|worse|worst)\s+for\s+${p}\b)`, 'gi');
-      text = text.split(/((?<=[.!?;])\s+)/).map((sen) => (/(?<!\b(?:Row|Col)\s)\d|\b(?:probabilit|mix|odds|random|percent|half|time|split)/i.test(sen) ? sen : sen.replace(re,
-        (_, v: string | undefined, x: string | undefined, poss: string | undefined, subj: string | undefined) => (v ?? '') + nm((x ?? poss ?? subj)!)))).join('');
-    }
+  text = ownLabels(text, labels);
   // R8 (real record): "Launch now option is better" is "Launch now is better"; the noun hid the claim.
   text = text.replace(new RegExp(String.raw`\b(${RL}|${CL})\s+(?:option|choice|strategy|action|move)\s+(?=(?:(?:also|still|always|clearly|likewise)\s+)?(?:is|does|pays|gives|earns|yields|beats|performs|fares|works)\b)`, 'gi'), '$1 ');
   if (![labels?.row1, labels?.row2].some((l) => l && [labels?.col1, labels?.col2].some((k) => k?.trim().toLowerCase() === l.trim().toLowerCase())))

@@ -1539,6 +1539,37 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── K7: with the same labels on both sides, a sentence whose every label has an owner is read, figures and all ──
+// The first two rows are the renderer's own sentences on shipped bank labels with one false edit; both passed. True rows were flagged or must stay.
+{
+  const nm = (one: string, two: string) => ({ name: 'X', row1: one, row2: two, col1: one, col2: two, description: '' });
+  const row = (truth: boolean, s: string, L: ReturnType<typeof nm>, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`K7 ${truth ? 'true' : 'false'} sentence in shared labels`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const V = nm('Sheltered Valley', 'Exposed Ridge'), gv = { a11: 4, a12: 6, a21: -8, a22: 8, b11: -6, b12: -8, b21: 1, b22: -8 } as GamePayoffs;
+  row(false, "Each player has a strict best reply: against B's Sheltered Valley, A prefers Sheltered Valley (4 rather than -8); against B's Exposed Ridge, A prefers Exposed Ridge (6 rather than 8).", V, gv);
+  row(false, "Each player has a strict best reply: against B's Sheltered Valley, A prefers Sheltered Valley (4 rather than -8); against B's Exposed Ridge, A prefers Exposed Ridge (9 rather than 6).", V, gv);
+  row(true, "Each player has a strict best reply: against B's Sheltered Valley, A prefers Sheltered Valley (4 rather than -8); against B's Exposed Ridge, A prefers Exposed Ridge (8 rather than 6).", V, gv);
+  row(false, "Against B's Exposed Ridge, A prefers Sheltered Valley (6 rather than 8).", V, gv);
+  // By hand: A 1 > 0 against North, 3 > 0 against South; B 3 > 0 against A's North, 2 > 0 against A's South; x = 0.4, y = 0.75.
+  const N = nm('North Route', 'South Route'), g = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 } as GamePayoffs;
+  for (const [t, s] of [
+    [true, "Against A's South Route, B prefers the North Route (2 rather than 0)."], [false, "Against A's South Route, B prefers the North Route (3 rather than 0)."],
+    [true, 'A plays the North Route with probability 0.4 and B plays the North Route with probability 0.75.'], [false, 'A plays the North Route with probability 0.75 and B plays the North Route with probability 0.4.'],
+    [true, 'B plays the South Route a third as often as the North Route.'], [false, 'B plays the South Route half as often as the North Route.'],
+    [true, 'A plays the North Route two-thirds as often as the South Route.'], [false, 'A plays the North Route three times as often as the South Route.'],
+    [true, 'A plays the South Route more often than the North Route.'], [false, 'B plays the South Route more often than the North Route.'],
+    [true, 'B plays the North Route more often than A plays the North Route.'], [true, 'A uses the South Route more often than B does.'],
+    [true, 'The North Route does not pay A only 1 against the South Route.'], [true, 'The South Route never pays A 1 against the South Route.'],
+    [true, "A's South Route does not pay A 1 against B's South Route."], [false, "A's North Route does not pay A 1 against B's North Route."],
+    [true, "A's South Route pays 3 against B's South Route and 0 against B's North Route."], [false, "A's South Route pays 0 against B's South Route."],
+    [true, 'A prefers the North Route once B plays the North Route with probability above 0.75.'], [true, 'A prefers the South Route as long as B plays the South Route more than 25% of the time.'],
+  ] as const) row(t, s, N, g);
+  // Real records, true: not every label has an owner, so they stay unread.
+  row(true, 'For each leader, the main route is better regardless of the other’s choice: for A it pays 8 rather than -8 against B’s main route and -5 rather than -7 against B’s detour, while for B it pays 8 rather than -5 against A’s main route and -1 rather than -4 against A’s detour.', nm('Main route', 'Detour'), { a11: 8, a12: -5, a21: -8, a22: -7, b11: 8, b12: -5, b21: -1, b22: -4 });
+  row(true, 'There are no pure equilibria: if B launches early, A prefers launching late, earning 6 rather than 3, while if B launches late, A prefers launching early, earning 8 rather than 6; B similarly prefers launching early against A’s early launch, earning 7 rather than -3, but launching late against A’s late launch, earning 9 rather than -2.', nm('Launch Early', 'Launch Late'), { a11: 3, a12: 8, a21: 6, a22: 6, b11: 7, b12: -3, b21: -2, b22: 9 });
+  // Only one label shared: the other still names its player.
+  row(false, 'Quick Exit does not pay A 1 against the Late Shift.', { name: 'X', row1: 'Quick Exit', row2: 'South Route', col1: 'Late Shift', col2: 'South Route', description: '' }, g);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
