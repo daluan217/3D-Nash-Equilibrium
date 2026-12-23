@@ -3092,7 +3092,7 @@ const RATES = new RegExp(String.raw`\b(?<not>(?:does|do)(?:\s+not|n['’]t)\s+)?
 // H2: a count of rounds ("one out of four times", "in one of every four rounds", "once every four rounds", "a one-in-four chance") and a
 // share of them ("in 25% of rounds", "1/4 of the time") become "V% of the time"; "one of two routes", "wins one out of four audits" do not.
 const TMS = '(?:times?|rounds?|games?|plays|turns?|periods?|encounters?|trials?|matches|occasions?)', CNT = '(?:\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten)';
-const COUNT = new RegExp(String.raw`(?<!(?:[-–/.]|\bto|\band|\bor)\s*)(?<!\d)(?<in>\b(?:in|on)\s+)?\b(?:(?<tw>once|twice)|(?<a>${CNT})(?<t1>\s+${TMS})?)[-\s]+(?:(?:in|out[-\s]of|of)(?:[-\s]+(?:every|each))?|(?<per>every|each))[-\s]+(?<b>${CNT})\b(?:(?<t2>\s+(?:of\s+the\s+time|${TMS})\b)|(?<ch>\s+(?=${MASS}\b)))?`, 'gi');
+const COUNT = new RegExp(String.raw`(?<!\.)(?<!(?:[-–/]|\bto|\band|\bor)\s*)(?<!\d)(?<in>\b(?:in|on)\s+)?\b(?:(?<tw>once|twice)|(?<a>${CNT})(?<t1>\s+${TMS})?)[-\s]+(?:(?:in|out[-\s]of|of)(?:[-\s]+(?:every|each))?|(?<per>every|each))[-\s]+(?<b>${CNT})\b(?:(?<t2>\s+(?:of\s+the\s+time|${TMS})\b)|(?<ch>\s+(?=${MASS}\b)))?`, 'gi');
 const SHARE = new RegExp(String.raw`(?:\b(?:in|on|for)\s+)?(?<f>${MASS_FIG})\s+of\s+(?:(?:the|all|its|their)\s+){0,2}${TMS}\b`, 'gi'), ORD: Record<string, number> = { other: 2, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
 const PCT = (v: number) => `${Number((100 * v).toFixed(2))}%`, QUAL = new RegExp(String.raw`^\s+(?:(?:${Q_GT}|${Q_GE}|${Q_LT}|${Q_LE}|${Q_HD}|exactly|precisely|just|only|merely)\s+){0,2}$`, 'i');
 const canonMix = (text: string, sets: Parameters<typeof findLabels>[1]): string => {

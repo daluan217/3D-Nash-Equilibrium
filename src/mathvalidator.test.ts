@@ -1586,6 +1586,15 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The operator gets 8 rather than 2 with the North Route, and 3 rather than -1 with the South Route.');   // the label is the opponent's option there
 }
 
+// ── S3: a count that opens a sentence states a mix; the full stop before it is no decimal point ──
+// y* = 3/4 by hand (A: q = 3(1 - q)), so B plays Advance three times out of four.
+{
+  const N = { row1: 'Cooperate', row2: 'Defect', col1: 'Advance', col2: 'Retreat' }, g = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 } as GamePayoffs;
+  for (const h of ['', 'It is a mixed game. ', 'The game has no pure equilibrium. ']) for (const [f, truth] of [['One out of four times', false], ['Three out of four times', true], ['One time out of four', false], ['Three times out of four', true]] as const) {
+    const s = `${h}${f}, B plays Advance.`, i = validateProseDirections(s, N, g); check(`S3 ${truth ? 'true' : 'false'} count at a sentence start`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`);
+  }
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
