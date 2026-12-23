@@ -5038,7 +5038,15 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           const at = (n: string, w: string) => cols.some((c) => close(val(n), payoff(p, y.option, c)) && close(val(w), payoff(p, (3 - y.option) as 1 | 2, c)));
           return [at(m[2], m[1]), at(m[1], m[2])];   // the label owns the second figure / the first
         });
-        if (fit.length > 1) claimCount++;
+        // K2H: a pair is false on its own when no reading holds: neither figure is the labelled option's beside one this player can be paid, nor
+        // are both the opponent's against it ("pays B 6 rather than 0 with Early"). Its column is not used: a frame may belong to the next pair.
+        for (const { m, y, e } of pr) {
+          const n = val(m[1]), w = val(m[2]), own = (v: number) => [1, 2].some((c) => close(v, payoff(p, y.option, c as 1 | 2)));
+          const theirs = (v: number) => [1, 2].some((o) => close(v, payoff(p === 'A' ? 'B' : 'A', o as 1 | 2, y.option)));
+          if (!(own(w) && canPay(p, n)) && !(own(n) && canPay(p, w)) && !(theirs(n) && theirs(w)))
+            issues.push(`prose contrasts ${m[1]} with ${m[2]} at ${p}'s option ${y.option}, but no cells pay that: "${sentence.slice(m.index, e)}"`);
+        }
+        if (pr.length) claimCount++;
         if (fit.length > 1 && fit.every(([a, b]) => a || b) && ![0, 1].some((o) => fit.every((f) => f[o])))
           issues.push(`prose gives a contrast to the wrong option: "${pr.map((x) => sentence.slice(x.m.index, x.e)).join('" and "')}"`);
       }

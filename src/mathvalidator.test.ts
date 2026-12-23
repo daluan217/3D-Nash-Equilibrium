@@ -1570,6 +1570,22 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'Quick Exit does not pay A 1 against the Late Shift.', { name: 'X', row1: 'Quick Exit', row2: 'South Route', col1: 'Late Shift', col2: 'South Route', description: '' }, g);
 }
 
+// ── K2H: a contrast that fits its label under no reading is false, also when every pair of the sentence is ──
+// Director's sentence, false. Cells by hand: A North -4 / 8, South 2 / 2; B North 8 / 2, South -1 / 3. Nobody is ever paid 9 or 7.
+{
+  const N = { row1: 'North Route', row2: 'South Route', col1: 'Early Slot', col2: 'Late Slot' }, g = { a11: -4, a12: 8, a21: 2, a22: 2, b11: 8, b12: 2, b21: -1, b22: 3 } as GamePayoffs;
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, N, g); check(`K2H ${truth ? 'true' : 'false'} contrast`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'It gives the carrier 9 rather than -4 for the North Route with Early and 7 rather than 2 for the South Route with Late.');
+  row(false, 'It gives the carrier 9 rather than -4 for the North Route.');
+  row(false, 'It gives the carrier 2 rather than -4 for the North Route with Early and 7 rather than 5 for the South Route with Late.');
+  row(false, 'It gives the operator 6 rather than 5 for the Late Slot against North.');
+  row(true, 'It gives the carrier 2 rather than -4 for the North Route with Early.');
+  row(true, 'Against Early, the carrier gets 2 rather than -4 for the North Route, and against Late, 8 rather than 2 for the South Route.');   // each frame stands before its pair
+  row(true, 'The operator gets 8 rather than 2 for the Late Slot against North.');
+  row(true, 'Facing Early, the carrier gets 2 rather than -4 for the South Route.'); row(true, 'The operator gets -1 rather than 3 for the Late Slot against South.');   // the label owns the first figure; the second column
+  row(true, 'The operator gets 8 rather than 2 with the North Route, and 3 rather than -1 with the South Route.');   // the label is the opponent's option there
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
