@@ -143,11 +143,11 @@ function checkProse(
   const out: Mismatch[] = [];
   if (!prose) return out;
 
-  // Generous: any payoff printed in the matrix, or any equilibrium payoff.
-  const allowedPayoffs = [
-    g.a11, g.a12, g.a21, g.a22, g.b11, g.b12, g.b21, g.b22,
-    ...truth.flatMap((t) => [t.eA, t.eB]),
-  ];
+  // Generous: any payoff the matrix prints for that player (S5: not the other's), or any equilibrium payoff of theirs.
+  const allowedPayoffs = {
+    A: [g.a11, g.a12, g.a21, g.a22, ...truth.map((t) => t.eA)],
+    B: [g.b11, g.b12, g.b21, g.b22, ...truth.map((t) => t.eB)],
+  };
   // Absolute floor plus a relative term so large payoffs aren't held to an
   // unreasonably tight match when the model rounds them for readability.
   // An approx operator (≈ ≃ ~ — observed live: "x≈0.909") announces a rounded
@@ -160,8 +160,7 @@ function checkProse(
 
   // R1: a true expected payoff at an inner point of a continuum is no cell and no corner's payoff ("At a representative point of it … E[B] = 1.5").
   // E is linear along each edge of a component, so its corners bound every value on it.
-  const spans = continuumComps.flatMap((r) => [EA, EB].map((F) => [r.x0, r.x1].flatMap((x) => [r.y0, r.y1].map((y) => F(x, y, g)))));
-  const onContinuum = (v: number) => spans.some((e) => v >= Math.min(...e) && v <= Math.max(...e));
+  const onContinuum = (p: 'A' | 'B', v: number) => continuumComps.map((r) => [r.x0, r.x1].flatMap((x) => [r.y0, r.y1].map((y) => (p === 'A' ? EA : EB)(x, y, g)))).some((e) => v >= Math.min(...e) && v <= Math.max(...e));
 
   // E[A]/E[B] forms are matched too — `\b([AB])=` can never see them (the `]`
   // blocks the word boundary), so those citations went unvalidated. Their
@@ -170,14 +169,14 @@ function checkProse(
   // value citations appeared across a 54-call QA sweep, so the false-positive
   // exposure is nil in practice.
   for (const m of prose.matchAll(/(?:\bE\[([AB])\]|\b([AB]))\s*([=≈≃~])\s*(-?\d+(?:\.\d+)?)/g)) {
-    const value = Number(m[4]);
-    if (!Number.isFinite(value) || near(value, allowedPayoffs, m[3] !== '=') || onContinuum(value)) continue;
+    const value = Number(m[4]), p = (m[1] ?? m[2]) as 'A' | 'B';
+    if (!Number.isFinite(value) || near(value, allowedPayoffs[p], m[3] !== '=') || onContinuum(p, value)) continue;
     const who = m[1] ? `E[${m[1]}]` : m[2];
     out.push({
       kind: 'prose-bad-payoff',
       claimed: null,
       expected: null,
-      detail: `prose cites ${who}=${m[4]}, which is not a payoff anywhere in this game`,
+      detail: `prose cites ${who}=${m[4]}, which is no payoff of ${p} in this game`,
     });
   }
 

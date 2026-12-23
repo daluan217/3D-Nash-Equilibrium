@@ -1613,6 +1613,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'A plays Defect once B plays Advance with probability 0.9.'); row(false, 'A plays Cooperate unless B plays Advance with probability above 0.75.');   // play, not preference: still held to the equilibrium
 }
 
+// ── S5: "E[A] = N" is held to what A can be paid, not to B's payoffs ──
+// By hand: Row 1 dominates, then Col 2: A gets 1, B gets 1. A is paid 1 or 0 anywhere, B 0, 1 or 2.
+{
+  const g = { a11: 1, a12: 1, a21: 0, a22: 0, b11: 0, b12: 1, b21: 0, b22: 2 } as GamePayoffs, seg = { a11: 0, a12: 2, a21: 2, a22: 0, b11: 5, b12: 3, b21: 4, b22: 4 } as GamePayoffs;
+  const row = (truth: boolean, s: string, G = g, c: unknown[] = [{ type: 'pure', x: 1, y: 0 }]) => { const i = validateReport({ claimedEquilibria: c, prose: s } as never, G).mismatches; check(`S5 ${truth ? 'true' : 'false'} expected payoff`, (i.length === 0) === truth, `${s} :: ${JSON.stringify(i)}`); };
+  for (const op of ['=', '≈']) { row(false, `The expected payoffs are E[A] ${op} 2 and E[B] ${op} 1.`); row(true, `The expected payoffs are E[A] ${op} 1 and E[B] ${op} 1.`); }
+  row(true, 'If A switched, E[A] = 0 and E[B] = 2.'); row(false, 'There A=2.'); row(true, 'There B=2.');
+  // x = 0 with y in [1/2, 1] is a continuum: E[A] = 2y runs from 1 to 2 and E[B] is 4; the lone (1, 1) is none (A gains by leaving).
+  const c = [{ type: 'continuum', x: 0, y: 0.75 }];
+  row(true, 'At a representative point E[A] = 1.5 and E[B] = 4.', seg, c); row(false, 'At a representative point E[A] = 4 and E[B] = 4.', seg, c); row(false, 'At a representative point E[A] = 1.5 and E[B] = 1.5.', seg, c);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
