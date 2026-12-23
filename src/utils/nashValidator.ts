@@ -4306,6 +4306,10 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const has = c[3] ? ne.filter((e) => e.type === 'pure').length : truthCount;
       if (k !== has && read && (c[3] || !contrast)) issues.push(`prose counts ${w} ${c[3] ? 'pure ' : ''}equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(has)}`);
     }
+    // K6 (2 real records): "the two pure equilibria are the interior joint flat spot": that is one point, so never several equilibria.
+    for (const c of text.matchAll(/\b(?:both|two|three|four)\s+(?:pure(?:-strategy)?\s+)?(?:nash\s+)?equilibria\s+(?:are|form|mark|(?:lie|sit|meet)\s+(?:at|on))\s+(?:the|an)\s+(?:interior\s+(?:joint\s+)?|joint\s+(?:interior\s+)?)flat\s+spot\b(?!['’]s)/gi)) {
+      claimCount++; issues.push(`prose puts several equilibria at one point: "${c[0]}"`);
+    }
   }
 
   // Deviation phrasing is read by the dedicated check below; the anchored

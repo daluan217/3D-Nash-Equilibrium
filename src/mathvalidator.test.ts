@@ -1524,6 +1524,21 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('K5 reach: dominance for both', both > 50, String(both));
 }
 
+// ── K6: several equilibria are never "the interior joint flat spot", which is one point ──
+// Real records (the first two rows), false: two pure equilibria at corners, one mixed equilibrium at the flat spot.
+{
+  const N = { name: 'X', row1: 'Bold Launch', row2: 'Careful Launch', col1: 'Bold Review', col2: 'Careful Review', description: '' };
+  const g1 = { a11: -9, a12: -5, a21: -7, a22: -7, b11: -2, b12: -1, b21: -2, b22: -3 } as GamePayoffs, g2 = { a11: 4, a12: -6, a21: 1, a22: 3, b11: 5, b12: -5, b21: -9, b22: 4 } as GamePayoffs;
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, N, g); check(`K6 ${truth ? 'true' : 'false'} place of the flat spot`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'Geometrically, the strategic interaction warps A’s payoff surface, and the two equilibria are the interior joint flat spot where each player’s mixture holds the other player level.', g1);
+  row(false, 'Geometrically, strategic interaction warps A’s payoff surface, and the two pure equilibria are the interior joint flat spot where both surfaces are level.', g2);
+  for (const g of [g1, g2]) {
+    row(false, 'Both pure equilibria lie at the interior joint flat spot.', g); row(false, 'All three equilibria sit at an interior flat spot.', g); row(false, 'The two pure equilibria form the joint interior flat spot.', g);
+    row(true, 'The two pure equilibria are at corners, and the mixed equilibrium is the interior joint flat spot where both surfaces are level.', g);
+    row(true, 'Both pure equilibria lie at corners rather than at the interior joint flat spot.', g); row(true, 'The two pure equilibria are not the interior joint flat spot.', g); row(true, 'Both pure equilibria are the interior joint flat spot’s neighbours.', g);
+  }
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
