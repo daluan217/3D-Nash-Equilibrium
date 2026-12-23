@@ -672,6 +672,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('R11 reach: claims true of both', both > 200, String(both));
 }
 
+// ── R12: "indifferent between X and Y whether B chooses P or Q" ties X and Y in both columns (H1 rewrote that "or" to "and") ──
+{
+  const N = { name: 'X', row1: 'Premium', row2: 'Budget', col1: 'Online', col2: 'Retail', description: '' };
+  const rnd = seededRandom(2212), v = () => Math.floor(rnd() * 3) - 1; let ties = 0;
+  for (let i = 0; i < 300; i++) {
+    const g = (i ? { a11: v(), a12: v(), a21: v(), a22: v(), b11: v(), b12: v(), b21: v(), b22: v() } : { a11: 5, a12: 3, a21: 5, a22: 1, b11: 2, b12: 4, b21: 6, b22: 1 }) as GamePayoffs, t = g.a11 === g.a21 && g.a12 === g.a22;
+    if (t) ties++;
+    for (const s of ['A is indifferent between Premium and Budget whether B chooses Online or Retail.', 'A is indifferent between Premium and Budget no matter whether B plays Online or Retail.', 'A never cares whether it plays Premium or Budget.']) {
+      const bad = validateProseDirections(s, N, g); check(`R12 ${t ? 'true' : 'false'} tie against both options`, (bad.length === 0) === t, `${s} ${JSON.stringify(g)} :: ${bad.join(' | ')}`);
+    }
+  }
+  check('R12 reach: games tied in both columns', ties > 10, String(ties));
+}
+
 // ── H2: a count or a share of the rounds is a stated mix ("one out of four times", "in one of every four rounds") ──
 // By hand: MIX has x* = 0.4 (Cooperate) and y* = 0.75 (Advance); A is level at y = 0.75 and prefers Cooperate above it.
 {

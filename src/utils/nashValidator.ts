@@ -3155,7 +3155,7 @@ const MATTERS = new RegExp(String.raw`\bit\s+(?:(?<q>always|never)\s+|(?<n>does(
 const canonTie = (text: string): string => [CARES, MATTERS].reduce((t, re) => t.replace(re, (...a) => {
   const G = a[a.length - 1] as Record<string, string | undefined>, no = !!G.no !== !!G.n, q = G.q?.toLowerCase();   // the plain sense is "not indifferent"
   return `${G.p ? `${G.p} ` : ''}is ${q ? ((q === 'never') !== no ? 'always ' : 'never ') : no ? '' : 'not '}indifferent${G.w || G.o ? ' between its two options' : G.v !== undefined ? ' between ' : ''}`;
-}), text).replace(/(\bindifferent between (?:the )?[^,;:.!?]{1,60}?) or (?=[^,;:.!?]{1,60}\s*(?:[,;:.!?]|$))/g, '$1 and ');
+}), text).replace(/(\bindifferent between (?:the )?(?:(?!\b(?:whether|if|when|against|versus|facing|under)\b)[^,;:.!?]){1,60}?) or (?=[^,;:.!?]{1,60}\s*(?:[,;:.!?]|$))/g, '$1 and ');   // R12: the pair's own \"or\", not a frame's (\"whether B chooses P or Q\")
 /** Test seam: the stated-mix reader, for its reach probe and its unit checks. */
 export const __frameMixForTest = (t: string, h: { index: number; length: number }) => frameMix(t, h);
 
