@@ -1625,6 +1625,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'At a representative point E[A] = 1.5 and E[B] = 4.', seg, c); row(false, 'At a representative point E[A] = 4 and E[B] = 4.', seg, c); row(false, 'At a representative point E[A] = 1.5 and E[B] = 1.5.', seg, c);
 }
 
+// ── S6: a strict bound is known to the three decimals the app prints ──
+// Thresholds by hand. B prefers Advance: 13x > 2(1 - x), x > 2/15 = 0.1333…; then 17(1 - x) > 4x, x < 17/21 = 0.8095…
+{
+  const N = { row1: 'Cooperate', row2: 'Defect', col1: 'Advance', col2: 'Retreat' }, lo = { a11: 2, a12: -9, a21: 1, a22: 9, b11: 9, b12: -4, b21: 2, b22: 4 } as GamePayoffs, hi = { a11: 8, a12: 0, a21: 6, a22: 0, b11: -9, b12: -5, b21: 8, b22: -9 } as GamePayoffs;
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, N, g); check(`S6 ${truth ? 'true' : 'false'} strict bound`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const w of ['when', 'if']) {
+    row(true, `B prefers Advance ${w} A plays Cooperate with probability above 0.133.`, lo); row(false, `B prefers Advance ${w} A plays Cooperate with probability above 0.13.`, lo); row(false, `B prefers Retreat ${w} A plays Cooperate with probability above 0.133.`, lo);
+    row(true, `B prefers Advance ${w} A plays Cooperate with probability below 0.81.`, hi); row(false, `B prefers Advance ${w} A plays Cooperate with probability below 0.811.`, hi); row(false, `B prefers Retreat ${w} A plays Cooperate with probability below 0.81.`, hi);
+  }
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
