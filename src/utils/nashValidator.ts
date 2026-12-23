@@ -3871,7 +3871,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       let lab = allHitsW.find((h) => h.index >= end && h.index <= end + 24 && /^\s*(?:probability\s+)?(?:on|to|for|at|toward|towards)?\s*(?:the\s+|an?\s+)?$/i.test(text.slice(end, h.index)))
         // Backward binding must NOT cross a comma ("(one-third Strict inspection, two-thirds Lenient inspection)":
         // round C19 draw 55, the campaign's only correct-withheld). A bound or range may carry a modifier.
-        ?? allHitsW.filter((h) => h.index + h.length <= at0 && h.index + h.length >= at0 - 40 && /^\s*(?:\([^)]*\)\s*)?(?:with|at|about|roughly|around)?\s*(?:probability\s+|weight\s+|frequency\s+)?(?:of\s+)?(?:(?:only|just|exactly|precisely|merely|fully|slightly|well|somewhere|anywhere|a\s+(?:bit|little))\s+)*$/i.test(text.slice(h.index + h.length, at0))).pop();
+        ?? allHitsW.filter((h) => h.index + h.length <= at0 && h.index + h.length >= at0 - 40 && /^\s*(?:\([^)]*\)\s*)?(?:(?:each|both)\s+)?(?:with|at|about|roughly|around)?\s*(?:probability\s+|weight\s+|frequency\s+)?(?:of\s+)?(?:(?:only|just|exactly|precisely|merely|fully|slightly|well|somewhere|anywhere|a\s+(?:bit|little))\s+)*$/i.test(text.slice(h.index + h.length, at0))).pop();
       if (!lab) continue;
       // S23: "B avoids X 25% of the time" is the other option's figure (S24: any complement verb, labels blanked).
       if (PAVOID.test(bareW.slice(Math.max(0, lab.index - 50), lab.index))) lab = { ...lab, option: (3 - lab.option) as 1 | 2 };
@@ -3881,9 +3881,15 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // A same-side label joined just before the bound one: "Row 1 over Row 2 60% of the time" is Row 1's figure
       // (rebind); "Row 1 and Row 2 with two-thirds/one-third odds" is ambiguous (skip).
       const prior = (re: RegExp) => allHitsW.find((h) => h !== lab && h.player === lab!.player && h.index < lab!.index && h.index >= lab!.index - 40 && re.test(text.slice(h.index + h.length, lab!.index)));
+      // K1 (real record): "X and Y with probability 0.333 each" gives BOTH options the figure, so p and 1 - p must both fit it.
+      let each: LabelHit | undefined;
       if (lab.index < at) {
         const over = prior(/^\s*(?:over|rather\s+than|instead\s+of|in\s+preference\s+to)\s*(?:the\s+)?$/i);
-        if (over) lab = over; else if (prior(/^\s*(?:and|or|\/|,|versus|vs\.?|with)\s*(?:the\s+)?$/i)) continue;
+        const first = prior(/^\s*(?:and|or|\/|,|versus|vs\.?|with)\s*(?:the\s+)?$/i);
+        if (over) lab = over; else if (first) {
+          each = /^\s*(?:(?:of\s+)?the\s+time\s+)?(?:each|apiece)\b(?!\s+(?:time|round|game|play|period|turn)\b)/i.test(after.slice(post?.[0].length ?? 0)) || /^\s*(?:each|both)\b/i.test(text.slice(lab.index + lab.length, at0)) ? first : undefined;
+          if (!each) continue;
+        }
       }
       // A second figure on an option already given one in this sentence may be the OTHER actor in shared words
       // ("A uses the air route with probability 0.414, while the inspector inspects the air route with probability
@@ -3894,7 +3900,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       if (/\b(?:of\s+the\s+(?:payoff|score|gain|value)|payoff|less|more|higher|lower)\b/i.test(after.slice(post?.[0].length ?? 0).slice(0, 20)) || (framed && (!shelf || pm || post))) continue;
       // A negation on the verb ("does not play Row 1 40%", "doesn't commit to 10% on Row 1") makes it a denial. One
       // further off ("no equilibrium has Row 1 at 40%") has no known scope: judged as a claim, as before (no loosening).
-      const head = Math.min(lab.index, at0);
+      const head = Math.min(each?.index ?? lab.index, at0);
       const clause = text.slice(Math.max(0, head - 80), head).split(/[;:!?,()—–]|\.(?!\d)|\b(?:and|but|while|whereas|yet|so|then|although|though|because|since)\b/i).pop() ?? '';
       const negated = /(?:\b(?:not|never|cannot|no\s+longer)|n['’]t)\s+(?:\w+\s+){0,2}$/i.test(clause);
       // "No equilibrium has Row 1 at 40%" denies EVERY equilibrium: false if any one bears the figure out.
@@ -3908,7 +3914,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const tol = ((/^(?:0|100)$/.test(m[3] ?? '') || (dec && (p === 0 || p === 1))) && !hedge && lo === undefined) || ((negated || none) && !m[3] && !unit) ? 1e-9
         : negated || none ? unit || 0.005 * 10 ** -(m[3].split('.')[1]?.length ?? 0) : unit ? Math.max(unit, hedge ? 0.02 : 0) + 1e-9 : 0.02 - 1e-9;
       const ge = G.ge || G.gt || pd === 'ge', le = G.le || G.lt || pd === 'le', hs = G.hb ? 0.02 : 0;
-      const [cLo, cHi] = le ? [-1, p + (G.lt ? -1e-9 : 1e-9) + hs] : ge ? [p + (G.gt ? 1e-9 : -1e-9) - hs, 2] : [Math.min(p, lp) - tol, Math.max(p, lp) + tol];
+      const [oLo, oHi] = le ? [-1, p + (G.lt ? -1e-9 : 1e-9) + hs] : ge ? [p + (G.gt ? 1e-9 : -1e-9) - hs, 2] : [Math.min(p, lp) - tol, Math.max(p, lp) + tol];
+      const [cLo, cHi] = each ? [Math.max(oLo, 1 - oHi), Math.min(oHi, 1 - oLo)] : [oLo, oHi];
       const sp = (a: number, b: number, o = lab.option) => (o === 1 ? [a, b] : [1 - b, 1 - a]);
       const rangesOf = (pl: 'A' | 'B', o: 1 | 2) => [...continuumComponents(g).map((r) => (pl === 'A' ? sp(r.x0, r.x1, o) : sp(r.y0, r.y1, o))), ...truthW.map((t) => (pl === 'A' ? sp(t.x, t.x, o) : sp(t.y, t.y, o)))];
       const R = rangesOf(lab.player, lab.option);
@@ -3920,7 +3927,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const prev = cont ? allHitsW.filter((h) => h.index + h.length <= lab!.index - cont[0].length && h.index + h.length >= lab!.index - cont[0].length - 40).pop() : undefined;
       if (prev && prev.player !== lab.player && !negated && !none) R.push(...rangesOf(prev.player, (3 - prev.option) as 1 | 2));
       // Claims hold if SOME equilibrium bears them out; a denial is false only if EVERY equilibrium contradicts it.
-      const meets = R.some(([a, b]) => a <= cHi && b >= cLo);
+      const meets = cLo <= cHi && R.some(([a, b]) => a <= cHi && b >= cLo);
       claimCount++;
       const bad = negated ? R.length > 0 && R.every(([a, b]) => a >= cLo && b <= cHi) : none ? meets : truthW.length > 0 && !meets;
       if (bad) issues.push(`prose ${negated || none ? 'denies' : 'puts'} ${lab.player}'s option ${lab.option} at probability ${p.toFixed(3)}, but ${negated ? 'every equilibrium does' : none ? 'an equilibrium does' : 'no equilibrium does'}`);

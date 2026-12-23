@@ -1442,6 +1442,25 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   check('S27c a label hit twice is one claim', once.length === 1, once.join(' | '));
 }
 
+// ── K1: "X and Y with probability 0.333 each" gives both options the figure ──
+// Real record (the first row), false: y* = 1/3, so South Checkpoint has 2/3. Truth by hand: an equilibrium p with p and 1 - p both at the figure.
+{
+  const N = { name: 'X', row1: 'High Route', row2: 'Low Route', col1: 'North Checkpoint', col2: 'South Checkpoint', description: '' };
+  const g13 = { a11: 2, a12: 0, a21: 0, a22: 1, b11: -2, b12: 0, b21: 0, b22: -1 } as GamePayoffs, g12 = { a11: 1, a12: 0, a21: 0, a22: 1, b11: -1, b12: 0, b21: 0, b22: -1 } as GamePayoffs;   // y* = 1/3, 1/2
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, N, g); check(`K1 ${truth ? 'true' : 'false'} figure for each option`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'In the sole equilibrium, A mixes between High Route with probability 0.333 and Low Route with probability 0.667, while B mixes between North Checkpoint and South Checkpoint with probability 0.333 each.', g13);
+  for (const [f, lo, hi] of [['with probability 0.333', 0.333, 0.333], ['with probability 0.667', 0.667, 0.667], ['with probability 0.5', 0.5, 0.5], ['50% of the time', 0.5, 0.5], ['with a 33% chance', 0.33, 0.33], ['with probability at least 0.3', 0.3, 1], ['with probability at least 0.4', 0.4, 1], ['with probability at most 0.6', 0, 0.6]] as const)
+    for (const [g, y] of [[g13, 1 / 3], [g12, 0.5]] as const) {
+      const t = [y, 1 - y].every((p) => p > lo - 0.02 && p < hi + 0.02);
+      row(t, `B plays North Checkpoint and South Checkpoint ${f} each.`, g);
+      if (/^with prob/.test(f)) row(t, `B mixes between South Checkpoint and North Checkpoint, each ${f}.`.replace(', each', ' each'), g);
+    }
+  row(true, 'B does not play South Checkpoint and North Checkpoint with probability 0.333 each.', g13);
+  row(false, 'B does not play South Checkpoint and North Checkpoint with probability 0.5 each.', g12);
+  row(true, 'If B plays North Checkpoint and South Checkpoint with probability 0.5 each, A prefers High Route.', g13);
+  row(true, 'B plays North Checkpoint and South Checkpoint with probabilities 0.333 and 0.667.', g13);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
