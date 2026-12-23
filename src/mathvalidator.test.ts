@@ -1461,6 +1461,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'B plays North Checkpoint and South Checkpoint with probabilities 0.333 and 0.667.', g13);
 }
 
+// ── K2: the label after a contrast names the same figure's option in every pair of a sentence ──
+// Real record (the first row), false: -2 is Indoor's payoff against Evening, not Outdoor's. Cells by hand: A Indoor 3 / -2, Outdoor 5 / 1.
+{
+  const N = { name: 'X', row1: 'Indoor', row2: 'Outdoor', col1: 'Morning', col2: 'Evening', description: '' }, g = { a11: 3, a12: -2, a21: 5, a22: 1, b11: -2, b12: 2, b21: 4, b22: 0 } as GamePayoffs;
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, N, g); check(`K2 ${truth ? 'true' : 'false'} pair of contrasts`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const S = (x: string, y: string) => `Outdoor is A’s dominant choice: it gives A 5 rather than 3 for ${x} when B chooses Morning, and 1 rather than -2 for ${y} when B chooses Evening.`;
+  row(false, S('Indoor', 'Outdoor')); row(true, S('Indoor', 'Indoor')); row(false, S('Outdoor', 'Indoor'));
+  for (const p of ['for', 'from', 'with']) for (const c of ['rather than', 'instead of', 'versus']) for (const [x, y] of [['Indoor', 'Indoor'], ['Indoor', 'Outdoor'], ['Outdoor', 'Indoor']])
+    row(x === y, `A gets 5 ${c} 3 ${p} ${x} against Morning and 1 ${c} -2 ${p} ${y} against Evening.`);
+  const B = (x: string, y: string) => `B gets 2 rather than -2 for ${x} against Indoor, and 4 rather than 0 for ${y} against Outdoor.`;   // B: Morning -2 / 4, Evening 2 / 0
+  row(true, B('Morning', 'Evening')); row(false, B('Morning', 'Morning'));
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

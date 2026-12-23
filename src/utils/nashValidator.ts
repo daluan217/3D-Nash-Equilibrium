@@ -5000,6 +5000,21 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         if (always ? !cellsOf(p).every((c) => close(N, c)) : cell ? !(both ? cell.every((c) => close(N, c)) : cell.some((c) => close(N, c)) || eqPay(p, N, true)) : !canPay(p, N))
           issues.push(`prose says ${p} ${always ? 'always ' : ''}gets ${N}, but ${always ? `${p}'s cells pay ${cellsOf(p).join(' / ')}` : cell ? `the cell it names pays ${p} ${cell.join(' or ')}` : `no cell or equilibrium pays ${p} that`}`);
       }
+      // (2d) K2 (real record): "Outdoor …: it gives A 5 rather than 3 for Indoor when B chooses Morning, and 1 rather than -2 for Outdoor when B
+      // chooses Evening". The label after a contrast may name either figure's option, but the same one in every pair.
+      if (!prob) for (const p of ['A', 'B'] as const) {
+        const pr = [...sentence.matchAll(new RegExp(String.raw`(?<![\w.])(${NT})\s+(?:rather\s+than|instead\s+of|versus|vs\.?|compared\s+(?:with|to)|over)\s+(${NT})\s+(?:for|from|with)\s+(?:the\s+|an?\s+)?`, 'gi'))].flatMap((m) => {
+          const e = (m.index ?? 0) + m[0].length, y = hits.find((h) => h.player === p && h.index <= e && h.index + h.length > e); return y ? [{ m, y, e: y.index + y.length }] : [];
+        });
+        const fit = pr.map(({ m, y, e }, k) => {
+          const q = [...new Set(hits.filter((h) => h.player !== p && h.index >= e && h.index < (pr[k + 1]?.m.index ?? sentence.length)).map((h) => h.option))], cols = q.length === 1 ? q : ([1, 2] as const);
+          const at = (n: string, w: string) => cols.some((c) => close(val(n), payoff(p, y.option, c)) && close(val(w), payoff(p, (3 - y.option) as 1 | 2, c)));
+          return [at(m[2], m[1]), at(m[1], m[2])];   // the label owns the second figure / the first
+        });
+        if (fit.length > 1) claimCount++;
+        if (fit.length > 1 && fit.every(([a, b]) => a || b) && ![0, 1].some((o) => fit.every((f) => f[o])))
+          issues.push(`prose gives a contrast to the wrong option: "${pr.map((x) => sentence.slice(x.m.index, x.e)).join('" and "')}"`);
+      }
       // (2c) "6 against Challenge and 9 against Settle …, compared with -6 and -2 from Delay Filing" (real): the pair is Y's, in
       // the frames' order. Unjudged before (the pair-to-frame binding was dropped); the frames are the last two in its segment.
       // Also "…, while Open Beta pays only 2 and -2" (real): the label then its unframed pair.
