@@ -1497,6 +1497,33 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The two equilibria in pure strategies are strict, and the two pure equilibria at the corners stay.', three, si);   // a place or a condition picks some of them out
 }
 
+// ── K5: "each firm …: X is better whether its rival plays X or Y" claims dominance for both players ──
+// Real records (the first two rows), false: launching late dominates for both; the Full Audit loses for B against a Quick Review (-9 < -4).
+{
+  const row = (truth: boolean, s: string, g: GamePayoffs, a: string, b: string) => { const i = validateProseDirections(s, { row1: a, row2: b, col1: a, col2: b }, g); check(`K5 ${truth ? 'true' : 'false'} dominance for each player`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  const L = { a11: -9, a12: -3, a21: 9, a22: -1, b11: -9, b12: 2, b21: 4, b22: 9 } as GamePayoffs;
+  row(false, 'Each firm faces the same tradeoff: launching early is better than launching late whether its rival launches early or late, while launching late is better whether its rival launches early or late.', L, 'Launch early', 'Launch late');
+  row(true, 'Each firm faces the same tradeoff: launching late is better than launching early whether its rival launches early or late.', L, 'Launch early', 'Launch late');
+  row(false, 'The sole equilibrium is the corner where both managers choose a Full Audit, because a Full Audit is better for each regardless of the other manager’s process.', { a11: 9, a12: -4, a21: 7, a22: -8, b11: 9, b12: 6, b21: -9, b22: -4 }, 'Full Audit', 'Quick Review');
+  // One owner named beside "both"/"each" is that player's claim only (launching late dominates for A, launching early for B).
+  const O = { a11: -9, a12: -3, a21: 9, a22: -1, b11: 5, b12: 2, b21: 4, b22: 1 } as GamePayoffs;
+  for (const s of ['Firm A’s Launch late is better whether its rival launches early or late, so both firms know what A will do.', 'For Firm A, Launch late is better whether its rival launches early or late, although both firms would like to coordinate.',
+    'A dominant choice for A exists: Launch late is better whether its rival launches early or late, and both firms know it.', 'Both firms have dominant strategies: Firm A finds that launching late is better whether its rival launches early or late.',
+    'To A, launching late is better whether its rival launches early or late; both know this.', 'Player A sees that launching late is better no matter what the other firm does, and each firm knows it.',
+    'Both firms have a dominant strategy; for the leader, launching late is better whether its rival launches early or late.', 'Both firms have dominant strategies: the leader finds launching late is better whether its rival launches early or late.',
+    'Both firms agree about A: launching late is better whether its rival launches early or late.',
+    'Each firm has a dominant strategy: for A, launching late is better than launching early whether its rival launches early or late, and for B, launching early is better whether its rival launches early or late.']) row(true, s, O, 'Launch early', 'Launch late');
+  const rnd = seededRandom(3305), v = () => Math.floor(rnd() * 9) - 4, R = ['Alpha', 'Beta']; let both = 0;
+  for (let i = 0; i < 600; i++) {
+    const k = i % 3 ? 0 : 6, g = commitPayoffs({ a11: v() + k, a12: v() + k, a21: v(), a22: v(), b11: v() + k, b12: v(), b21: v() + k, b22: v() }), d = [g.a11 - g.a21, g.a12 - g.a22, g.b11 - g.b12, g.b21 - g.b22];
+    for (const o of [0, 1]) {
+      const t = d.every((x) => (o ? -x : x) > 0); if (t) both++;
+      for (const s of [`For each firm, ${R[o]} is better than ${R[1 - o]} whether its rival chooses Alpha or Beta.`, `Each lab faces a simple choice: ${R[o]} is better whether the other lab picks Alpha or Beta.`, `Both should agree, because ${R[o]} is strictly better for each regardless of the other lab’s choice.`, `Each is choosing between Alpha and Beta, but ${R[o]} is better for each firm no matter which one its rival offers.`]) row(t, s, g, 'Alpha', 'Beta');
+    }
+  }
+  check('K5 reach: dominance for both', both > 50, String(both));
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

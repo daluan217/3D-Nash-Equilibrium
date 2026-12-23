@@ -4455,6 +4455,16 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const own = no(m[2] ?? m[3]), opp = no(m[1] ?? m[4]); claimCount++;
       for (const p of ['A', 'B'] as const) if (payoff(p, own, opp) <= payoff(p, (3 - own) as 1 | 2, opp)) issues.push(`prose has the direction backwards: ${describe(p, own, opp)}`);
     }
+    // K5 (2 real records): "Each firm …: launching early is better than launching late whether its rival launches early or late", "both …, because a
+    // Full Audit is better for each regardless of the other manager's process": better for both players in both columns.
+    const all = String.raw`(?:whether|regardless\s+of|no\s+matter|irrespective\s+of|whatever|whichever)\s+(?:(?:what|which|how)\s+(?:\w+\s+)?)?(?:its|the|their)\s+(?:rival|opponent|other|partner)\b`;
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) if (/\b(?:each|both)\b/i.test(sentence))
+      for (const m of sentence.matchAll(new RegExp(String.raw`(?<!\b(?:for|against|if|when|than|neither|not)\s+(?:(?:player\s+)?[AB],?\s+)?)(${lab})\s+is\s+(?:(?:always|strictly|clearly|also)\s+)*better(?:\s+than\s+${lab})?(\s+for\s+(?:each|both|either)(?:\s+(?!whether|regardless|no|irrespective|what)[a-z]+)?)?\s+${all}`, 'gi'))) {
+        // Whose claim: "better for each …", or the sentence opens with each/both and names no single owner before the claim.
+        const lead = sentence.slice(0, m.index); if (!m[2] && !(/^\W*(?:for\s+)?(?:each|both)\b(?!.*\bfor\s+(?!each|both|either))/i.test(lead) && !/\b[AB]\b/.test(lead) && /(?:[:,]|\b(?:because|so|and|but|while|since|as))\s+(?:(?:an?|the)\s+)?$/i.test(lead))) continue;
+        const own = no(m[1]); claimCount++;
+        for (const p of ['A', 'B'] as const) for (const q of [1, 2] as const) if (payoff(p, own, q) <= payoff(p, (3 - own) as 1 | 2, q)) issues.push(`prose has the direction backwards: ${describe(p, own, q)}`);
+      }
   }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
