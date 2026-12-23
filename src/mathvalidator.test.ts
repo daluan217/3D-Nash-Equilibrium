@@ -1595,6 +1595,24 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   }
 }
 
+// ── S4: "A prefers X once / as long as / unless B plays Y with probability V" supposes B's mix, it states none ──
+// By hand: A prefers Cooperate exactly when y > 3/4, B prefers Advance exactly when x < 2/5.
+{
+  const N = { row1: 'Cooperate', row2: 'Defect', col1: 'Advance', col2: 'Retreat' }, g = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 } as GamePayoffs;
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, N, g); check(`S4 ${truth ? 'true' : 'false'} claim at a supposed mix`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const c of [(o: string) => `A prefers ${o}`, (o: string) => `${o} is better for A`, (o: string) => `${o} is A's best reply`]) {
+    for (const w of ['once', 'after', 'as long as', 'as soon as', 'provided', 'provided that']) for (const [v, up] of [['above 0.75', true], ['below 0.75', false], ['1', true], ['0.9', true], ['0.2', false]] as const) {
+      row(up, `${c('Cooperate')} ${w} B plays Advance with probability ${v}.`); row(!up, `${c('Defect')} ${w} B plays Advance with probability ${v}.`);
+    }
+    for (const w of ['unless', 'until']) for (const [v, up] of [['above 0.75', false], ['below 0.75', true]] as const) {
+      row(up, `${c('Cooperate')} ${w} B plays Advance with probability ${v}.`); row(!up, `${c('Defect')} ${w} B plays Advance with probability ${v}.`);
+    }
+  }
+  row(true, 'B prefers Advance once A plays Cooperate with probability below 0.4.'); row(false, 'B prefers Advance once A plays Cooperate with probability above 0.4.');
+  row(false, 'B plays Advance with probability 0.5 once the game settles.'); row(true, 'B plays Advance with probability 0.75 once the game settles.');
+  row(false, 'A plays Defect once B plays Advance with probability 0.9.'); row(false, 'A plays Cooperate unless B plays Advance with probability above 0.75.');   // play, not preference: still held to the equilibrium
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

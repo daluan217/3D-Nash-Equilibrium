@@ -3301,6 +3301,8 @@ const ownLabels = (text: string, labels: OptionLabels | null | undefined): strin
   // Nor under "once / unless / as long as B plays X with probability V": the mix judge takes that supposed mix for a stated one.
   return /(?<!\b(?:Row|Col)\s)\d|\b(?:probabilit|mix|odds|random|percent|half|third|quarter|fifth|time|split|often|frequently)/i.test(out) && (/\b(?:once|after|unless|until|provided|as\s+(?:soon|long)\s+as)\b/i.test(out) || new RegExp(String.raw`\b(?:${pats([labels?.row1, labels?.row2, labels?.col1, labels?.col2])})\b`, 'i').test(out)) ? sen : out;
 }).join('');
+// S4: "A prefers X once / as long as B plays Y with probability V" supposes B's mix, as "when" does; only a preference is then judged at that mix.
+const SUPPOSES = /\b(?:prefers?|better|best)\b[^,;]*\b(?:once|after|provided(?:\s+that)?|as\s+(?:soon|long)\s+as)\s+(?:player\s+)?[AB]\s+[^,;]*$/i;
 function sentential(text: string, labels: OptionLabels | null | undefined, g: GamePayoffs): { text: string; issues: string[]; claims: number } {
   // Tuple positions name the players even when labels collide; protect label punctuation before aside parsing.
   for (const [r, row] of [[1, labels?.row1], [2, labels?.row2]] as const) for (const [c, col] of [[1, labels?.col1], [2, labels?.col2]] as const) {
@@ -3567,6 +3569,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   // R2 (real record): "the Standard Contract does better with Review" has an OPTION as subject and the other player's option as object: it
   // does better against it. Only a player chooses ("B does better with Review"); "B facing X does better with Y" keeps B as the subject.
   const [RL, CL] = [pats([labels?.row1, labels?.row2]), pats([labels?.col1, labels?.col2])];
+  // S4: "unless / until B plays Y with probability above V" is "when … below V".
+  text = text.replace(/(\b(?:prefers?|better|best)\b[^,;:.]*)\b(?:unless|until)(\s+(?:player\s+)?[AB]\s+[^,;:.]{1,60}?\bprobability\s+)(above|below)\b/gi, (_, c: string, m: string, d: string) => `${c}when${m}${/above/i.test(d) ? 'below' : 'above'}`);
   text = ownLabels(text, labels);
   // R8 (real record): "Launch now option is better" is "Launch now is better"; the noun hid the claim.
   text = text.replace(new RegExp(String.raw`\b(${RL}|${CL})\s+(?:option|choice|strategy|action|move)\s+(?=(?:(?:also|still|always|clearly|likewise)\s+)?(?:is|does|pays|gives|earns|yields|beats|performs|fares|works)\b)`, 'gi'), '$1 ');
@@ -3858,7 +3862,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const shelf = SHELF_WORD.test(ct) && !/\b(?:not|no|never|nor|without)\s+(?:\w+\s+){0,3}(?:shel(?:f|ves)|level\w*|flat|indifferen\w*)\b|n['’]t\s+(?:\w+\s+){0,3}(?:level|flat|indifferent)\b/i.test(ct);
       // "Facing a B who plays X half the time" is a frame too (S19e).
       // "Should B play X…" frames; "A should play X 40% of the time" is a claim (S27).
-      return { shelf, framed: /\b(?:if|when|whenever|suppose|whether|were)\b|\bgiven\s+(?:an?\s+)?(?:about\s+|roughly\s+)?$|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select|put|mix|randomi[sz]e|assign|place)\b)|\b(?:facing|against|versus)\s+(?:an?|the)\s+[\w-]+(?:\s+[\w-]+)?\s+(?:who|that|which)\b/i.test(text.slice(cs, at)), level: shelf && !/\bequilibri/i.test(text.slice(s0, at).split(/\b(?:because|since)\b/i).pop()!) };
+      return { shelf, framed: /\b(?:if|when|whenever|suppose|whether|were)\b|\bgiven\s+(?:an?\s+)?(?:about\s+|roughly\s+)?$|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select|put|mix|randomi[sz]e|assign|place)\b)|\b(?:facing|against|versus)\s+(?:an?|the)\s+[\w-]+(?:\s+[\w-]+)?\s+(?:who|that|which)\b/i.test(text.slice(cs, at)) || SUPPOSES.test(text.slice(cs, at)), level: shelf && !/\bequilibri/i.test(text.slice(s0, at).split(/\b(?:because|since)\b/i).pop()!) };
     };
     const boundIn = new Map<string, number>();
     for (const m of text.matchAll(fracRe)) {
@@ -4053,7 +4057,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // Hypotheticals ("if B uses Relay with probability 1, A prefers …") are frames, not claims.
       const segStart = clauseStart(text, lab.index, '.;:');
       // "Should B play X…" frames; "A should play X with probability 1" is a claim (S27b).
-      if (/\b(?:if|when|whenever|suppose|supposing|whether|were)\b|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select)\b)/i.test(text.slice(segStart, lab.index))) continue;
+      if (/\b(?:if|when|whenever|suppose|supposing|whether|were)\b|\bshould\s+(?!(?:(?:always|then|still|only|also|instead)\s+)?(?:play|choose|pick|use|select)\b)/i.test(text.slice(segStart, lab.index)) || SUPPOSES.test(text.slice(segStart, lab.index))) continue;
       const ok = truthLocal.some((t) => {
         const p1 = lab.player === 'A' ? t.x : t.y;
         const pl = lab.option === 1 ? p1 : 1 - p1;
