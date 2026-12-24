@@ -3587,6 +3587,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       return v && Math.abs(d) <= 0.0051 * Math.abs(own(1, 1) - own(2, 1) - own(1, 2) + own(2, 2)) + 1e-9 ? m : `${who} prefers ${x}${mid}${v ?? ''}`;
     });
   }
+  // J9 (1 real record): "At Express/Economy against Morning, the courier is indifferent" names both options, so only the frame matters.
+  for (const [x, y] of [[labels?.row1, labels?.row2], [labels?.col1, labels?.col2]]) if (x?.trim() && y?.trim())
+    text = text.replace(new RegExp(String.raw`\bat\s+(?:(?:${labelPattern(x)})\s*/\s*(?:${labelPattern(y)})|(?:${labelPattern(y)})\s*/\s*(?:${labelPattern(x)}))\s+(?=against\b)`, 'gi'), '');
   text = ownLabels(text, labels);
   // R8 (real record): "Launch now option is better" is "Launch now is better"; the noun hid the claim.
   text = text.replace(new RegExp(String.raw`\b(${RL}|${CL})\s+(?:option|choice|strategy|action|move)\s+(?=(?:(?:also|still|always|clearly|likewise)\s+)?(?:is|does|pays|gives|earns|yields|beats|performs|fares|works)\b)`, 'gi'), '$1 ');
@@ -4652,6 +4655,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   const gap = (p: 'A' | 'B', q: 1 | 2) => payoff(p, 1, q) - payoff(p, 2, q);
   // J8 (1 real record): "leaving B's dominant option there" gives B one, whatever option is meant.
   say(/(?<![\w'’])([AB])['’]s\s+dominant\s+(?:option|choice|strategy|action|move|plan)\b(?!,?\s+if\b)/g, (m) => gap(m[1] as 'A' | 'B', 1) * gap(m[1] as 'A' | 'B', 2) < 0, 'names a dominant option its player does not have');
+  // J9 (1 real record): "Once B uses X, either route is acceptable" says the other player's two options tie there.
+  for (const [p, q, K] of [['A', 'B', [labels?.col1, labels?.col2]], ['B', 'A', [labels?.row1, labels?.row2]]] as const) for (const k of [1, 2] as const) if (K[k - 1]?.trim())
+    say(new RegExp(String.raw`\b(?:once|when|if)\s+(?:player\s+)?${q}\s+\w+\s+(?:${labelPattern(K[k - 1])}),\s+either\s+[\w-]+\s+is\s+(?:equally\s+|just\s+as\s+)?(?:acceptable|fine|good)\b`, 'gi'), () => gap(p, k) !== 0, `calls ${p}'s two options equally good where one is better`);
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,

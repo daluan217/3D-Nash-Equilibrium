@@ -1901,6 +1901,22 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'The equilibrium follows from A’s dominant option.', L, { ...g, a12: 5 });
 }
 
+// ── J9: "either route is acceptable" and "at X/Y against Z, … is indifferent" say two options tie (real #12844, #11375) ──
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J9 ${truth ? 'true' : 'false'} tie`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  // By hand: against Direct Route A gets 0 or -5; with a22 = 0 it ties. Against Air Route B gets 3 or 9.
+  const g = { a11: -9, a12: 0, a21: -7, a22: -5, b11: 3, b12: 9, b21: -2, b22: 7 } as GamePayoffs, L = { row1: 'Air Route', row2: 'Land Route', col1: 'Central Hub', col2: 'Direct Route' };
+  row(false, 'Once B uses Direct Route, either route is acceptable, so B has no reason to switch.', L, g);
+  row(true, 'Once B uses Direct Route, either route is acceptable, so B has no reason to switch.', L, { ...g, a22: 0 });
+  row(false, 'Once B uses Central Hub, either route is acceptable.', L, { ...g, a22: 0 }); row(true, 'Once B uses Central Hub, either route is acceptable.', L, { ...g, a11: -7 });
+  for (const w of ['fine', 'equally good', 'just as good']) { row(false, `When A uses Air Route, either hub is ${w}.`, L, g); row(true, `When A uses Air Route, either hub is ${w}.`, L, { ...g, b12: 3 }); }
+  // By hand: against Morning the courier gets -2 or 1, against Evening -3 or -6.
+  const h = { a11: -2, a12: -3, a21: 1, a22: -6, b11: -3, b12: 0, b21: 1, b22: -1 } as GamePayoffs, H = { row1: 'Express', row2: 'Economy', col1: 'Morning', col2: 'Evening' };
+  row(false, 'At Express/Economy against Morning, the courier is indifferent; at Economy/Express against Evening, it is indifferent again.', H, h);
+  row(false, 'At Economy / Express against Morning, A is indifferent.', H, h); row(true, 'At Express/Economy against Morning, the courier is indifferent.', H, { ...h, a11: 1 }); row(true, 'At Economy/Express against Evening, A is indifferent.', H, { ...h, a22: -3 });
+  row(false, 'At Morning/Evening against Express, B is indifferent.', H, h); row(true, 'At Morning/Evening against Express, B is indifferent.', H, { ...h, b12: -3 });
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
