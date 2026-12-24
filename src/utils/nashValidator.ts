@@ -4344,6 +4344,32 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     }
   }
 
+  // J4 (6 real records): the shape a sentence gives a surface: "B's surface has a level shelf" (B is indifferent nowhere), "level … at x = 0.6875"
+  // (that is A's root), "they are both flat planes" (B's is warped), "always tilts" (it is level everywhere).
+  {
+    const geo = describeGeometry(g), shelf = { A: geo.hasFlatShelfForA, B: geo.hasFlatShelfForB }, twist = { A: geo.twistA, B: geo.twistB }, W = String.raw`(?:(?:own|warped|flat|payoff|expected|expected-payoff)\s+)*`;
+    const steady = (p: 'A' | 'B') => ([1, 2] as const).every((q) => payoff(p, 1, q) === payoff(p, 2, q));
+    const asserted = (at: number) => !/\b(?:not|no|never|neither|nor|if|unless|whether|suppose|were|would|without|than|than\s+that)\b|n['’]t\b/i.test(text.slice(clauseStart(text, at, '.;:'), at).split(/,|\b(?:but|while|whereas|and|so|although|though)\b/i).pop()!);
+    for (const m of text.matchAll(new RegExp(String.raw`\b([AB])['’]s\s+${W}surface\s+(?:(?:also|likewise|still|then|itself)\s+)?(?:has|develops|contains|shows|forms)\s+(?:an?|its\s+own)\s+(?:flat|level|indifference)\s+shelf\b`, 'g'))) if (asserted(m.index)) {
+      const p = m[1] as 'A' | 'B'; claimCount++;
+      if (!shelf[p]) issues.push(`prose gives ${p}'s surface a flat shelf, but ${p} is indifferent at no mix of the opponent`);
+    }
+    for (const m of text.matchAll(new RegExp(String.raw`\b([AB])['’]s\s+${W}surface\s+(?:is|becomes|goes|turns)\s+(?:also\s+)?(?:level|flat)\b[^.;,:]*?\b([xy])\s*\*?\s*[=≈]\s*(0?\.\d+|0|1(?:\.0+)?)(?![\d/]|\.\d)`, 'g'))) if (asserted(m.index)) {
+      const p = m[1] as 'A' | 'B', root = p === 'A' ? geo.yStar : geo.xStar; if (m[2] !== (p === 'A' ? 'y' : 'x') || steady(p)) continue;
+      claimCount++; const d = (m[3].split('.')[1] ?? '').length;
+      if (!(Math.abs(root - Number(m[3])) <= Math.max(0.0051, 0.51 * 10 ** -d))) issues.push(`prose has ${p}'s surface level at ${m[2]} = ${m[3]}, but ${Number.isFinite(root) ? `that happens at ${+root.toFixed(4)}` : 'it is level at no mix'}`);
+    }
+    for (const m of text.matchAll(new RegExp(String.raw`\b(?:both\s+(?:payoff\s+)?surfaces\s+are|(?:both|the\s+two|the\s+players['’])\s+(?:payoff\s+)?surfaces\s+are\s+both|they\s+are\s+both|(?:\b[AB])['’]s\s+${W}surface\s+is)\s+(?:(?:an?|completely|also|simply|just)\s+)*(?:unwarped\s+)?flat\s+planes?\b`, 'gi'))) if (asserted(m.index)) {
+      const who = /^([AB])['’]/.exec(m[0])?.[1]; if (/^they/i.test(m[0]) && !/\bsurfaces\b/i.test(text.slice(Math.max(0, m.index - 160), m.index))) continue;
+      claimCount++;
+      for (const p of (who ? [who] : ['A', 'B']) as ('A' | 'B')[]) if (twist[p] !== 0) issues.push(`prose calls ${p}'s surface a flat plane, but it is warped: its twist is ${twist[p]}`);
+    }
+    for (const m of text.matchAll(new RegExp(String.raw`(?:\b([AB])['’]s\s+${W}surface\b|\b(?:[Bb]oth|[Tt]he\s+two)\s+(?:players['’]\s+)?${W}surfaces\b)[^.;:]*?\balways\s+tilts?\b`, 'g'))) if (asserted(m.index)) {
+      claimCount++;
+      for (const p of (m[1] ? [m[1]] : ['A', 'B']) as ('A' | 'B')[]) if (steady(p)) issues.push(`prose says ${p}'s surface always tilts, but ${p} is paid the same either way everywhere`);
+    }
+  }
+
   // F1 (user ruling, 40 real records): a player who is level at every mix is level inside the square too, so "there is no interior joint flat
   // spot" is false wherever the other player is level at some inner mix. "The equilibrium is not an interior joint flat spot" denies no such point.
   {

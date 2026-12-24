@@ -1819,6 +1819,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['At the mixed equilibrium, both launch Early with probability 0.4.', 'At either pure equilibrium, both prefer Launch Late to nothing.', 'Neither pure equilibrium has both firms launch Early.', 'The pure equilibria are the mismatched pairs, not both launching Early.']) row(true, s, two('Launch Early', 'Launch Late'), ANTI);
 }
 
+// ── J4: the shape a sentence gives a surface (6 real records) ──
+// Truths by hand: P is indifferent where P's payoff difference, linear in the other's mix, is 0 inside [0,1]; a plane has equal differences.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J4 ${truth ? 'true' : 'false'} surface shape`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const L = ['Full Audit', 'Quick Review', 'Standard Procedures', 'Flexible Procedures'];
+  // B's differences b11-b12, b21-b22: 3, 2 never level | -12, 15 level at x* = 5/9 | -6, -5 never | A: 6, 6 plane; 10, -11 level at y* = 11/21.
+  const none = [7, -5, -3, 6, 5, 2, 1, -1], nine = [-3, 6, 2, -5, -4, 8, 7, -8], plane = [4, 9, -2, 3, 1, 7, -6, -1], zero = [0, 0, 0, 0, 0, 0, 0, 0], both = [4, 9, -2, 3, 1, 7, -7, -1];
+  for (const s of ['B’s surface has a flat shelf when A mixes.', 'The payoff surfaces are warped rather than mirrors, and B’s surface has a level shelf when A chooses the right mix.', 'B’s payoff surface also has its own level shelf.'.replace('its own', 'a')]) { row(false, s, L, none); row(false, s, L, plane); row(true, s, L, nine); row(true, s, L, zero); }
+  row(true, 'A’s warped surface has a level shelf.', L, none); row(false, 'A’s surface has a level shelf.', L, plane); row(true, 'B’s surface does not have a flat shelf.', L, none); row(true, 'It is not clear whether B’s surface has a flat shelf.', L, none);
+  const at = (x: string) => `The warped payoff surfaces are not mirrors: B’s surface becomes level along A’s mix at x = ${x}, and the mixed equilibrium is the interior joint flat spot.`;
+  row(false, at('0.6875'), L, nine); row(true, at('0.5556'), L, nine); row(true, at('0.56'), L, nine); row(false, at('0.54'), L, nine); row(false, 'A’s surface is level when B mixes at y = 0.5556.', L, nine); row(true, 'A’s surface is level when B mixes at y = 0.6875.', L, nine);
+  const flat = 'The payoff surfaces are not mirrors or tilts toward an interior flat spot; they are both flat planes that always tilt toward the equilibrium.';
+  row(false, flat, L, plane); row(true, flat, L, both); row(false, 'B’s payoff surface is a flat plane.', L, plane); row(true, 'A’s payoff surface is a flat plane.', L, plane); row(true, 'B’s payoff surface is not a flat plane.', L, plane); row(false, 'Both payoff surfaces are flat planes.', L, nine);
+  for (const s of ['A’s payoff surface is a flat plane that always tilts toward the Quick Review.', 'Both players’ payoff surfaces are zero-sum and always tilt the same way.', 'B’s surface always tilts one way.']) row(false, s, L, zero);
+  row(true, 'A’s payoff surface is a flat plane that always tilts toward the Full Audit.', L, plane); row(true, 'B’s surface always tilts one way.', L, none); row(true, 'Neither player finds that A’s surface always tilts.', L, zero);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
