@@ -1775,6 +1775,50 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['Both firms change course, earning 4 rather than 1.', 'With probability 0.5 on each, it pays 4 rather than 1.', 'The mix pays 2.5 rather than 1.', 'It never pays 4 rather than 1.', 'Neither firm ends up earning 4 rather than 1.', 'The firm is not getting 4 rather than 1.', 'On average it pays 4 rather than 1.', 'The game pays 4 rather than 1 more.']) row(true, s, bid, V);
 }
 
+// ── J3: the pairs a sentence gives as the pure equilibria, where both players share their words (15 real records) ──
+// Truths by hand: the four switch comparisons of each named cell.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J3 ${truth ? 'true' : 'false'} equilibrium pair`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const two = (a: string, b: string) => [a, b, a, b];
+  // Off-diagonal equilibria only (1,2), (2,1) | diagonal only (1,1), (2,2).
+  const ANTI = [-2, 4, 1, -6, -3, 3, 9, 5], DIAG = [5, 0, -9, 4, 9, 2, -2, 6];
+  const PAIRS: [string, string[]][] = [
+    ['Thus the game has two pure equilibria: both firms launch Early, and both launch Late.', two('Launch Early', 'Launch Late')],
+    ['The two pure equilibria are both choosing Express and both choosing Economy.', two('Express', 'Economy')],
+    ['That creates two pure equilibria: both firms Inspect and both Waive.', two('Inspect', 'Waive')],
+    ['There are two pure equilibria: both labs choose to fund research, and both choose to hold back.', two('Fund Research', 'Hold Back')],
+    ['The two pure equilibria are Full Deploy–Full Deploy and Patch–Patch.', two('Full Deploy', 'Patch')],
+    ['The two pure equilibria pair Launch with Launch, and Wait with Wait.', two('Launch', 'Wait')],
+    ['At the pure equilibria, both choose the South route or both choose the North route.', two('North Route', 'South Route')],
+  ];
+  for (const [s, L] of PAIRS) { row(true, s, L, DIAG); row(false, s, L, ANTI); }
+  for (const s of ['The two pure equilibria pair Launch with Wait, and Wait with Launch.', 'The two pure equilibria are Launch–Wait and Wait–Launch.']) { row(true, s, two('Launch', 'Wait'), ANTI); row(false, s, two('Launch', 'Wait'), DIAG); }
+  row(false, 'The two pure equilibria pair Launch with Wait, and Launch with Wait; each firm’s preferred move depends on the other’s action.', two('Launch', 'Wait'), [9, -3, -7, 9, 8, -8, -2, 0]);
+  row(false, 'That gives two pure equilibria, Full Deploy–Patch and Patch–Patch, plus a mixed equilibrium.', two('Full Deploy', 'Patch'), [2, 0, 0, 1, 1, 0, 0, 2]);
+  row(true, 'The sole pure equilibrium is Launch–Wait.', two('Launch', 'Wait'), [6, 8, 3, 1, -8, 2, 7, 8]); row(true, 'The sole pure equilibrium is Launch–Wait.', two('Launch', 'Wait'), [3, 1, 6, 8, 2, -8, 8, 7]);
+  // One equilibrium: (1,2) on the first two, by dominance; the twin moves it to (1,1).
+  row(false, 'The sole equilibrium therefore has both firms launch early, giving payoffs 8 to A and 2 to B.', two('Launch Early', 'Launch Late'), [6, 8, 3, 1, -8, 2, 7, 8]);
+  row(true, 'The sole equilibrium therefore has both firms launch early, giving payoffs 6 to A and 2 to B.', two('Launch Early', 'Launch Late'), [6, 8, 3, 1, 2, -8, 7, 8]);
+  row(false, 'So the sole equilibrium has both choose Inspect, giving payoffs 9 and 8.', two('Inspect', 'Monitor'), [6, 9, -2, -1, -1, 8, -7, -3]);
+  row(true, 'So the sole equilibrium has both choose Inspect, giving payoffs 6 and 8.', two('Inspect', 'Monitor'), [6, 9, -2, -1, 8, -1, -7, -3]);
+  // Two equilibria are not one pair.
+  const site = two('East Site', 'West Site'), menu = two('Premium menu', 'Discount menu'), inl = two('Coastal Route', 'Inland Route'), ari = two('Cafe', 'Park');
+  for (const [s, L] of [['The two pure equilibria have both vendors at the West Site, while at either pure swap each vendor prefers the shared East Site.', site], ['At the two pure equilibria, A and B both choose the Discount menu; each is trading off the Premium menu against the Discount menu.', menu], ['Consequently, there are two pure equilibria, both using Inland, and one mixed equilibrium.', inl], ['The two pure equilibria have both organizers schedule in the evening, while the other pair has A choose morning and B choose morning.', two('Morning', 'Evening')], ['The two pure equilibria have both Ari and Bea at the Park, while the other two equilibria have them both at the Cafe.', ari]] as [string, string[]][]) row(false, s, L, [2, 0, 0, 1, 1, 0, 0, 2]);
+  row(true, 'The two pure equilibria have both vendors at the West Site, or both at the East Site.', site, DIAG); row(true, 'There are two pure equilibria: A and B both choose the Discount menu; or both choose the Premium menu.', menu, DIAG); row(true, 'The two pure equilibria have both owners choosing West Plaza, where their payoffs are 1 and 2, or both choosing East Plaza, where their payoffs are 2 and 1.', two('East Plaza', 'West Plaza'), [2, 0, 0, 1, 1, 0, 0, 2]); row(true, 'In one pure equilibrium, both vendors choose the West Site.', site, DIAG);
+  // The payoffs of a named shared pair.
+  const pay = (x: string) => `There are two pure equilibria: A and B both choose Alpha, giving returns ${x}; or both choose Beta, giving returns 9 and 8.`, al = two('Alpha', 'Beta'), P = [7, 8, -3, 9, 3, -7, -4, 8];
+  row(true, pay('7 and 3'), al, P); row(false, pay('9 and 8'), al, P); row(false, pay('7 and 8'), al, P); row(false, pay('3 to A and 7 to B'), al, P); row(false, pay('7 and -7'), al, [7, 7, -3, 9, 3, -7, -4, 8]);
+  // Any verb with a named player: no pure equilibrium at all, then one at (Row 1, Col 1).
+  const film = ['Blockbuster', 'Art film', 'Early release', 'Late release'], fs = 'The sole equilibrium has Studio A release a Blockbuster and Studio B choose an Early release.';
+  row(false, fs, film, [-6, 7, 3, 5, -3, -4, -4, -2]); row(true, fs, film, [6, 7, 3, 5, -3, -4, -4, -2]);
+  // No pair claimed: a mix, a preference, a denial.
+  for (const s of ['At the mixed equilibrium, both launch Early with probability 0.4.', 'At either pure equilibrium, both prefer Launch Late to nothing.', 'Neither pure equilibrium has both firms launch Early.', 'The pure equilibria are the mismatched pairs, not both launching Early.']) row(true, s, two('Launch Early', 'Launch Late'), ANTI);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

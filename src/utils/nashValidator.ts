@@ -4571,6 +4571,37 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       }
     }
   }
+  // J3 (14 real records): the pairs a sentence gives as pure equilibria where both players share their words: "both firms launch Early, and both launch
+  // Late", "Full Deploy–Patch and Patch–Patch", "pair Launch with Wait". One pair cannot be "the two pure equilibria", and "both choose Alpha,
+  // giving returns 9 and 8" is held to its cell. A dash pair is read in either order.
+  const notPure = (r: 1 | 2, c: 1 | 2) => `prose presents (Row ${r}, Col ${c}) as an equilibrium, but it is not: A pays ${cellAOf(g, r, c)} vs ${cellAOf(g, (3 - r) as 1 | 2, c)} switching rows, B pays ${cellBOf(g, r, c)} vs ${cellBOf(g, r, (3 - c) as 1 | 2)} switching columns`;
+  if (same && labels!.row1!.trim().toLowerCase() !== labels!.row2!.trim().toLowerCase()) {
+    const L1 = briefPattern(labels!.row1, labels!.row2), LAB = String.raw`(?:${L1}|${briefPattern(labels!.row2, labels!.row1)}|\b(?:Row|Col)\s+[12]\b)`, no = (s: string): 1 | 2 => (new RegExp(`^(?:${L1}|(?:Row|Col)\\s+1)$`, 'i').test(s.trim()) ? 1 : 2);
+    const BOTH = String.raw`\bboth(?:\s+(?!${LAB}|(?:prefer|would|could|want|gain|wish|do|are\s+better|better|mix|need|must|should|can|players?['’])\w*\b)[\w'’]+){0,5}?\s+(${LAB})(?!\s*(?:with\s+(?:an?\s+)?(?:probab|\d)|\d|more\b|less\b|often\b|or\b|at\s+\d|some))`;
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) for (const m of sentence.matchAll(/\b(?:(two|both)\s+)?(?:(?:the|sole|only|unique|single|other|remaining)\s+)*(?:(pure)(?:[\s-]strategy)?\s+)?(?:Nash\s+)?equilibri(?:um|a)\b/gi)) {
+      const lead = sentence.slice(clauseStart(sentence, m.index, ';'), m.index);
+      if (/\bmix(?:ed|ing)?\s*(?:-strategy\s*)?$/i.test(lead) || /\b(?:no|not|neither|never|if|unless|were|would|than)\b|n['’]t\b/i.test(lead)) continue;
+      const from = m.index + m[0].length, rest = sentence.slice(from), cut = rest.search(/[;.](?!\d)|\b(?:while|whereas|but|mix\w*|probabilit\w*|third|not|never|neither|nor|rather|instead|unless|if|than|where)\b|n['’]t\b/i), zone = cut < 0 ? rest : rest.slice(0, cut);
+      const hits = [...zone.matchAll(new RegExp(BOTH, 'gi'))].map((b) => no(b[1]));
+      for (const o of hits) { claimCount++; if (!isPureNE(o, o)) issues.push(notPure(o, o)); }
+      if (m[1]?.toLowerCase() === 'two' && m[2] && hits.length === 1 && isPureNE(hits[0], hits[0]) && !/\b(?:or|another|other|respectively)\b/i.test(zone) && !/^\s*[;,]?\s*(?:or|and)\b|\b(?:or|and)\s+(?:have\s+)?both\b/i.test(rest.slice(zone.length)) && (zone.match(new RegExp(LAB, 'gi')) ?? []).length === 1) issues.push(`prose gives two pure equilibria as the one pair (Row ${hits[0]}, Col ${hits[0]})`);
+      for (const p of zone.matchAll(new RegExp(String.raw`(${LAB})\s*[–—/]\s*(${LAB})|\bpairs?\s+(${LAB})\s+with\s+(${LAB})`, 'gi'))) {
+        const r = no(p[1] ?? p[3]), c = no(p[2] ?? p[4]); claimCount++;
+        if (!isPureNE(r, c) && !isPureNE(c, r)) issues.push(notPure(r, c));
+      }
+    }
+    for (const m of text.matchAll(new RegExp(String.raw`\bboth\s+(?:[a-z]+\s+){0,2}?(?:choose|choosing|play|playing|pick|picking|use|using|take|taking|launch|launching|select)\s+(${LAB}),?\s+(?:giving|yielding|paying|earning|for)\s+(?:them\s+)?(?:returns?|payoffs?)\s+(?:of\s+)?(-?\d+(?:\.\d+)?)(?:\s+to\s+(?:player\s+)?A)?\s+and\s+(-?\d+(?:\.\d+)?)(?!\d|\.\d)`, 'gi'))) {
+      const o = no(m[1]), x = Number(m[2]), y = Number(m[3]), a = cellAOf(g, o, o), b = cellBOf(g, o, o); claimCount++;
+      if (x !== a || y !== b) issues.push(`prose pays ${m[2]} and ${m[3]} where both choose option ${o}, but that cell pays ${a} and ${b}`);
+    }
+  }
+  // "The sole equilibrium has Studio A release a Blockbuster and Studio B choose an Early release": any verb, each player named with an option of its own.
+  for (const m of text.matchAll(/\bequilibrium\s+(?:\w+ly\s+|therefore\s+|thus\s+)?has\s+(?:[Tt]he\s+)?(?:\w+\s+)?A\s+((?:[\w-]+\s+){1,6}?)(?:and|while|with)\s+(?:the\s+)?(?:\w+\s+)?B\s+([^.;,:]+)/g)) {
+    if (/\b(?:mix\w*|probabilit\w*|not|never|indifferent)\b|\d/i.test(m[0])) continue;
+    const pick = (s: string, one?: string, two?: string) => { const h = [one, two].map((l) => !!l?.trim() && new RegExp(labelPattern(l), 'i').test(s)); return h[0] === h[1] ? null : h[0] ? 1 : 2; };
+    const r = pick(m[1], labels?.row1, labels?.row2), c = pick(m[2], labels?.col1, labels?.col2);
+    if (r && c) { claimCount++; if (!isPureNE(r, c) && !issues.includes(notPure(r, c))) issues.push(notPure(r, c)); }
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
