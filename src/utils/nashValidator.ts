@@ -4675,6 +4675,13 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const s = m[1].toLowerCase() === 'same' ? 1 : -1;
     return (['A', 'B'] as const).some((p) => (gap(p, 1) * s < 0 || gap(p, 2) * s > 0) && ([1, 2] as const).some((o) => (payoff(p, o, o) - payoff(p, o, (3 - o) as 1 | 2)) * s < 0));
   }, 'has the rival\'s option backwards');
+  // J12 (4 real records): "two pure equilibria: both choose Budget, and both choose Premium" where both plans are A's. A word the other player's
+  // options share ("both choose Premium" of a Premium plan and a Premium route) may mean one option each.
+  for (const [p, l, other] of [['A', labels?.row1, 'col'], ['A', labels?.row2, 'col'], ['B', labels?.col1, 'row'], ['B', labels?.col2, 'row']] as const) {
+    const theirs = other === 'col' ? [labels?.col1, labels?.col2] : [labels?.row1, labels?.row2];
+    if (!l?.trim() || !theirs.every((o) => o?.trim()) || l.toLowerCase().match(/[a-z]{3,}/g)?.some((w) => theirs.some((o) => o!.toLowerCase().includes(w)))) continue;
+    say(new RegExp(String.raw`(?<=\bequilibri(?:um|a)\b[^.;]*?(?:[:,]|\b(?:and|or|in\s+which|where|with|have|has))\s*)\bboth\s+(?:[^\s,;.]+\s+)?(?:choose|use|play|pick|take)\s+(?:${labelPattern(l)})(?=\s*(?:[.,;:]|$|(?:and|or)\s+both\b))`, 'gi'), () => true, `has both players choose an option only ${p} has`);
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,

@@ -1952,6 +1952,23 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Each company’s route is better when its rival uses the other route.', L, { a11: 5, a12: 3, a21: 6, a22: 1, b11: 5, b12: 6, b21: 3, b22: 1 } as GamePayoffs);
 }
 
+// ── J12: both players cannot choose an option only one of them has (real #10160, #9949, #10713, #10715) ──
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J12 ${truth ? 'true' : 'false'} option of both`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  // By hand: (Ridge, East) pays 4 and -5 against -8 and -6; (Valley, West) pays 8 and -5 against 3 and -7: the two pure equilibria.
+  const g = { a11: 4, a12: 3, a21: -8, a22: 8, b11: -5, b12: -6, b21: -7, b22: -5 } as GamePayoffs, L = { row1: 'Ridge', row2: 'Valley', col1: 'East', col2: 'West' };
+  row(false, 'That creates two pure equilibria: both choose Valley and both choose East, with neither contractor wanting to move alone.', L, g);
+  row(true, 'That creates two pure equilibria: A chooses Valley and B chooses West, or A chooses Ridge and B chooses East, with neither contractor wanting to move alone.', L, g);
+  row(true, 'There are two pure equilibria: both contractors choose Valley and West, or both choose Ridge and East.', L, g);
+  const P = { row1: 'Premium', row2: 'Budget', col1: 'Launch', col2: 'Delay' }, Q = { row1: 'Express timetable', row2: 'Local timetable', col1: 'Coordinated slots', col2: 'Independent slots' }, S = { row1: 'Premium', row2: 'Budget', col1: 'Premium', col2: 'Budget' };
+  row(false, 'This creates two pure equilibria: both choose Budget, and both choose Premium.', P, g); row(true, 'This creates two pure equilibria: both choose Budget, and both choose Premium.', S, g);
+  row(false, 'There are two pure equilibria: both agencies choose Independent slots, or both choose Express timetables.', Q, g);
+  row(false, 'There are two pure equilibria, and both choose Delay in one of them, or both choose Launch.', P, g);
+  // One word shared by an option of each side may stand for both; "the two pure equilibria both use X" is about the equilibria.
+  row(true, 'The game has two pure equilibria: both choose Premium, or both choose Budget.', { row1: 'Premium plan', row2: 'Budget plan', col1: 'Premium route', col2: 'Budget route' }, g);
+  row(true, 'The two reported pure equilibria both use Budget: B uses Delay in one and Launch in the other.', P, { a11: 0, a12: 0, a21: 1, a22: 1, b11: 0, b12: 5, b21: 2, b22: 2 } as GamePayoffs);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
