@@ -3577,6 +3577,16 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   const [RL, CL] = [pats([labels?.row1, labels?.row2]), pats([labels?.col1, labels?.col2])];
   // S4: "unless / until B plays Y with probability above V" is "when … below V".
   text = text.replace(/(\b(?:prefers?|better|best)\b[^,;:.]*)\b(?:unless|until)(\s+(?:player\s+)?[AB]\s+[^,;:.]{1,60}?\bprobability\s+)(above|below)\b/gi, (_, c: string, m: string, d: string) => `${c}when${m}${/above/i.test(d) ? 'below' : 'above'}`);
+  // J7 (invented wording): "B plays X when / once A plays Y with probability V" says X is B's reply to that mix, so it is judged as "B prefers X …";
+  // where the two options tie at V, either may be played.
+  for (const [p, q, L1, L2, K1, K2] of [['A', 'B', labels?.row1, labels?.row2, labels?.col1, labels?.col2], ['B', 'A', labels?.col1, labels?.col2, labels?.row1, labels?.row2]] as const) {
+    if (!L1?.trim() || !L2?.trim() || !K1?.trim() || !K2?.trim()) continue;
+    const does = String.raw`(?:plays?|chooses?|picks?|uses?|takes?)\s+`, own = (r: 1 | 2, c: 1 | 2) => (p === 'A' ? cellAOf(g, r, c) : cellBOf(g, c, r));
+    text = text.replace(new RegExp(String.raw`(?<![\w'’])((?:player\s+)?${p})\s+${does}(${labelPattern(L1)}|${labelPattern(L2)})(\s+(?:once|when|whenever|if)\s+(?:player\s+)?${q}\s+${does}(${labelPattern(K1)}|${labelPattern(K2)})\s+with\s+probability\s+)(?:(0?\.\d+|0|1(?:\.0+)?)(?![\d/]|\.\d)|(?=(?:above|below|over|under|more|less|at\s+(?:least|most))\b))`, 'gi'), (m: string, who: string, x: string, mid: string, k: string, v: string | undefined) => {
+      const one = new RegExp(`^(?:${labelPattern(K1)})$`, 'i').test(k), w = one ? Number(v) : 1 - Number(v), d = w * (own(1, 1) - own(2, 1)) + (1 - w) * (own(1, 2) - own(2, 2));
+      return v && Math.abs(d) <= 0.0051 * Math.abs(own(1, 1) - own(2, 1) - own(1, 2) + own(2, 2)) + 1e-9 ? m : `${who} prefers ${x}${mid}${v ?? ''}`;
+    });
+  }
   text = ownLabels(text, labels);
   // R8 (real record): "Launch now option is better" is "Launch now is better"; the noun hid the claim.
   text = text.replace(new RegExp(String.raw`\b(${RL}|${CL})\s+(?:option|choice|strategy|action|move)\s+(?=(?:(?:also|still|always|clearly|likewise)\s+)?(?:is|does|pays|gives|earns|yields|beats|performs|fares|works)\b)`, 'gi'), '$1 ');

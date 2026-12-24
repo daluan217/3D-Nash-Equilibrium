@@ -1872,6 +1872,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['These incentives do not cycle.', 'If the incentives cycle, both must mix.', 'Rather than let the incentives cycle, the players settle.', 'The business cycle matters little.', 'This cycle route is short.']) for (const g of rest) row(true, s, L, g);
 }
 
+// ── J7: "B plays X when A plays Y with probability V" is B's reply to that mix (invented wording) ──
+// A=[1,0;0,3]: A's Cooperate is better iff y > 3/4. B=[0,3;2,0]: B's Advance is better iff x < 2/5. Truths by hand from those two roots.
+{
+  const g = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 } as GamePayoffs, L = { row1: 'Cooperate', row2: 'Defect', col1: 'Advance', col2: 'Retreat' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`J7 ${truth ? 'true' : 'false'} reply to a mix`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const w of ['when', 'once', 'if']) for (const v of ['plays', 'chooses', 'picks']) for (const x of [0.1, 0.3, 0.45, 0.9]) {
+    row(x > 0.4, `B ${v} Retreat ${w} A plays Cooperate with probability ${x}.`); row(x < 0.4, `B ${v} Advance ${w} A plays Cooperate with probability ${x}.`); row(x < 0.4, `B ${v} Advance ${w} A plays Defect with probability ${(1 - x).toFixed(2)}.`);
+  }
+  for (const w of ['when', 'once']) { row(true, `A plays Defect ${w} B plays Advance with probability below 0.75.`); row(false, `A plays Cooperate ${w} B plays Advance with probability below 0.75.`); row(true, `A plays Cooperate ${w} B plays Advance with probability above 0.75.`); row(false, `A plays Defect ${w} B plays Advance with probability above 0.75.`); }
+  // At the root both options tie, so either may be played; a mix of A's own is no reply.
+  row(true, 'A plays Cooperate when B plays Advance with probability 0.75.'); row(true, 'A plays Defect when B plays Advance with probability 0.75.'); row(true, 'At the equilibrium A plays Cooperate with probability 0.4 when B plays Advance with probability 0.75.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
