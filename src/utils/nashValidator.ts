@@ -4669,6 +4669,12 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const o = !l ? null : new RegExp(`^(?:${X[0]})$`, 'i').test(l) ? 1 : 2; return !!o && (cost('A', o, o) > 0 || cost('B', o, o) > 0);
     }), 'lets a player leave for free where leaving costs');
   }
+  // J11 (1 real record): "a company's route is better when its rival uses the other route". False only when some player has it wrong on both
+  // senses: that option is not the better reply there, and it does not pay more there either.
+  if (same) say(/\b(?:an?|each|either|every)\s+[^\s,;.'’]+['’]s\s+[\w-]+\s+is\s+better\s+when\s+(?:its|the|his|her|their)\s+(?:rival|opponent|other\s+[^\s,;.]+)\s+\w+\s+the\s+(other|same)\b/gi, (m) => {
+    const s = m[1].toLowerCase() === 'same' ? 1 : -1;
+    return (['A', 'B'] as const).some((p) => (gap(p, 1) * s < 0 || gap(p, 2) * s > 0) && ([1, 2] as const).some((o) => (payoff(p, o, o) - payoff(p, o, (3 - o) as 1 | 2)) * s < 0));
+  }, 'has the rival\'s option backwards');
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,

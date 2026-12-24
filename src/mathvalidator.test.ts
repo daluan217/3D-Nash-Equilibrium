@@ -1938,6 +1938,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'If both choose North Plaza, either café can switch without losing.', H, { ...h, a21: 2 }); row(false, 'If both choose North Plaza, either café can switch without losing.', H, { ...h, b12: 1 });
 }
 
+// ── J11: "a company's route is better when its rival uses the other route" (real #9400) ──
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J11 ${truth ? 'true' : 'false'} other option`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  // By hand: A gains 6 from Riverside against Riverside and loses 13 against Hillside; B gains 2 and loses 5: both match. h swaps A's rows and B's columns.
+  const g = { a11: -2, a12: -5, a21: -8, a22: 8, b11: 3, b12: 1, b21: 1, b22: 6 } as GamePayoffs, h = { a11: -8, a12: 8, a21: -2, a22: -5, b11: 1, b12: 3, b21: 6, b22: 1 } as GamePayoffs, L = { row1: 'Riverside', row2: 'Hillside', col1: 'Riverside', col2: 'Hillside' };
+  for (const s of ['In each of those coordinated choices, a company’s route is better when its rival uses the other route.', "Each company's route is better when its rival uses the other route.", 'Either café’s site is better when the other café picks the other site.']) {
+    row(false, s, L, g); row(true, s, L, h); row(true, s.replace(/the other (route|site)\./, 'the same $1.'), L, g); row(false, s.replace(/the other (route|site)\./, 'the same $1.'), L, h);
+  }
+  // Riverside is A's better reply to both, yet each of A's routes pays more when B is elsewhere: true in that sense, so not flagged.
+  row(true, 'Each company’s route is better when its rival uses the other route.', L, { a11: 5, a12: 9, a21: 4, a22: 3, b11: 5, b12: 4, b21: 9, b22: 3 } as GamePayoffs);
+  // The other route is the better reply each time (6 over 5, 3 over 1), though a route pays less when the rival is elsewhere: true as a reply.
+  row(true, 'Each company’s route is better when its rival uses the other route.', L, { a11: 5, a12: 3, a21: 6, a22: 1, b11: 5, b12: 6, b21: 3, b22: 1 } as GamePayoffs);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
