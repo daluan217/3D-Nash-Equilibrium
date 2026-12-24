@@ -4558,6 +4558,19 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       judge(String.raw`[a-z][\w-]+`, String.raw`[a-z][\w-]+`, ['A', 'B'], true);
     }
   }
+  // J2 (4 real records): "Bold (-5 rather than -9)", "it pays 7 rather than -3 at North Hub and 5 rather than 5 at South Hub": the two figures are
+  // one player's payoffs and one switch separates them, whoever the sentence means. "both get 3 rather than 1" moves two cells at once; a mix blends.
+  {
+    const near = (x: number, y: number) => (['A', 'B'] as const).some((p) => ([1, 2] as const).some((k) => ([[1, 2], [2, 1]] as const).some(([i, j]) => (payoff(p, i, k) === x && payoff(p, j, k) === y) || (payoff(p, k, i) === x && payoff(p, k, j) === y))));
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      if (/\b(?:probabilit\w*|mix\w*|expect\w*|average\w*|percent|odds|random\w*|split\w*|value|total|sum|combined|together|joint\w*|both|each|mutual\w*|they|them|times?|often|most|least|points?|if\s+not)\b|[%×=/]/i.test(sentence)) continue;
+      for (const m of sentence.matchAll(/(?:\b(?:pays?|paying|earns?|earning|gets?|getting|receives?|receiving|yields?|yielding|gives?|giving|scores?|and)\s+(?:(?:[AB]|it|them|her|him|only|just)\s+)?|\()(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of)\s+(-?\d+(?:\.\d+)?)(?!\d|\.\d|\s*(?:more|less|fewer|higher|lower|in|of|to|percent)\b)/gi)) {
+        if (/\b(?:not|never|neither|nor)\b|n['’]t\b/i.test(sentence.slice(clauseStart(sentence, m.index, ',;:'), m.index))) continue;
+        claimCount++;
+        if (!near(Number(m[1]), Number(m[2]))) issues.push(`prose contrasts ${m[1]} with ${m[2]}, but no single switch takes either player from ${m[2]} to ${m[1]}`);
+      }
+    }
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
@@ -4854,7 +4867,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // Review". The rule first shipped requiring the verb every time, so it
       // missed the exact sentence it was written for — my regression test had
       // paraphrased the defect and restored the verb.
-      for (const m of sentence.matchAll(/(?:\b(?:earns?|gets?|pays?|scores?|receives?|yields?|gives?)\s+|\band\s+)(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of|over|vs\.?|versus|not)\s+(-?\d+(?:\.\d+)?)\s+(?:against|facing|under)\s+/gi)) {
+      for (const m of sentence.matchAll(/(?:\b(?:earns?|gets?|pays?|scores?|receives?|yields?|gives?)\s+|\band\s+)(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of|over|vs\.?|versus|not)\s+(-?\d+(?:\.\d+)?)\s+(?:against|facing|under|(?:when|if|once)\s+(?:(?:player\s+)?[AB]|the\s+[a-z]+)\s+(?:chooses|picks|plays|uses|takes|selects))\s+/gi)) {
         const at = (m.index ?? 0) + m[0].length;
         const opp = hits.find((h) => h.index >= at - 2 && h.index <= at + 3);
         if (!opp) continue;

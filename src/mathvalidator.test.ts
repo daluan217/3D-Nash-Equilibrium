@@ -1749,6 +1749,32 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['It is unclear whether B prefers the Market when A chooses the Station.', 'When A chooses the Station with probability 0.1, B prefers the Market.', 'It would be false that B prefers the Market against the Station.', 'The report would then say B prefers the Market against the Station.', 'B does better with the Market against the Station than against the Market.', 'Except against the Station, B prefers the Market.', 'Anything but when A plays the Station, B prefers the Market.', 'Apart from when A plays the Station, B prefers the Market.', 'B prefers the Market against the Market, and the Market against the Station would pay only -7.']) row(true, s, two('Market', 'Station'), [4, 7, 8, -1, -9, -10, -7, -3]);
 }
 
+// ── J2: "x rather than y" is two payoffs of one player that one switch separates (5 real records) ──
+// Truths by hand from the matrices printed beside the sentences; the true twin moves one figure to the cell the sentence names.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J2 ${truth ? 'true' : 'false'} contrast`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const bid = ['Bold', 'Steady', 'Tight', 'Flexible'], hub = ['Highway', 'Rail', 'North Hub', 'South Hub'], cam = ['Harbor', 'Ridge', 'Harbor', 'Ridge'], con = ['Rigid contract', 'Flexible contract', 'Standard review', 'Rush review'], aud = ['Full Audit', 'Limited Audit', 'Agree', 'Withdraw'];
+  const s1 = 'Birch’s Flexible bidding style does better than Tight whether Aster chooses Bold (-5 rather than -9) or Steady (8 rather than -6), so Birch has a dominant strategy.';
+  row(false, s1, bid, [-9, 7, -6, -6, -9, 8, -7, -5]); row(true, s1, bid, [-9, 7, -6, -6, -9, -5, -6, 8]);
+  const s2 = 'Rail is A’s dominant choice: it pays 7 rather than -3 at North Hub and 5 rather than 5 at South Hub, whether B routes through North Hub or South Hub.', s2t = s2.replace('5 rather than 5', '7 rather than 5');
+  row(false, s2, hub, [-3, 5, 7, 7, -2, 0, 5, 4]); row(true, s2t, hub, [-3, 5, 7, 7, -2, 0, 5, 4]);
+  const s3 = 'Once A is pinned to the Ridge, B does better by choosing the Harbor, earning -5 rather than 5.';
+  row(false, s3, cam, [-2, -9, 3, -6, -8, 5, -5, -6]); row(true, s3.replace('than 5', 'than -6'), cam, [-2, -9, 3, -6, -8, 5, -5, -6]);
+  const s4 = 'The project lead has a genuine tradeoff: rigid pays 4 rather than -1 under standard review, while flexible pays 5 rather than 5 under rush review.';
+  row(false, s4, con, [4, -7, -1, 5, -1, -6, 9, 1]); row(true, s4.replace('5 rather than 5', '5 rather than -7'), con, [4, -7, -1, 5, -1, -6, 9, 1]);
+  const s5 = 'The operator has a dominant option: Agreed pays -8 rather than -9 when the manager uses Full Audit, and Agreed pays -9 rather than 2 when the manager uses Limited Audit.';
+  row(false, s5, aud, [3, -2, -8, 1, -8, -9, 9, 2]); row(true, s5.replace('pays -9', 'pays 9'), aud, [3, -2, -8, 1, -8, -9, 9, 2]);
+  // Every ordered pair of figures from one matrix: neighbours in a row or column of one player's table stand, all else falls.
+  const V = [1, 2, 3, 4, 5, 6, 7, 8], hand = new Set(['1,2', '1,3', '2,4', '3,4', '5,6', '5,7', '6,8', '7,8'].flatMap((p) => [p, p.split(',').reverse().join(',')]));
+  for (const x of V) for (const y of V) { row(hand.has(`${x},${y}`), `That choice pays ${x} rather than ${y}.`, bid, V); row(hand.has(`${x},${y}`), `The switch is worth it (${x} instead of ${y}).`, bid, V); }
+  // Two switches at once, a blend, a difference, a denial, a count: no such contrast.
+  for (const s of ['Both firms change course, earning 4 rather than 1.', 'With probability 0.5 on each, it pays 4 rather than 1.', 'The mix pays 2.5 rather than 1.', 'It never pays 4 rather than 1.', 'Neither firm ends up earning 4 rather than 1.', 'The firm is not getting 4 rather than 1.', 'On average it pays 4 rather than 1.', 'The game pays 4 rather than 1 more.']) row(true, s, bid, V);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
