@@ -1425,7 +1425,7 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
     // one or both columns ("pinned to X" at an equilibrium) or win one (bold launch), so a non-strict reading would flag them.
     ['Geometrically, A’s warped payoff surface has a level shelf when the officer assigns probability 0.1429 to Airlift, but there is no interior joint flat spot: the equilibrium lies on the edge because the officer is pinned to Convoy.', false, G(-9, -3, 3, -5, 7, 4, 7, -5), Lb('Direct Route', 'Detour', 'Airlift', 'Convoy')],
     ['The firm’s choice is pinned to Economy by the other firm’s network; if Firm B chooses Direct, Firm A does better with Express, while Firm B does better with Hub against Economy.', true, G(9, -4, 9, -7, 4, -1, -5, -9), Lb('Express', 'Economy', 'Hub', 'Direct')],
-    ['Geometrically, A’s payoff surface is a flat plane with no level shelf, so there is no interior joint flat spot; the equilibrium lies on the edge at the corner where A is pinned to Indoor.', true, G(1, 8, 1, 8, -2, 2, 9, -5), Lb('Indoor', 'Outdoor', 'Full Crew', 'Lean Crew')],
+    ['Geometrically, A’s payoff surface is a flat plane with no level shelf, so there is no interior joint flat spot; the equilibrium lies on the edge at the corner where A is pinned to Indoor.', false, G(1, 8, 1, 8, -2, 2, 9, -5), Lb('Indoor', 'Outdoor', 'Full Crew', 'Lean Crew')],
     ['At Indoor–Day, Indoor is A’s better response to Day and Day is B’s better response to Indoor; at Outdoor–Night, Night is B’s better response to Outdoor, while A gains nothing by switching to Indoor.', true, G(0, 9, -6, 9, 4, -6, -2, 3), Lb('Indoor', 'Outdoor', 'Day', 'Night')],
     ['There is no payoff tradeoff here: neither applicant needs to favor Online filing over Paper filing, nor does the clerk need to favor Automated review over Manual review.', true, G(-2, -2, -2, -2, -3, -3, -3, -3), Lb('Online filing', 'Paper filing', 'Automated review', 'Manual review')],
     ['The product manager prefers a bold launch whether the auditor conducts a full or light review, while the auditor prefers a full review whether the manager chooses a bold or cautious launch.', true, G(1, 8, -3, 7, -4, -9, -4, -8), Lb('Bold launch', 'Cautious launch', 'Full review', 'Light review')],
@@ -1676,6 +1676,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'There are three pure equilibria. The other two equilibria are easy to find.', G(-2, 7, -2, -8, -8, -8, 8, 6)); row(false, 'One equilibrium is a corner. The other two equilibria are easy to find.', one);
   row(true, 'One equilibrium condition binds A, and the other has B indifferent.', tie);
   row(true, 'One equilibrium pairs Bold Bid with Waive Inspection, and the other pairs Safe Bid with Inspect. There is also a mixed equilibrium.', three);
+}
+
+// ── F1: "there is no interior joint flat spot" where one exists (user ruling, Dec 24) ──
+// A spot exists iff A is level at some y inside (0,1) and B at some x inside (0,1); a player level at every mix is. Truths by hand from the four differences.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const L = ['North Patrol', 'South Patrol', 'North Route', 'South Route'];
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g); check(`F1 ${truth ? 'true' : 'false'} denial of a flat spot`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  // The approved S23 row is flagged for this claim alone: the same sentence without it stands.
+  const s23 = G(1, 8, 1, 8, -2, 2, 9, -5), i23 = validateProseDirections('Geometrically, A’s payoff surface is a flat plane with no level shelf, so there is no interior joint flat spot; the equilibrium lies on the edge at the corner where A is pinned to Indoor.', { row1: 'Indoor', row2: 'Outdoor', col1: 'Full Crew', col2: 'Lean Crew' }, s23);
+  check('F1 the S23 row is flagged for the flat spot only', i23.length === 1 && /denies an interior joint flat spot/.test(i23[0]), i23.join(' | '));
+  check('F1 the S23 row without the flat-spot claim stands', validateProseDirections('Geometrically, A’s payoff surface is a flat plane with no level shelf; the equilibrium lies on the edge at the corner where A is pinned to Indoor.', { row1: 'Indoor', row2: 'Outdoor', col1: 'Full Crew', col2: 'Lean Crew' }, s23).length === 0, '');
+  // Exists: B level everywhere and y* = 2/7; A level everywhere and x* = 7/9; both level everywhere; both roots inside (1/2, 1/2).
+  // Does not: y* = 0 (a12 = a22) with B level everywhere; A level everywhere and x* = 1 (b11 = b12); A never level; both dominant; A at 2/7 but B never.
+  const yes = [G(-2, 1, 8, -3, -8, -8, 3, 3), s23, G(0, 0, 0, 0, 0, 0, 0, 0), G(1, -1, -1, 1, -1, 1, 1, -1)];
+  const no = [G(-2, 1, 8, 1, -8, -8, 3, 3), G(1, 8, 1, 8, 2, 2, 9, -5), G(-2, 1, 8, 3, -8, -8, 3, 3), G(3, 1, 4, 2, 3, 4, 1, 2), G(-2, 1, 8, -3, 1, 2, 3, 5)];
+  const deny = ['A’s warped payoff surface becomes level when the captain uses the North Route with probability 0.2857, but there is no interior joint flat spot.', 'There is no joint interior flat spot, so the equilibria lie on the boundary.', 'The two surfaces have no joint interior flat spot.',
+    'Geometrically, A’s payoff is an unwarped flat plane that still slopes with B’s choice, with no flat shelf or interior joint flat spot.', 'There is no flat shelf for A or an interior joint flat spot.', 'The surfaces are not mirrors and there is no interior joint flat spot.', 'There is neither a shelf nor an interior joint flat spot.', 'The two surfaces do not share an interior flat spot.', 'The surfaces lack a joint interior flat spot.', 'There is no interior joint flat spot shared by both surfaces.', 'A’s surface becomes level at one mix, but this is not an interior joint flat spot.'];
+  for (const s of deny) { for (const g of yes) if (g !== yes[1] && g !== yes[2] && g !== yes[3] || !/0\.2857|slopes/.test(s)) row(false, s, g); for (const g of no) if (!/0\.2857|slopes|one mix/.test(s)) row(true, s, g); }
+  // No denial of the point: a corner is not it, there is a line of them, a condition, a denied denial, another place.
+  for (const g of [yes[0], yes[1]]) for (const s of ['The representative point lies on the boundary rather than at an interior joint flat spot.', 'One representative is x=1, y=0, a corner rather than an interior joint flat spot.', 'The reported equilibrium is not an interior joint flat spot.', 'There is no single interior joint flat spot but a whole line of them.', 'It is not true that there is no interior joint flat spot.', 'It would be wrong to say that there is no interior joint flat spot.', 'If there were no interior joint flat spot, the equilibria would lie on the boundary.', 'There is no interior joint flat spot at this corner.', 'The corner is neither a shelf nor an interior joint flat spot.', 'The two surfaces share an interior joint flat spot.']) row(true, s, g);
 }
 
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────

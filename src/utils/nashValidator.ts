@@ -4338,6 +4338,18 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     }
   }
 
+  // F1 (user ruling, 40 real records): a player who is level at every mix is level inside the square too, so "there is no interior joint flat
+  // spot" is false wherever the other player is level at some inner mix. "The equilibrium is not an interior joint flat spot" denies no such point.
+  {
+    const ADJ = String.raw`(?:(?:interior|inner|joint|shared|common|mutual)[\s,-]+)+flat\s+spots?\b(?!\s+(?:at|on|other|apart|besides|beyond|outside|off|here|there)\b)`;
+    const NO_SPOT = new RegExp(String.raw`\b(?:(?:no|lacks?\s+an?|without\s+an?)\s+${ADJ}|(?:no|lacks?\s+an?|without\s+an?)\s+(?:\w+\s+){0,2}shel(?:f|ves)\b[^.;:,]*?\bor\s+(?:an?\s+)?${ADJ}|(?:there\s+(?:is|are)|has|have|with)\s+neither\s+[^.;:]*?\bnor\s+(?:an?\s+)?${ADJ}|(?:not|n['’]t|never)\s+(?:have|share|form|create|produce)\s+an?\s+${ADJ}|(?:becomes?|is|goes)\s+level\b[^.;:]*?\bbut\s+(?:this|that|it)\s+is\s+not\s+an?\s+${ADJ})`, 'gi');
+    for (const m of text.matchAll(NO_SPOT)) {
+      if (/\b(?:if|unless|whether|suppose|were)\b[^,;:]*$/i.test(text.slice(clauseStart(text, m.index), m.index))) continue;
+      claimCount++;
+      if (describeGeometry(g).hasInteriorFlatSpot) issues.push(`prose denies an interior joint flat spot, but both players are indifferent at an interior point: "${m[0]}"`);
+    }
+  }
+
   // Deviation phrasing is read by the dedicated check below; the anchored
   // preference parser misreads "at <col> with <row>, X would want to …" as a
   // preference between the two named labels, so those clauses are its business
