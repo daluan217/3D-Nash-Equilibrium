@@ -1917,6 +1917,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'At Morning/Evening against Express, B is indifferent.', H, h); row(true, 'At Morning/Evening against Express, B is indifferent.', H, { ...h, b12: -3 });
 }
 
+// ── J10: at a pure equilibrium nobody wants to move, and a strict one ties nobody (real #9501, #13659, #13266) ──
+// All games below coordinate: (1,1) and (2,2) are the pure equilibria, both strict; a tie is put in by hand where a twin needs one.
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J10 ${truth ? 'true' : 'false'} pure outcome`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const g = { a11: 2, a12: -9, a21: -5, a22: 9, b11: 9, b12: -7, b21: -6, b22: -2 } as GamePayoffs, L = { row1: 'East Site', row2: 'West Site', col1: 'East Site', col2: 'West Site' };
+  row(false, 'In the pure equilibria, each vendor’s single site choice would make the other vendor want to move, so neither can safely settle on one site.', L, g);
+  row(true, 'In the pure equilibria, each vendor’s single site choice would make the other vendor want to stay, so neither moves.', L, g);
+  for (const v of ['switch', 'leave', 'deviate']) { row(false, `In both pure equilibria, one choice makes the other want to ${v}.`, L, g); row(true, `In both pure equilibria, neither choice makes the other want to ${v}.`, L, g); }
+  const h = { a11: 2, a12: 0, a21: 0, a22: 1, b11: 1, b12: 0, b21: 0, b22: 2 } as GamePayoffs, H = { row1: 'North Plaza', row2: 'South Plaza', col1: 'North Plaza', col2: 'South Plaza' };
+  row(false, 'At either of these fixed plans, neither operator wants to change sites, since the other is indifferent.', H, h);
+  row(true, 'At either of these fixed plans, neither operator wants to change sites, since the other is staying.', H, h);
+  // B ties at both pure equilibria: b12 = b11 and b21 = b22.
+  row(true, 'At either of these fixed plans, neither operator wants to change sites, since the other is indifferent.', H, { ...h, b12: 1, b21: 2 });
+  row(false, 'At both pure outcomes, nobody moves because the rival is indifferent.', H, h);
+  row(false, 'If South Plaza is chosen by one, each cafe does better by matching, but if both choose South Plaza or both choose North Plaza, either café can switch location without losing, so either location can be sustained with certainty.', H, h);
+  row(false, 'If both choose North Plaza or both choose South Plaza, either café can switch location without losing, so either location can be sustained with certainty.', H, h);
+  row(true, 'If both choose North Plaza or both choose South Plaza, neither café can switch location without losing, so either location can be sustained with certainty.', H, h);
+  row(false, 'If both choose South Plaza, either café can switch without losing.', H, { ...h, a21: 2, b12: 1 }); row(true, 'If both choose North Plaza, either café can switch without losing.', H, { ...h, a21: 2, b12: 1 });
+  row(false, 'If both choose North Plaza, either café can switch without losing.', H, { ...h, a21: 2 }); row(false, 'If both choose North Plaza, either café can switch without losing.', H, { ...h, b12: 1 });
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

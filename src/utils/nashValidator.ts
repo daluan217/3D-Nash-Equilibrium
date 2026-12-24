@@ -4658,6 +4658,17 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   // J9 (1 real record): "Once B uses X, either route is acceptable" says the other player's two options tie there.
   for (const [p, q, K] of [['A', 'B', [labels?.col1, labels?.col2]], ['B', 'A', [labels?.row1, labels?.row2]]] as const) for (const k of [1, 2] as const) if (K[k - 1]?.trim())
     say(new RegExp(String.raw`\b(?:once|when|if)\s+(?:player\s+)?${q}\s+\w+\s+(?:${labelPattern(K[k - 1])}),\s+either\s+[\w-]+\s+is\s+(?:equally\s+|just\s+as\s+)?(?:acceptable|fine|good)\b`, 'gi'), () => gap(p, k) !== 0, `calls ${p}'s two options equally good where one is better`);
+  // J10 (3 real records): at a pure equilibrium nobody wants to move; at a strict one nobody is indifferent or can switch without losing.
+  {
+    const cost = (p: 'A' | 'B', r: 1 | 2, c: 1 | 2) => (p === 'A' ? cellAOf(g, r, c) - cellAOf(g, (3 - r) as 1 | 2, c) : cellBOf(g, r, c) - cellBOf(g, r, (3 - c) as 1 | 2));
+    const pure = ([[1, 1], [1, 2], [2, 1], [2, 2]] as const).filter(([r, c]) => isPureNE(r, c));
+    say(/\bin\s+(?:the|both|either|each)\s+pure\s+equilibri(?:a|um),?\s+(?:(?!no\b|not\b|never\b|neither\b|nor\b|nothing\b|without\b)[\w'’-]+\s+){1,8}?makes?\s+the\s+other\s+(?:\w+\s+)?want\s+to\s+(?:move|switch|leave|deviate)\b/gi, () => pure.length > 0, 'has a player want to leave a pure equilibrium');
+    say(/\bat\s+(?:either|each|both)\s+(?:of\s+(?:these|those|the)\s+)?(?:pure|fixed|coordinated)\s+\w+,(?:(?!\bmix)[^.;:])*?\b(?:since|because|as)\s+the\s+(?:other|opponent|rival)(?:\s+(?!is\b)\w+)?\s+is\s+indifferent\b/gi, () => pure.some(([r, c]) => cost('A', r, c) > 0 && cost('B', r, c) > 0), 'has a player indifferent at a strict pure equilibrium');
+    const X = same ? [briefPattern(labels!.row1, labels!.row2), briefPattern(labels!.row2, labels!.row1)] : ['', ''], LAB = `(${X[0]}|${X[1]})`;
+    if (X[0] && X[1]) say(new RegExp(String.raw`\bif\s+both\s+\w+\s+${LAB}(?:\s+or\s+both\s+\w+\s+${LAB})?,\s+either\s+[^\s,;]+\s+can\s+(?:switch|change|move)\s+(?:\w+\s+)?without\s+(?:losing|loss|cost)\b`, 'gi'), (m) => [m[1], m[2]].some((l) => {
+      const o = !l ? null : new RegExp(`^(?:${X[0]})$`, 'i').test(l) ? 1 : 2; return !!o && (cost('A', o, o) > 0 || cost('B', o, o) > 0);
+    }), 'lets a player leave for free where leaving costs');
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
