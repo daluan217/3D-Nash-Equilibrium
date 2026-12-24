@@ -1840,6 +1840,25 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A’s payoff surface is a flat plane that always tilts toward the Full Audit.', L, plane); row(true, 'B’s surface always tilts one way.', L, none); row(true, 'Neither player finds that A’s surface always tilts.', L, zero);
 }
 
+// ── J5: one player's two stated probabilities sum to 1, in fractions and in "V each" (2 real records) ──
+// Truths by hand on games whose mix is the true one: A 2/3 and 1/3, B 1/3 and 2/3 | A 3/5 and 2/5, B 1/2 and 1/2.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J5 ${truth ? 'true' : 'false'} pair of probabilities`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const L = ['Direct Route', 'Detour', 'Direct Route', 'Detour'], N = ['North Corridor', 'South Corridor', 'North Corridor', 'South Corridor'], M = ['North Corridor', 'South Corridor', 'Early', 'Late'];
+  const g1 = [2, 0, 0, 1, -1, 0, 0, -2], g2 = [1, -1, -1, 1, -2, 0, 0, -3];
+  const each = (v: string) => `At the sole equilibrium, B mixes between the Direct Route and the Detour with probability ${v} each.`;
+  const HALF = [1, -1, -1, 1, -1, 1, 1, -1];
+  row(false, each('0.333'), L, HALF); row(false, each('one-third'), L, HALF); row(false, each('0.45'), L, HALF); row(true, each('0.5'), L, HALF); row(true, each('one-half'), L, HALF); row(true, each('1/2'), L, HALF);
+  row(false, 'A splits between the Detour and the Direct Route with probability 0.4 each.', L, HALF); row(true, 'A splits between the Detour and the Direct Route with probability 0.5 each.', L, HALF);
+  const fr = (a: string, b: string) => `At the sole equilibrium, A uses the North Corridor with probability ${a} and the South Corridor with probability ${b}.`;
+  for (const K of [N, M]) { row(false, fr('three-fifths', 'one-fifth'), K, g2); row(true, fr('three-fifths', 'two-fifths'), K, g2); row(false, fr('three-fifths', '0.3'), K, g2); row(true, fr('three-fifths', '0.4'), K, g2); }
+  row(true, 'A uses the Direct Route with probability two-thirds and B uses the Detour with probability two-thirds.', L, g1); row(true, 'A uses the Direct Route with probability two-thirds and the Detour with probability one-third.', L, g1);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

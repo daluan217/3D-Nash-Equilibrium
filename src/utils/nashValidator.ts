@@ -5421,6 +5421,22 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const NUMW: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
     const one = String.raw`(?:(one|two|three|four|five|six|seven|eight|nine)[-\s])?(half|third|quarter|fifth|sixth|eighth|tenth)s?`;
     const parse = (n: string | undefined, unit: string) => (n ? NUMW[n.toLowerCase()] : 1) * WORDF[unit.toLowerCase()];
+    // J5 (2 real records): "the North Corridor with probability three-fifths and the South Corridor with probability one-fifth", "mixes between X
+    // and Y with probability 0.333 each": one player's two options, so the figures sum to 1.
+    const VAL = String.raw`(?:${one}|(0?\.\d+|\d\s*/\s*\d+)(?![\d%/]))`, val = (n?: string, u?: string, d?: string) => { if (u) return parse(n, u); const [a, b] = d!.split('/').map(Number); return b ? a / b : a; };
+    for (const ls of [[labels?.row1, labels?.row2, 'Row'], [labels?.col1, labels?.col2, 'Col']]) {
+      if (!ls[0]?.trim() || !ls[1]?.trim() || ls[0].trim().toLowerCase() === ls[1].trim().toLowerCase()) continue;
+      const [p1, p2] = [1, 2].map((k) => `(?:${labelPattern(ls[k - 1]!)}|${ls[2]}\\s+${k}\\b)`);
+      for (const [x, y] of [[p1, p2], [p2, p1]]) {
+        for (const m of text.matchAll(new RegExp(String.raw`${x}\s+with\s+(?:an?\s+)?probability\s+(?:of\s+)?${VAL}\s+(?:and|but)\s+${y}\s+with\s+(?:an?\s+)?probability\s+(?:of\s+)?${VAL}(?![-\w])`, 'gi'))) {
+          const a = val(m[1], m[2], m[3]), b = val(m[4], m[5], m[6]); if (!m[2] && !m[5]) continue;   // two decimals: the check below
+          claimCount++; if (Math.abs(a + b - 1) > 5e-3) issues.push(`prose gives one player's two options probabilities that sum to ${(a + b).toFixed(3)}, not 1: "${m[0]}"`);
+        }
+        for (const m of text.matchAll(new RegExp(String.raw`\b(?:mix\w*|randomi\w*|split\w*)\s+(?:between\s+)?${x}\s+and\s+${y}\s*,?\s+(?:with|at)\s+(?:an?\s+)?probabilit(?:y|ies)\s+(?:of\s+)?${VAL}\s+(?:on\s+|for\s+)?each\b`, 'gi'))) {
+          const v = val(m[1], m[2], m[3]); claimCount++; if (Math.abs(2 * v - 1) > 5e-3) issues.push(`prose gives each of one player's two options probability ${+v.toFixed(4)}, which sum to ${(2 * v).toFixed(3)}, not 1`);
+        }
+      }
+    }
     const SPLIT = new RegExp(String.raw`\b${one}\s*(?:/|\s+(?:and|to|vs\.?|versus)\s+)\s*${one}\s+(?:split|mix|mixture|odds)\b`, 'gi');
     for (const m of text.matchAll(SPLIT)) {
       const a = parse(m[1], m[2]), b = parse(m[3], m[4]);
