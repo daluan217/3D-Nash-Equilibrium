@@ -4572,7 +4572,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const OPENS = /(?:^|[.!?,;:—(]|\b(?:and|while|whereas|so|yet|because|since|that|though|although|thus|hence|then|(?<!\b(?:any\w*|all|cases|always)\s+)but))\s*$/i;   // not "anything but when …", "except against …"
     const judge = (who: string, opp: string, ps: readonly ('A' | 'B')[], all: boolean) => {
       const p = ps[0], q = p === 'A' ? 'B' : 'A', LP = `(?:${pat(p, 1)}|${pat(p, 2)})`, LO = `(?:${pat(q, 1)}|${pat(q, 2)})`;
-      const FR = String.raw`(?:(?:against|versus|facing)\s+(?:${opp}['’]s\s+)?|(?:when|whenever|if|once|after)\s+${opp}\s+(?:${ACT})?)(${LO})`;
+      const FR = String.raw`(?:(?:against|versus|facing)\s+(?:${opp}['’]s\s+)?|(?:when|whenever|if|once|after)\s+${opp}\s+(?:${ACT}|is\s+(?:pinned|committed|locked)\s+(?:in)?to\s+)?)(${LO})`;   // J14 (1 real record): is pinned to
       const CL = String.raw`(?:${who}(?:\s+(?:likewise|also|similarly|always|still|instead|then|strictly|itself))*\s+(?:prefers?|favou?rs?|(?:do(?:es)?|is|are|fares?)\s+better)\s+(?:(?:off|by|with|at|in|on|to|choosing|using|playing|picking|taking|running|going|parking|opening|running)\s+)*|it\s+is\s+better\s+for\s+${who}\s+to\s+${ACT})(${LP})(?:\s+(?:to|over|than|rather\s+than|instead\s+of)\s+(?:with\s+)?${LP})?`;
       const say = (at: number, end: number, o: string, f: string) => {
         const pre = text.slice(clauseStart(text, at, '.;:?!'), at), seg = pre.split(/,|\b(?:but|while|whereas|and|so)\b/i).pop()! + text.slice(at, end).replace(/^(?:if|when)\b/i, '');

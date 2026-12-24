@@ -1983,6 +1983,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A pure equilibrium does not have the shops choosing Low Price together.', H, p);
 }
 
+// ── J14: "Once B is pinned to X, A does better with Y" is a best reply (real #13734, shared labels) ──
+// By hand: against B's Full Readiness A gets 4 from Full and -1 from Restricted; against Restricted, -7 and 5. B's Full pays -1 over -6 and 9 over 1.
+{
+  const g = { a11: 4, a12: -7, a21: -1, a22: 5, b11: -1, b12: -6, b21: 9, b22: 1 } as GamePayoffs, L = { row1: 'Full Readiness', row2: 'Restricted Readiness', col1: 'Full Readiness', col2: 'Restricted Readiness' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`J14 ${truth ? 'true' : 'false'} pinned frame`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'Once B is pinned to Full Readiness, A does better with Restricted Readiness than with Full Readiness, so the sole equilibrium has both teams choose Full Readiness.');
+  row(true, 'Once B is pinned to Full Readiness, A does better with Full Readiness than with Restricted Readiness, so the sole equilibrium has both teams choose Full Readiness.');
+  for (const w of ['pinned to', 'committed to', 'locked into']) { row(false, `Once B is ${w} Full Readiness, A prefers Restricted Readiness.`); row(true, `Once B is ${w} Full Readiness, A prefers Full Readiness.`); row(false, `If B is ${w} Restricted Readiness, A prefers Full Readiness.`); row(true, `If B is ${w} Restricted Readiness, A prefers Restricted Readiness.`); }
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
