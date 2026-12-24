@@ -1648,6 +1648,36 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The solver reported two corners, and both equilibria reported here use the Day crew.', tie); row(true, 'The solver reported two corners, and both equilibria use the Day crew.', tie); row(true, 'There are two pure equilibria. Both equilibria are corners.', tie); row(true, 'There is a continuum, not both equilibria alone.', tie);
 }
 
+// ── M1: a count names its kind itself, or an earlier sentence does; "one equilibrium …, the other …" counts two ──
+// Real records, false: M1a two pure and one mixed; M2a-e a continuum each.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const row = (truth: boolean, s: string, g: GamePayoffs, L = ['Bold Bid', 'Safe Bid', 'Inspect', 'Waive Inspection']) => { const O = { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }; const i = [...validateProseDirections(s, O, g), ...validateProseClaims(null, s, g, computeAllNE(g), hasEquilibriumContinuum(g), O).issues]; check(`M1 ${truth ? 'true' : 'false'} count by kind`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  const three = G(-1, 4, 1, -6, -4, 3, 9, 5), tie = G(-4, 4, -4, -2, 4, -3, 3, -1), one = G(5, 5, 0, 0, 5, 0, 5, 0), mix = G(1, 0, 0, 3, 0, 3, 2, 0);
+  row(false, 'Geometrically, the interaction warps A’s surface, and the two mixed equilibria meet at an interior joint flat spot, with B’s surface having its own shape rather than mirroring A’s.', three, ['Downtown', 'Campus', 'Downtown', 'Campus']);
+  row(false, 'There are two pure equilibria: both firms choose Economy, and both choose Express. The other two equilibria are mixed: A chooses Express with probability 0.923 and Economy with probability 0.077, while B chooses Express with probability 0.8 and Economy with probability 0.2.', G(5, -9, 3, -1, -3, -4, -8, 4), ['Express', 'Economy', 'Express', 'Economy']);
+  row(false, 'One equilibrium pairs Safe Bid with Inspect, and the other pairs Bold Bid with Inspect: once Inspect is chosen, the contractor gets the same payoff from either bid.', tie);
+  row(false, 'In one equilibrium, the administrator chooses Full rollout and the insurer chooses Review; in the other, the administrator chooses Pilot and the insurer chooses Review.', G(-3, -1, -3, 7, 9, 9, -3, -6), ['Pilot', 'Full rollout', 'Review', 'Auto-approve']);
+  row(false, 'One equilibrium pairs Expand with Launch, where neither manager gains by switching alone. The other pairs Conserve with Inspect, where again neither manager gains by switching alone.', G(-3, 6, -1, -3, -3, 6, -7, -7), ['Expand', 'Conserve', 'Inspect', 'Launch']);
+  row(false, 'One equilibrium is Economy Plan against Economy Plan: A gets 6 instead of -4 by staying with Economy, while B gets 9 instead of 5 by staying with Economy. The other is Premium Plan against Premium Plan: B gets 3 rather than -8 by staying Premium.', G(-3, -4, -3, 6, 3, -8, 5, 9), ['Premium Plan', 'Economy Plan', 'Premium Plan', 'Economy Plan']);
+  row(false, 'One equilibrium has the team choose Field Study and the board choose Private Grant. The other equilibrium has the team choose Field Study and the board choose Public Grant.', G(-7, 6, -7, -1, 9, 9, -8, -5), ['Field Study', 'Lab Study', 'Public Grant', 'Private Grant']);
+  // M1: a 2x2 game has no mixed equilibrium, one, or a continuum.
+  for (const g of [three, tie, one, mix]) { for (const s of ['So the two mixed equilibria balance both players.', 'Both mixed equilibria are interior.', 'The two equilibria are mixed.', 'Both equilibria are mixed.', 'All three mixed equilibria are interior.']) row(false, s, g); row(true, 'The game does not have two mixed equilibria.', g); }
+  // M3: "pure" behind the count is a claim about it, not an earlier count of pure ones.
+  for (const s of ['Both equilibria are pure.', 'The two equilibria are pure.', 'The two equilibria lie at corners, because both players use pure strategies.', 'Both equilibria sit at corners because the firms use pure plans.', 'All three equilibria are pure.']) { row(false, s, one); row(false, s, mix); }
+  for (const s of ['Both equilibria are pure.', 'All three equilibria lie at corners.']) row(false, s, tie);
+  row(true, 'There are two pure equilibria and one mixed equilibrium. Both pure equilibria are strict.', three); row(true, 'The mixed equilibrium is interior; the other two equilibria are pure.', three); row(true, 'All three equilibria leave neither player a gain from switching.', three);
+  row(true, 'The game has three pure equilibria. Geometrically, all three equilibria are at corners rather than at an interior joint flat spot.', G(-2, 7, -2, -8, -8, -8, 8, 6)); row(true, 'There are two pure equilibria. The two equilibria are pure.', tie);
+  // M2, the true uses: the pure ones, the reported ones, the other player, several of a continuum.
+  row(true, 'There is also a mixed equilibrium in which each player uses either option with probability 0.5; against one equilibrium choice, it holds the other player indifferent, so the probabilities are chosen from the other player’s payoffs.', G(7, 0, 3, 4, 4, 1, -5, -2), ['Expedite', 'Full Study', 'Early Review', 'Late Review']);
+  row(true, 'One pure equilibrium pairs Safe Bid with Inspect, and the other pairs Bold Bid with Inspect.', tie); row(true, 'One reported equilibrium pairs Safe Bid with Inspect, and the other pairs Bold Bid with Inspect.', tie); row(true, 'There are two pure equilibria. One equilibrium pairs Safe Bid with Inspect, and the other pairs Bold Bid with Inspect.', tie);
+  row(true, 'One equilibrium pairs Safe Bid with Inspect, and another pairs Bold Bid with Inspect.', tie); row(true, 'One equilibrium pairs Safe Bid with Inspect, where one player gains nothing by switching while the other loses.', tie); row(true, 'One equilibrium pairs Bold Bid with Inspect. The other player has nothing to gain there.', tie);
+  row(false, 'One pure equilibrium pairs Safe Bid with Inspect, and the other pairs Bold Bid with Inspect.', one); row(false, 'One equilibrium is mixed, and the other is pure.', mix); row(false, 'At one mixed equilibrium, both mix; at the other, neither does.', three);
+  row(true, 'There are three pure equilibria. The other two equilibria are easy to find.', G(-2, 7, -2, -8, -8, -8, 8, 6)); row(false, 'One equilibrium is a corner. The other two equilibria are easy to find.', one);
+  row(true, 'One equilibrium condition binds A, and the other has B indifferent.', tie);
+  row(true, 'One equilibrium pairs Bold Bid with Waive Inspection, and the other pairs Safe Bid with Inspect. There is also a mixed equilibrium.', three);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

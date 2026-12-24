@@ -4310,16 +4310,27 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       issues.push(`prose calls the equilibrium the sole one, but the game has ${show(many)}`);
       claimCount++;
     }
+    const ofKind = (kd: string) => (cont && kd === 'mixed' ? Infinity : ne.filter((e) => e.type === kd).length);
     // A kind or a place ("two pure equilibria", "two equilibria in pure strategies", "one equilibrium at X") counts only some of them.
-    for (const c of text.matchAll(/\b(?:(?:there\s+(?:is|are)|(?:the|this)\s+game\s+(?:therefore\s+|thus\s+)?has)\s+(?:exactly\s+|only\s+|just\s+)?(one|two|three|four)\s+(?:nash\s+)?equilibri(?:um|a)\b(?=\s*[:.;]|\s*,(?!\s*(?:and|plus|with)\b)|\s*$)|(?<!\b(?:not|than)\s+)(?:the\s+(?:game['’]s\s+)?(?=two|three|four)|(?=both))(two|three|four|both)\s+(pure(?:-strategy)?\s+)?(?:nash\s+)?equilibria\b(?!\s+(?:in|at|on|with|where|that|which|whose|of|from|under|(?:just\s+|already\s+)?(?:reported|listed|shown|named|found|given|described|mentioned)|above|below|here)\b))(?![^.]*\b(?:another|second|other\s+equilibri\w+|plus|besides|also|both\s+pure\b[^.]*\bmixed)\b)/gi)) {
-      const w = (c[1] ?? c[2]).toLowerCase(), k = ['one', 'two', 'three', 'four'].indexOf(w === 'both' ? 'two' : w) + 1; claimCount++;
+    for (const c of text.matchAll(/\b(?:(?:there\s+(?:is|are)|(?:the|this)\s+game\s+(?:therefore\s+|thus\s+)?has)\s+(?:exactly\s+|only\s+|just\s+)?(one|two|three|four)\s+(?:nash\s+)?equilibri(?:um|a)\b(?=\s*[:.;]|\s*,(?!\s*(?:and|plus|with)\b)|\s*$)|(?<!\b(?:not|than)\s+)(?:(?:the|all)\s+(?:game['’]s\s+)?(?:other\s+)?(?=two|three|four)|(?=both))(two|three|four|both)\s+((?:pure|mixed)(?:-strategy)?\s+)?(?:nash\s+)?equilibria\b(?!\s+(?:in|at|on|with|where|that|which|whose|of|from|under|(?:just\s+|already\s+)?(?:reported|listed|shown|named|found|given|described|mentioned)|above|below|here)\b))(?![^.]*\b(?:another|second|other\s+equilibri\w+|plus|besides|also|both\s+pure\b[^.]*\bmixed)\b)/gi)) {
+      const w = (c[1] ?? c[2]).toLowerCase(), k = ['one', 'two', 'three', 'four'].indexOf(w === 'both' ? 'two' : w) + 1, rest = text.slice(c.index + c[0].length); claimCount++;
+      // M1-M3: what is counted is named by the phrase itself ("the two mixed equilibria", "both equilibria are pure") or by an EARLIER sentence.
+      const own = c[3]?.slice(0, c[3].search(/\W/)).toLowerCase(), kind = own ?? /^\s+(?:therefore\s+|thus\s+)?are\s+(?:both\s+|all\s+)?(pure|mixed)\b/i.exec(rest)?.[1].toLowerCase();
+      if (kind && k !== ofKind(kind) && (kind === 'pure' || !contrast)) { issues.push(`prose counts ${w} ${kind} equilibria, but the game has ${show(ofKind(kind))}`); continue; }
+      const earlier = /\b(?:pure|reported|listed)\b/i.test(text.slice(0, c.index));
       // C1 (7 real records): "both equilibria" points back; it counts them all unless the report spoke of pure or reported ones.
-      if (w === 'both' && /\b(?:pure|reported|listed)\b/i.test(text)) continue;
-      // K3, K4 (real records): "making the two equilibria X and Y", "The two pure equilibria are …": pure ones are always countable. After "two
-      // pure equilibria", a later "the two equilibria lie at corners" means those.
-      const read = c[1] || c[3] || ((cont || k > truthCount) && (/^\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b/i.test(text.slice(c.index + c[0].length)) || !/\bpure\b/i.test(text)));
-      const has = c[3] ? ne.filter((e) => e.type === 'pure').length : truthCount;
-      if (k !== has && read && (c[3] || !contrast)) issues.push(`prose counts ${w} ${c[3] ? 'pure ' : ''}equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(has)}`);
+      if (own || ((kind || /^(?:both|all|the\s+other)\b/i.test(c[0])) && earlier)) continue;
+      // K3 (real records): "making the two equilibria X and Y". After "two pure equilibria", a later "the two equilibria lie at corners" means those.
+      const read = c[1] || ((cont || k > truthCount) && (/^\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b/i.test(rest) || !earlier));
+      if (k !== truthCount && read && !contrast) issues.push(`prose counts ${w} equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(truthCount)}`);
+    }
+    // M2 (9 real records on a continuum): "One equilibrium pairs X and Y, and the other pairs …" counts two.
+    {
+      const does = String.raw`(?=\s*,|\s+(?:has|pairs|puts|combines|matches|joins|involves|features|lies|sits|occurs|is\s+(?:pure|mixed|at|\(|(?:the\s+)?(?:${pats([labels?.row1, labels?.row2, labels?.col1, labels?.col2])})))(?!\w))`, eq = String.raw`((?:pure|mixed)(?:-strategy)?\s+)?(?:nash\s+)?equilibrium\b`;
+      const one = new RegExp(String.raw`(?:^|[.;:,]\s+|\b(?:so|thus|therefore|and|that)\s+)(?:(?:in|at)\s+)?one\s+${eq}${does}(?=[^]*?(?:[.;:,]|\band|\bwhile|\bwhereas)\s+(?:(?:in|at)\s+)?the\s+other(?:\s+${eq}|${does}))`, 'i').exec(text);
+      if (one) claimCount++;
+      const has = one?.[1] ? ofKind(one[1].slice(0, one[1].search(/\W/)).toLowerCase()) : truthCount;
+      if (one && !contrast && has !== 2 && (has < 2 || cont) && !/\b(?:pure|reported|listed)\b/i.test(text.slice(0, one.index))) issues.push(`prose describes one equilibrium and "the other", but the game has ${show(has)}`);
     }
     // K6 (2 real records): "the two pure equilibria are the interior joint flat spot": that is one point, so never several equilibria.
     for (const c of text.matchAll(/\b(?:both|two|three|four)\s+(?:pure(?:-strategy)?\s+)?(?:nash\s+)?equilibria\s+(?:are|form|mark|(?:lie|sit|meet)\s+(?:at|on))\s+(?:the|an)\s+(?:interior\s+(?:joint\s+)?|joint\s+(?:interior\s+)?)flat\s+spot\b(?!['’]s)/gi)) {
