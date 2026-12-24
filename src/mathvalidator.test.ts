@@ -1969,6 +1969,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The two reported pure equilibria both use Budget: B uses Delay in one and Launch in the other.', P, { a11: 0, a12: 0, a21: 1, a22: 1, b11: 0, b12: 5, b21: 2, b22: 2 } as GamePayoffs);
 }
 
+// ── J13: "making X the only equilibrium", "choosing X together" (real #10202, #9397) ──
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J13 ${truth ? 'true' : 'false'} named outcome`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  // By hand: Advertise dominates for B, and against it A gets -3 from Premium Plan and 3 from Budget Plan.
+  const g = { a11: -3, a12: 8, a21: 3, a22: 6, b11: 6, b12: 3, b21: -3, b22: -9 } as GamePayoffs, L = { row1: 'Premium Plan', row2: 'Budget Plan', col1: 'Advertise', col2: 'Stay Quiet' };
+  row(false, 'Against Advertise, A does better with Budget Plan, making Premium Plan the only equilibrium.', L, g); row(true, 'Against Advertise, A does better with Budget Plan, making Budget Plan the only equilibrium.', L, g);
+  for (const w of ['sole', 'unique']) { row(false, `B always advertises, leaving Stay Quiet the ${w} equilibrium.`, L, g); row(true, `B always advertises, leaving Advertise the ${w} equilibrium.`, L, g); }
+  // By hand: against High the better price is Low (4 over 3, 3 over 0), against Low it is High (3 over 0, 5 over -2); h swaps A's rows' payoffs and B's.
+  const p = { a11: 3, a12: 3, a21: 4, a22: 0, b11: 0, b12: 3, b21: 5, b22: -2 } as GamePayoffs, h = { a11: 4, a12: 0, a21: 3, a22: 3, b11: 3, b12: 0, b21: -2, b22: 5 } as GamePayoffs, H = { row1: 'High Price', row2: 'Low Price', col1: 'High Price', col2: 'Low Price' };
+  const s = 'The two pure equilibria are the shops choosing High Price together and the shops choosing Low Price together.';
+  row(false, s, H, p); row(true, s, H, h); row(false, 'One pure equilibrium has the shops choosing Low Price together.', H, p); row(true, 'One pure equilibrium has the shops choosing Low Price together.', H, h);
+  row(true, 'A pure equilibrium does not have the shops choosing Low Price together.', H, p);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

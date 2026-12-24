@@ -4682,6 +4682,13 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     if (!l?.trim() || !theirs.every((o) => o?.trim()) || l.toLowerCase().match(/[a-z]{3,}/g)?.some((w) => theirs.some((o) => o!.toLowerCase().includes(w)))) continue;
     say(new RegExp(String.raw`(?<=\bequilibri(?:um|a)\b[^.;]*?(?:[:,]|\b(?:and|or|in\s+which|where|with|have|has))\s*)\bboth\s+(?:[^\s,;.]+\s+)?(?:choose|use|play|pick|take)\s+(?:${labelPattern(l)})(?=\s*(?:[.,;:]|$|(?:and|or)\s+both\b))`, 'gi'), () => true, `has both players choose an option only ${p} has`);
   }
+  // J13 (2 real records): "making Premium Plan the only equilibrium" needs a pure equilibrium that uses it; "the two pure equilibria are the shops
+  // choosing High Price together and …" needs both players on it.
+  for (const [p, o, l] of [['A', 1, labels?.row1], ['A', 2, labels?.row2], ['B', 1, labels?.col1], ['B', 2, labels?.col2]] as const) if (l?.trim() && !(same && p === 'B')) {
+    const uses = (r: 1 | 2, c: 1 | 2) => isPureNE(r, c) && (p === 'A' ? r === o || (same && c === o) : c === o);
+    say(new RegExp(String.raw`\b(?:making|leaving)\s+(?:${labelPattern(l)})\s+(?:as\s+)?(?:the|its)\s+(?:only|sole|single|unique)\s+(?:pure\s+)?equilibrium\b`, 'gi'), () => !([1, 2] as const).some((r) => ([1, 2] as const).some((c) => uses(r, c))), 'gives as the equilibrium an option no pure equilibrium uses');
+    if (same) say(new RegExp(String.raw`(?<=\bequilibri(?:um|a)\b[^.;]*?)\b(?:choosing|using|playing|picking)\s+(?:${labelPattern(l)})\s+together\b`, 'gi'), () => !isPureNE(o, o), 'puts both players on one option, which is no equilibrium');
+  }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
