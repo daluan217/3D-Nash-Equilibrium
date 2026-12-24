@@ -2006,6 +2006,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'The surfaces never level out: both always tilt toward Inspect and Waive Inspection.', H, h);
 }
 
+// ── J16: "whether B keeps X at -4 or picks Y at -9" (real #13456) ──
+// By hand: under B's legacy column the payoffs are -4, 6 (A) and -9, -4 (B); under its upgrade column 1, 7 and -4, 8. A's rows: -4, 1, -9, -4 and 6, 7, -4, 8.
+{
+  const g = { a11: -4, a12: 1, a21: 6, a22: 7, b11: -9, b12: -4, b21: -4, b22: 8 } as GamePayoffs, L = { row1: 'Keep legacy', row2: 'Upgrade', col1: 'Keep legacy', col2: 'Upgrade' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`J16 ${truth ? 'true' : 'false'} figure`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, "A's upgrade is better whether B keeps its legacy system at -4 or upgrades at -9, while B's upgrade is better whether A keeps its legacy system at -4 or upgrades at 1.");
+  row(true, "A's upgrade is better whether B keeps its legacy system at -4 or upgrades at 8, while B's upgrade is better whether A keeps its legacy system at -4 or upgrades at 7.");
+  row(false, "A's upgrade is better whether B keeps its legacy system at -4 or upgrades at -9."); row(false, "A's upgrade is better whether B keeps its legacy system at 8 or upgrades at 7."); row(false, "B's upgrade is better whether A keeps its legacy system at -4 or upgrades at 1.");
+  row(true, "A's upgrade is better whether B upgrades at 7 or keeps its legacy system at 6."); row(false, "A's upgrade is better whether B upgrades at 6 or keeps its legacy system at 7.");
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

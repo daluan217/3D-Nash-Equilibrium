@@ -4694,6 +4694,12 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   say(/\bequilibri(?:um|a)\s+(?:\w+\s+)?pairs?\s+([\w-]+)['’]s\s+[^.;,]*?\bwith\s+\1['’]s\b/gi, () => true, 'pairs a player with itself');
   if (!same) for (const [p, x, y] of [['A', labels?.row1, labels?.row2], ['B', labels?.col1, labels?.col2]] as const) if (x?.trim() && y?.trim()) for (const [u, v] of [[x, y], [y, x]])
     say(new RegExp(String.raw`\b(?:both|they)\s+(?:\w+\s+)?tilt\s+toward\s+(?:${labelPattern(u)})\s+and\s+(?:${labelPattern(v)})`, 'gi'), () => true, `tilts the two surfaces toward ${p}'s two options`);
+  // J16 (1 real record): "whether B keeps its legacy system at -4 or upgrades at -9": whoever's payoff each figure is, it is paid under that option.
+  for (const [p, l1, l2] of [['A', labels?.row1, labels?.row2], ['B', labels?.col1, labels?.col2]] as const) if (l1?.trim() && l2?.trim())
+    say(new RegExp(String.raw`\bwhether\s+(?:player\s+)?${p}\s+([^.;,\d]*?)\s+at\s+(-?\d+(?:\.\d+)?)\s+or\s+([^.;,\d]*?)\s+at\s+(-?\d+(?:\.\d+)?)(?![\d%]|\.\d)`, 'gi'), (m) => {
+      const one = new RegExp(labelPattern(l1), 'i').test(m[1]) || !new RegExp(labelPattern(l2), 'i').test(m[1]), paid = (o: 1 | 2, v: string) => ([1, 2] as const).some((q) => (p === 'A' ? [cellAOf(g, o, q), cellBOf(g, o, q)] : [cellAOf(g, q, o), cellBOf(g, q, o)]).includes(Number(v)));
+      return !paid(one ? 1 : 2, m[2]) || !paid(one ? 2 : 1, m[4]);
+    }, `gives a figure that option of ${p}'s never pays`);
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
