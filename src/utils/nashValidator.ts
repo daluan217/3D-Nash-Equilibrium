@@ -4644,6 +4644,14 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const r = pick(m[1], labels?.row1, labels?.row2), c = pick(m[2], labels?.col1, labels?.col2);
     if (r && c) { claimCount++; if (!isPureNE(r, c) && !issues.includes(notPure(r, c))) issues.push(notPure(r, c)); }
   }
+  /** One narrow wording and when it is false; a negated or supposed lead is no claim. */
+  const say = (re: RegExp, bad: (m: RegExpMatchArray) => boolean, what: string) => { for (const m of text.matchAll(re)) {
+    if (/\b(?:not|no|never|neither|nor|if|unless|whether|would|without)\b|n['’]t\b/i.test(text.slice(clauseStart(text, m.index!, '.;:,'), m.index))) continue;
+    claimCount++; if (bad(m)) issues.push(`prose ${what}: "${m[0]}"`);
+  } };
+  const gap = (p: 'A' | 'B', q: 1 | 2) => payoff(p, 1, q) - payoff(p, 2, q);
+  // J8 (1 real record): "leaving B's dominant option there" gives B one, whatever option is meant.
+  say(/(?<![\w'’])([AB])['’]s\s+dominant\s+(?:option|choice|strategy|action|move|plan)\b(?!,?\s+if\b)/g, (m) => gap(m[1] as 'A' | 'B', 1) * gap(m[1] as 'A' | 'B', 2) < 0, 'names a dominant option its player does not have');
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,

@@ -1885,6 +1885,22 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A plays Cooperate when B plays Advance with probability 0.75.'); row(true, 'A plays Defect when B plays Advance with probability 0.75.'); row(true, 'At the equilibrium A plays Cooperate with probability 0.4 when B plays Advance with probability 0.75.');
 }
 
+// ── J8: "B's dominant option" gives B one (real #10750) ──
+// By hand, #10750: A gains 11 and 2 from row 2 (dominant); B's column 1 gains 12 against row 1 and loses 2 against row 2 (none).
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J8 ${truth ? 'true' : 'false'} dominant option`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const g = { a11: -4, a12: 2, a21: 7, a22: 4, b11: 3, b12: -9, b21: -1, b22: 1 } as GamePayoffs, L = { row1: 'Small Fleet', row2: 'Large Fleet', col1: 'Central Hub', col2: 'Edge Hub' };
+  row(false, 'Once A chooses Large Fleet, Edge Hub gives B its operating advantage, leaving B’s dominant option there.', L, g);
+  row(true, 'Once A chooses Large Fleet, Edge Hub gives B its operating advantage, leaving B’s better option there.', L, g);
+  for (const n of ['option', 'choice', 'strategy']) for (const q of ["'", '’']) { row(false, `The equilibrium follows from B${q}s dominant ${n}.`, L, g); row(true, `The equilibrium follows from A${q}s dominant ${n}.`, L, g); }
+  row(true, 'The equilibrium does not follow from B’s dominant option.', L, g);
+  row(true, 'B’s dominant option, if it had one, would settle the game.', L, g);
+  row(true, 'If the game had B’s dominant option in it, B would always use it.', L, g); row(true, 'The outcome is reached without B’s dominant option.', L, g);
+  // B's own gains 12 and -2 become 12 and 0: weakly dominant, so not judged false.
+  row(true, 'The equilibrium follows from B’s dominant option.', L, { ...g, b22: -1 });
+  row(false, 'The equilibrium follows from A’s dominant option.', L, { ...g, a12: 5 });
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
