@@ -1699,6 +1699,56 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const g of [yes[0], yes[1]]) for (const s of ['The representative point lies on the boundary rather than at an interior joint flat spot.', 'One representative is x=1, y=0, a corner rather than an interior joint flat spot.', 'The reported equilibrium is not an interior joint flat spot.', 'There is no single interior joint flat spot but a whole line of them.', 'It is not true that there is no interior joint flat spot.', 'It would be wrong to say that there is no interior joint flat spot.', 'If there were no interior joint flat spot, the equilibria would lie on the boundary.', 'There is no interior joint flat spot at this corner.', 'The corner is neither a shelf nor an interior joint flat spot.', 'The two surfaces share an interior joint flat spot.']) row(true, s, g);
 }
 
+// ── J1: a best reply whose owner the sentence names, shared option words or not (20 real records) ──
+// Truths by hand from the two cells of the named column. False rows are the records' own sentences on their own matrices; the true twin negates
+// the claimant's payoffs, which reverses each strict preference.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J1 ${truth ? 'true' : 'false'} best reply`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const neg = (v: number[], who: string) => v.map((x, k) => (who.includes(k < 4 ? 'A' : 'B') ? 0 - x : x)), two = (a: string, b: string) => [a, b, a, b];
+  const REAL: [string, string, string[], number[]][] = [
+    ['B', 'While against the Station B prefers the Market.', two('Market', 'Station'), [4, 7, 8, -1, 5, 0, -7, -3]],
+    ['B', 'Against A’s Downtown, B does better at Riverside.', two('Downtown', 'Riverside'), [-3, 5, 1, 0, 5, -2, -9, 5]],
+    ['B', 'While against South B does better with South.', two('North route', 'South route'), [-7, 2, 6, -9, -9, 6, 7, 1]],
+    ['B', 'B likewise does better with Premium when A chooses Basic.', two('Premium lineup', 'Basic lineup'), [-2, -5, -8, 8, 3, 1, 1, 6]],
+    ['B', 'While against a Basic campaign B does better with a Full campaign.', two('Full campaign', 'Basic campaign'), [-6, 8, 7, -1, 6, 2, -3, 9]],
+    ['B', 'B is better at Ridge Camp against A’s Valley Camp.', two('Ridge Camp', 'Valley Camp'), [5, -3, -5, 8, 2, -9, 0, 7]],
+    ['B', 'If A chooses Waterfront, B does better at Station, so both trucks must mix.', two('Waterfront', 'Station'), [-4, 7, 4, 6, 4, -9, 1, 3]],
+    ['B', 'While against the Station, B does better at the Plaza.', ['Station', 'Park', 'Station', 'Plaza'], [-6, 5, 6, -1, -2, -8, -3, 9]],
+    ['B', 'Against A’s launch late, B does better by launching late.', two('Launch early', 'Launch late'), [3, 4, 2, 9, 0, 7, 4, 2]],
+    ['B', 'B’s tradeoff reverses: Riverside is better against A’s Central Plaza, while Central Plaza is better against A’s Riverside.', two('Central Plaza', 'Riverside'), [7, 4, -9, 0, 7, -7, 2, 8]],
+    ['AB', 'Each team prefers Routine against the other team’s Full exercise and Full exercise against its Routine drill.', two('Full exercise', 'Routine drill'), [-2, -5, -8, 8, 3, 1, 1, 6]],
+    ['AB', 'Against a Limited release, it is better for Northlight to choose Wide, while Southbank waits.', two('Wide release', 'Limited release'), [2, -8, -6, -5, 3, -1, -9, 2]],
+    ['AB', 'Bob prefers South Room when Alice chooses North Room.', two('North Room', 'South Room'), [2, 0, 0, 1, 1, 0, 0, 2]],
+    ['B', 'When A upgrades, B does better deploying.', ['Patch', 'Upgrade', 'Monitor', 'Deploy'], [-2, -3, 1, -6, -3, 0, 1, -1]],
+    ['B', 'Waiving inspection is better for B whether A takes the Direct Route or the Detour, so B is pinned to that option rather than mixing.', ['Direct Route', 'Detour', 'Inspect', 'Waive'], [-7, 0, -6, -8, 1, -5, 7, -4]],
+  ];
+  for (const [who, s, L, v] of REAL) { row(false, s, L, v); row(true, s, L, neg(v, who)); }
+  // Two claims, one of them false: the twin is a matrix where both hold.
+  const TWO: [string, string[], number[], number[]][] = [
+    ['A does better at South Window when B chooses North Window, but at South Window against South.', two('North Window', 'South Window'), [0, 2, 4, -3, 8, 4, -9, -8], [0, 2, 4, 3, 8, 4, -9, -8]],
+    ['A does better with South when B takes North, but with South when B takes South.', two('North Route', 'South Route'), [-6, 7, -3, 2, 4, 8, 1, -4], [-6, 1, -3, 2, 4, 8, 1, -4]],
+    ['B likewise prefers Advertise against Launch and Wait against Launch.', ['Launch', 'Wait', 'Advertise', 'Wait'], [-6, 5, -3, -4, -4, -6, -4, 8], []],
+    ['Once B uses On-site Support, A does better with Staged Deployment than Rapid Deployment, even against the Central Hub.', ['Rapid Deployment', 'Staged Deployment', 'Central Hub', 'On-site Support'], [-3, 0, -8, 6, -6, -3, -2, 1], [-3, 0, -1, 6, -6, -3, -2, 1]],
+    ['The startup prefers delaying at a low price, but choosing delay leaves the partner indifferent between a high and low price.', ['Launch now', 'Delay', 'Price high', 'Price low'], [-7, -8, 7, -5, 5, 7, 4, 7], [-7, -8, 7, -5, 5, 7, 7, 7]],
+    ['Choosing Delay leaves B indifferent.', ['Launch now', 'Delay', 'Price high', 'Price low'], [-6, -3, 7, -5, 5, 7, 4, 7], [-6, -3, 7, -5, 5, 7, 7, 7]],
+  ];
+  for (const [s, L, v, w] of TWO) { row(false, s, L, v); if (w.length) row(true, s, L, w); }
+  // Both players, every cell, both word orders: each claim true or false by its own column.
+  const L = two('North Route', 'South Route'), V = [5, -3, -5, -4, 2, -9, 0, 7], pay = (p: string, own: number, opp: number) => (p === 'A' ? V[2 * own + opp] : V[4 + 2 * opp + own]);
+  for (const p of ['A', 'B']) for (const own of [0, 1]) for (const opp of [0, 1]) {
+    const q = p === 'A' ? 'B' : 'A', t = pay(p, own, opp) > pay(p, 1 - own, opp), [x, y] = [L[own], L[opp]], [sx, sy] = [x.split(' ')[0], y.split(' ')[0]];
+    for (const s of [`Against ${q}’s ${y}, ${p} prefers ${x}.`, `${p} does better with ${sx} when ${q} takes ${sy}.`, `When ${q} chooses ${y}, ${p} also prefers the ${x} to the ${L[1 - own]}.`, `Facing ${sy}, ${p} is better off with ${sx}.`]) row(t, s, L, V);
+  }
+  // A name is false only when it is false for either player: this one holds for B, that one for A.
+  row(true, 'Bea prefers North when Ari chooses North.', two('North', 'South'), [0, 0, 1, 1, 2, 1, 0, 0]); row(true, 'Ari prefers South when Bea chooses North.', two('North', 'South'), [0, 0, 1, 1, 2, 1, 0, 0]);
+  // Not such a claim: a condition, a mix, a denial, a contrast of columns.
+  for (const s of ['It is unclear whether B prefers the Market when A chooses the Station.', 'When A chooses the Station with probability 0.1, B prefers the Market.', 'It would be false that B prefers the Market against the Station.', 'The report would then say B prefers the Market against the Station.', 'B does better with the Market against the Station than against the Market.', 'Except against the Station, B prefers the Market.', 'Anything but when A plays the Station, B prefers the Market.', 'Apart from when A plays the Station, B prefers the Market.', 'B prefers the Market against the Market, and the Market against the Station would pay only -7.']) row(true, s, two('Market', 'Station'), [4, 7, 8, -1, -9, -10, -7, -3]);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

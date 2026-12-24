@@ -2910,6 +2910,12 @@ function labelPattern(label: string): string {
   return `\\b(?:the\\s+|an?\\s+)?${words.join('[\\s-]+(?:the\\s+|an?\\s+)?')}\\b`;
 }
 
+/** One of a player's two options as prose names it: the label, or its first word when that word tells the two apart ("South" for "South Route"). */
+function briefPattern(label: string | undefined, other: string | undefined): string {
+  const [l, o] = [label?.trim() ?? '', other?.trim() ?? ''], [w, v] = [l.split(/\s+/)[0], o.split(/\s+/)[0]];
+  return !l || l.toLowerCase() === o.toLowerCase() ? '' : labelPattern(l) + (/\s/.test(l) && w.toLowerCase() !== v.toLowerCase() ? `|\\b(?:the\\s+|an?\\s+)?${escapeRe(w)}\\b` : '');
+}
+
 interface LabelHit { player: 'A' | 'B'; option: 1 | 2; index: number; length: number }
 
 /** Index after the last clause stop before `at`; a decimal point ("probability 0.5") is not a stop (S17c). */
@@ -4507,6 +4513,50 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         const own = no(m[1]); claimCount++;
         for (const p of ['A', 'B'] as const) for (const q of [1, 2] as const) if (payoff(p, own, q) <= payoff(p, (3 - own) as 1 | 2, q)) issues.push(`prose has the direction backwards: ${describe(p, own, q)}`);
       }
+  }
+  // J1 (20 real records): a best reply whose owner the sentence names, read claim by claim against its own frame: "against A's Riverside, B does
+  // better at Riverside", "… but with South when B takes South", "each team prefers Routine against the other team's Full exercise". Shared
+  // option words, and a short form ("South" for "South Route"), resolve once the owner is known; a person's name is false only if false for both.
+  {
+    const own = { A: [labels?.row1, labels?.row2, 'Row'], B: [labels?.col1, labels?.col2, 'Col'] } as const;
+    const pat = (p: 'A' | 'B', o: 1 | 2) => [briefPattern(own[p][o - 1], own[p][2 - o]), `${own[p][2]} ${o}\\b`].filter(Boolean).join('|');
+    const no = (p: 'A' | 'B', s: string): 1 | 2 => (new RegExp(`^(?:${pat(p, 1)})$`, 'i').test(s.trim()) ? 1 : 2);
+    const ACT = String.raw`(?:chooses?|picks?|plays?|uses?|runs?|takes?|selects?|opts?\s+for|goes\s+(?:to|with|for)|parks?\s+(?:at|in)|opens?\s+(?:at|in)|launches|locates?\s+(?:at|in))\s+`;
+    const NOT = String.raw`(?!\s*,?\s*(?:against|versus|facing|when|whenever|if|once|unless|whether|regardless|no\s+matter|only|except|to|over|than|rather|instead|at|under|with|more|less|or)\b)`;
+    const bad = /\b(?:not|never|neither|nor|if|unless|whether|suppose|would|false|probabilit\w*|mix\w*|percent|chance|likely|often|enough|same)\b|n['’]t\b|%/i;
+    const OPENS = /(?:^|[.!?,;:—(]|\b(?:and|while|whereas|so|yet|because|since|that|though|although|thus|hence|then|(?<!\b(?:any\w*|all|cases|always)\s+)but))\s*$/i;   // not "anything but when …", "except against …"
+    const judge = (who: string, opp: string, ps: readonly ('A' | 'B')[], all: boolean) => {
+      const p = ps[0], q = p === 'A' ? 'B' : 'A', LP = `(?:${pat(p, 1)}|${pat(p, 2)})`, LO = `(?:${pat(q, 1)}|${pat(q, 2)})`;
+      const FR = String.raw`(?:(?:against|versus|facing)\s+(?:${opp}['’]s\s+)?|(?:when|whenever|if|once|after)\s+${opp}\s+(?:${ACT})?)(${LO})`;
+      const CL = String.raw`(?:${who}(?:\s+(?:likewise|also|similarly|always|still|instead|then|strictly|itself))*\s+(?:prefers?|favou?rs?|(?:do(?:es)?|is|are|fares?)\s+better)\s+(?:(?:off|by|with|at|in|on|to|choosing|using|playing|picking|taking|running|going|parking|opening|running)\s+)*|it\s+is\s+better\s+for\s+${who}\s+to\s+${ACT})(${LP})(?:\s+(?:to|over|than|rather\s+than|instead\s+of)\s+(?:with\s+)?${LP})?`;
+      const say = (at: number, end: number, o: string, f: string) => {
+        const pre = text.slice(clauseStart(text, at, '.;:?!'), at), seg = pre.split(/,|\b(?:but|while|whereas|and|so)\b/i).pop()! + text.slice(at, end).replace(/^(?:if|when)\b/i, '');
+        if (bad.test(seg) || /^\s+(?:than\b|(?:with|at|more|less|about|roughly|exactly|half)\s+(?:an?\s+|than\s+)?(?:probabilit|\d|least|half|often|chance)|\d|(?:more|less)\s+(?:than|often)|most|often|would\b|will\b|(?:pay|give|earn|get|yield|cost|bring|mean|leave|make)s?\b|is\b)/i.test(text.slice(end)) || /\b(?:if|when|once|unless|whether|than)\s+$/i.test(pre)) return;
+        const x = no(p, o), y = no(q, f), wrong = ps.filter((r) => payoff(r, x, y) < payoff(r, (3 - x) as 1 | 2, y));   // a tie is left to the label-aware judge
+        claimCount++;
+        if (all ? wrong.length === ps.length : wrong.length) for (const r of wrong) { const s = `prose has the direction backwards: ${describe(r, x, y)}`; if (!issues.includes(s)) issues.push(s); }
+      };
+      const capital = (m: string | undefined) => !all || (!!m && /^[A-Z]/.test(m) && !/^(?:[AB]|The|It|Each|Both|Neither|Either|Everyone|Nobody|Row|Col)\b/.test(m) && !new RegExp(`^(?:${LP}|${LO})`, 'i').test(m));
+      const more = (end: number) => {   // "… and Y against Q", "but with South when B takes South": the same player's next claim
+        for (let m; (m = new RegExp(String.raw`^,?\s+(?:but|and|while|yet)\s+(?:(?:with|at|in|by|on)\s+)?(${LP})\s+${FR}`, 'i').exec(text.slice(end))); end += m[0].length) { say(end + m[0].search(/\S/), end + m[0].length, m[1], m[2]); }
+      };
+      const subj = (m: string) => new RegExp(String.raw`better\s+for\s+(\S+)|(?!it\s)(?<!\S)(\S+)\s+(?:(?:likewise|also|similarly|always|still|instead|then|strictly|itself)\s+)*(?:prefers?|favou?rs?|(?:do(?:es)?|is|are|fares?)\s+better)\b`, 'i').exec(m)?.slice(1).find(Boolean);
+      for (const m of text.matchAll(new RegExp(String.raw`(?<![\w'’-])${FR},?\s+${CL}${NOT}`, 'gi'))) if (capital(subj(m[0])) && OPENS.test(text.slice(0, m.index))) say(m.index, m.index + m[0].length, m[2] ?? m[3], m[1]);
+      for (const m of text.matchAll(new RegExp(String.raw`(?<![\w'’-])${CL}(?:,?\s+even)?\s+${FR}`, 'gi'))) if (capital(subj(m[0]))) { say(m.index, m.index + m[0].length, m[1], m[2]); more(m.index + m[0].length); }
+      if (ps.length > 1) return;
+      for (const m of text.matchAll(new RegExp(String.raw`(?<![\w'’-])(${LP})\s+is\s+better\s+against\s+(?:${opp}['’]s\s+(?=${LO})|(?=${own[q][2]}\s))(${LO})`, 'gi'))) say(m.index, m.index + m[0].length, m[1], m[2]);
+      // "Waiving inspection is better for B whether …" holds in both columns; "choosing Delay leaves the partner indifferent" levels the other player there.
+      for (const m of text.matchAll(new RegExp(String.raw`(?<![\w'’-])(${LP})(?:\s+[a-z]+)?\s+is\s+better\s+for\s+${who}\s+(?=(?:whether|regardless|no\s+matter|either\s+way)\b)`, 'gi'))) for (const y of [1, 2] as const) say(m.index, m.index + m[0].length, m[1], `${own[q][2]} ${y}`);
+      for (const m of text.matchAll(new RegExp(String.raw`\b(?:choosing|playing|picking|using)\s+(${LO})\s+(?:leaves|makes|keeps)\s+(?:${who}|the\s+(?!same)[a-z]+)\s+indifferent\b`, 'gi'))) {
+        const y = no(q, m[1]); if (new RegExp(`^(?:${LP})$`, 'i').test(m[1]) || bad.test(text.slice(clauseStart(text, m.index, '.;:?!'), m.index).split(/,|\b(?:but|while|and|so)\b/i).pop()! + text.slice(m.index, clauseEnd(text, m.index)))) continue;
+        claimCount++; if (payoff(p, 1, y) !== payoff(p, 2, y)) issues.push(`prose says ${p} is indifferent against opponent option ${y}, but ${describe(p, 1, y)}`);
+      }
+    };
+    for (const p of ['A', 'B'] as const) judge(`(?:player\\s+)?${p}`, `(?:player\\s+)?${p === 'A' ? 'B' : 'A'}`, [p], false);
+    if (same && labels!.row1!.trim().toLowerCase() !== labels!.row2!.trim().toLowerCase()) {
+      judge(String.raw`(?:each|both)(?:\s+[a-z]+)?`, String.raw`(?:its|the|their)\s+(?:rival|opponent|other)(?:\s+(?!plays|picks|uses|takes)[a-z]+)?`, ['A', 'B'], false);
+      judge(String.raw`[a-z][\w-]+`, String.raw`[a-z][\w-]+`, ['A', 'B'], true);
+    }
   }
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
