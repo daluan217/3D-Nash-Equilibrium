@@ -1993,6 +1993,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const w of ['pinned to', 'committed to', 'locked into']) { row(false, `Once B is ${w} Full Readiness, A prefers Restricted Readiness.`); row(true, `Once B is ${w} Full Readiness, A prefers Full Readiness.`); row(false, `If B is ${w} Restricted Readiness, A prefers Full Readiness.`); row(true, `If B is ${w} Restricted Readiness, A prefers Restricted Readiness.`); }
 }
 
+// ── J15: an outcome, and the pair of surfaces, take one option from each player (real #10520, #10590) ──
+{
+  const row = (truth: boolean, s: string, L: any, g: GamePayoffs) => { const i = validateProseDirections(s, L, g); check(`J15 ${truth ? 'true' : 'false'} one option each`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const g = { a11: 2, a12: 0, a21: 0, a22: 1, b11: 1, b12: 0, b21: 0, b22: 2 } as GamePayoffs, L = { row1: 'Cafe', row2: 'Park', col1: 'Cafe', col2: 'Park' };
+  row(false, 'The two pure equilibria pair Bea’s Café with Bea’s Café or Bea’s Park, while Ari’s Café with Ari’s Park.', L, g);
+  row(true, 'The two pure equilibria pair Bea’s Café with Ari’s Café and Bea’s Park with Ari’s Park.', L, g);
+  // By hand: Standard Plan pays 7 over -5 and 2 over -8, Waive Inspection 1 over -7 and 3 over -4: each surface tilts one way everywhere.
+  const h = { a11: 7, a12: 2, a21: -5, a22: -8, b11: -7, b12: 1, b21: -4, b22: 3 } as GamePayoffs, H = { row1: 'Standard Plan', row2: 'Experimental Plan', col1: 'Inspect', col2: 'Waive Inspection' };
+  const s = (x: string, y: string) => `The payoff surfaces are warped by the interaction, but they always tilt toward the ${x} and ${y} rather than forming a flat shelf, so the equilibrium lies at a corner rather than at an interior flat spot.`;
+  row(false, s('Standard Plan', 'Experimental Plan'), H, h); row(false, s('Experimental Plan', 'Standard Plan'), H, h); row(true, s('Standard Plan', 'Waive Inspection'), H, h);
+  row(false, 'The surfaces never level out: both always tilt toward Inspect and Waive Inspection.', H, h);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

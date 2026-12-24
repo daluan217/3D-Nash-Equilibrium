@@ -4689,6 +4689,11 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     say(new RegExp(String.raw`\b(?:making|leaving)\s+(?:${labelPattern(l)})\s+(?:as\s+)?(?:the|its)\s+(?:only|sole|single|unique)\s+(?:pure\s+)?equilibrium\b`, 'gi'), () => !([1, 2] as const).some((r) => ([1, 2] as const).some((c) => uses(r, c))), 'gives as the equilibrium an option no pure equilibrium uses');
     if (same) say(new RegExp(String.raw`(?<=\bequilibri(?:um|a)\b[^.;]*?)\b(?:choosing|using|playing|picking)\s+(?:${labelPattern(l)})\s+together\b`, 'gi'), () => !isPureNE(o, o), 'puts both players on one option, which is no equilibrium');
   }
+  // J15 (2 real records): "the two pure equilibria pair Bea's Café with Bea's Café"; "the surfaces … always tilt toward the Standard Plan and
+  // Experimental Plan", both A's. An outcome, and the pair of surfaces, take one option from each player.
+  say(/\bequilibri(?:um|a)\s+(?:\w+\s+)?pairs?\s+([\w-]+)['’]s\s+[^.;,]*?\bwith\s+\1['’]s\b/gi, () => true, 'pairs a player with itself');
+  if (!same) for (const [p, x, y] of [['A', labels?.row1, labels?.row2], ['B', labels?.col1, labels?.col2]] as const) if (x?.trim() && y?.trim()) for (const [u, v] of [[x, y], [y, x]])
+    say(new RegExp(String.raw`\b(?:both|they)\s+(?:\w+\s+)?tilt\s+toward\s+(?:${labelPattern(u)})\s+and\s+(?:${labelPattern(v)})`, 'gi'), () => true, `tilts the two surfaces toward ${p}'s two options`);
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
