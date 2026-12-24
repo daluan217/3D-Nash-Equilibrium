@@ -1859,6 +1859,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A uses the Direct Route with probability two-thirds and B uses the Detour with probability two-thirds.', L, g1); row(true, 'A uses the Direct Route with probability two-thirds and the Detour with probability one-third.', L, g1);
 }
 
+// ── J6: best replies cycle exactly when there is no pure equilibrium (3 real records) ──
+// Truths by hand: matching pennies cycles; the coordination, the anti-coordination and the dominance games have a pure equilibrium.
+{
+  const row = (truth: boolean, s: string, L: string[], v: number[]) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs;
+    const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g);
+    check(`J6 ${truth ? 'true' : 'false'} cycle`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  const L = ['North Room', 'South Room', 'East Room', 'West Room'], pennies = [1, -1, -1, 1, -1, 1, 1, -1], rest = [[2, 0, 0, 1, 1, 0, 0, 2], [-4, 0, 8, -2, -4, -2, 7, -5], [3, 1, 4, 2, 3, 4, 1, 2]];
+  for (const s of ['So these incentives cycle.', 'These responses cycle, so both must mix.', 'The best replies form a cycle.', 'Their responses keep cycling.', 'The incentives of the two firms cycle.', 'This cycle leaves neither side settled.', 'That response cycle makes both players mix.']) { row(true, s, L, pennies); for (const g of rest) row(false, s, L, g); }
+  for (const s of ['These incentives do not cycle.', 'If the incentives cycle, both must mix.', 'Rather than let the incentives cycle, the players settle.', 'The business cycle matters little.', 'This cycle route is short.']) for (const g of rest) row(true, s, L, g);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

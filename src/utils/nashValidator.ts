@@ -4370,6 +4370,12 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     }
   }
 
+  // J6 (3 real records): "so these incentives cycle", "this cycle creates two pure equilibria": best replies cycle exactly when no cell is one for both.
+  for (const m of text.matchAll(/\b(?:(?:incentives|(?:best\s+)?(?:responses|replies)|preferences)\s+(?:[^.;:,]{0,40}?\s)?(?:keep\s+)?(?:cycle|cycling|form\s+a\s+cycle)|(?:this|that)\s+(?:(?:best-)?(?:response|reply)\s+)?cycle\s+(?:creates|produces|gives|leaves|yields|means|makes))\b/gi)) {
+    if (/\b(?:not|no|never|neither|nor|if|unless|whether|would|rather\s+than|than|without)\b|n['’]t\b/i.test(text.slice(clauseStart(text, m.index, '.;:,'), m.index) + m[0])) continue;
+    claimCount++;
+    if (([1, 2] as const).some((r) => ([1, 2] as const).some((c) => isPureNE(r, c)))) issues.push(`prose says the best replies cycle, but a pure equilibrium exists`);
+  }
   // F1 (user ruling, 40 real records): a player who is level at every mix is level inside the square too, so "there is no interior joint flat
   // spot" is false wherever the other player is level at some inner mix. "The equilibrium is not an interior joint flat spot" denies no such point.
   {
