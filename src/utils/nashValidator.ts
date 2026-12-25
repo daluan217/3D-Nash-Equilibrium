@@ -3591,6 +3591,15 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   for (const [x, y] of [[labels?.row1, labels?.row2], [labels?.col1, labels?.col2]]) if (x?.trim() && y?.trim())
     text = text.replace(new RegExp(String.raw`\bat\s+(?:(?:${labelPattern(x)})\s*/\s*(?:${labelPattern(y)})|(?:${labelPattern(y)})\s*/\s*(?:${labelPattern(x)}))\s+(?=against\b)`, 'gi'), '');
   text = ownLabels(text, labels);
+  // J2R: "At the first equilibrium A earns 3 rather than 1" compares two outcomes, not two options in one column: where the second figure is what
+  // the opposite cell pays, it is true and goes, for every contrast judge below. The first figure stays, held to the cell the sentence names.
+  text = text.replace(/(?<![\d.])(-?\d+(?:\.\d+)?)\s*,?\s+(?:rather\s+than|instead\s+of)\s+(?:the\s+)?(-?\d+(?:\.\d+)?)(?=\s*(?:[,;:)!?]|\.(?!\d)|$))/gi, (m: string, n: string, w: string, at: number) => {
+    const s = text.slice(clauseStart(text, at, '.;:!?'), at), who = s.match(/(?<![\w'’])[AB](?![\w'’])/g)?.pop();
+    if (!/\b(?:equilibrium|outcome)\b/i.test(s) || /\b(?:against|facing|versus|when|if|once|whether|unless|stay\w*|switch\w*|mov\w+|deviat\w*|mix\w*)\b/i.test(s)) return m;
+    const named = (x?: string, y?: string) => { const [p, q] = [x, y].map((l) => new RegExp(pats([l]), 'i').test(s)); return p === q ? [1, 2] : p ? [1] : [2]; };
+    return named(labels?.row1, labels?.row2).some((r) => named(labels?.col1, labels?.col2).some((c) => (/\boutcome\b/i.test(s) || computeAllNE(g).some((e) => e.x === 2 - r && e.y === 2 - c))
+      && [cellAOf, cellBOf].some((pay, k) => who !== 'BA'[k] && pay(g, r, c) === Number(n) && pay(g, 3 - r, 3 - c) === Number(w)))) ? n : m;
+  });
   // R8 (real record): "Launch now option is better" is "Launch now is better"; the noun hid the claim.
   text = text.replace(new RegExp(String.raw`\b(${RL}|${CL})\s+(?:option|choice|strategy|action|move)\s+(?=(?:(?:also|still|always|clearly|likewise)\s+)?(?:is|does|pays|gives|earns|yields|beats|performs|fares|works)\b)`, 'gi'), '$1 ');
   if (![labels?.row1, labels?.row2].some((l) => l && [labels?.col1, labels?.col2].some((k) => k?.trim().toLowerCase() === l.trim().toLowerCase())))
@@ -4612,6 +4621,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       for (const m of sentence.matchAll(/(?:\b(?:pays?|paying|earns?|earning|gets?|getting|receives?|receiving|yields?|yielding|gives?|giving|scores?|and)\s+(?:(?:[AB]|it|them|her|him|only|just)\s+)?|\()(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of)\s+(-?\d+(?:\.\d+)?)(?!\d|\.\d|\s*(?:more|less|fewer|higher|lower|in|of|to|percent)\b)/gi)) {
         if (/\b(?:not|never|neither|nor)\b|n['’]t\b/i.test(sentence.slice(clauseStart(sentence, m.index, ',;:'), m.index))) continue;
         claimCount++;
+        // J2R: "A earns 1 rather than 3 because …": a sentence that names no option may set the equilibrium against the outcome both would have to leave it for.
+        if (/(?<![\w'’])[AB]\s+(?:only\s+)?$/.test(sentence.slice(0, m.index)) && !new RegExp(pats([labels?.row1, labels?.row2, labels?.col1, labels?.col2]), 'i').test(sentence) && computeAllNE(g).some((e) => e.type === 'pure' && [cellAOf, cellBOf].some((pay) => pay(g, 2 - e.x, 2 - e.y) === Number(m[1]) && pay(g, 1 + e.x, 1 + e.y) === Number(m[2])))) continue;
         if (!near(Number(m[1]), Number(m[2]))) issues.push(`prose contrasts ${m[1]} with ${m[2]}, but no single switch takes either player from ${m[2]} to ${m[1]}`);
       }
     }
@@ -5735,6 +5746,11 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         const beforeA = sentence.slice(Math.max(0, a.index - 30), a.index);
         if (/\b(?:against|versus|vs\.?|when|if|whether|prefers?|favou?rs?|better|best|between)\b[^,;:]*$/i.test(beforeA)) continue;
         const row = (a.player === 'A' ? a : b).option, col = (a.player === 'B' ? a : b).option;
+        // J2R: "… A earns 1 rather than the 3 it gets at X/Y": X/Y is the other outcome, and pays the second figure.
+        const away = /(?<![\d.])(-?\d+(?:\.\d+)?)(?:\s+(?:at|in)\s+(?:the|this|that)\s+(?:\w+\s+)?(?:equilibrium|outcome))?\s*,?\s+(?:rather\s+than|instead\s+of)\s+(?:the\s+)?(-?\d+(?:\.\d+)?)\s[^.;,:]*\b(?:at|with|in)\s+(?:the\s+)?$/i.exec(sentence.slice(0, a.index));
+        if (away && [cellAOf, cellBOf].some((pay) => pay(g, row, col) === Number(away[2]) && computeAllNE(g).some((e) => e.type === 'pure' && pay(g, 2 - e.x, 2 - e.y) === Number(away[1])))) continue;
+        // "…, although both would earn more at X/Y": the outcome both would leave the equilibrium for, checked as that.
+        if (/\b(?:both|each|they)\b[^.;:]*\bwould\b[^.;:]*\b(?:more|better|higher)\b[^.;:,]*\b(?:at|with|in|from)\s+(?:the\s+)?$/i.test(sentence.slice(0, a.index)) && computeAllNE(g).some((e) => e.type === 'pure' && [cellAOf, cellBOf].every((pay) => pay(g, row, col) > pay(g, 2 - e.x, 2 - e.y)))) continue;
         claimCount++;
         if (isPureNE(row, col) === denied) {
           issues.push(denied ? `prose denies (Row ${row}, Col ${col}) is an equilibrium, but neither player gains by switching` : `prose presents (Row ${row}, Col ${col}) as an equilibrium, but it is not: A pays ${cellAOf(g, row, col)} vs ${cellAOf(g, (3 - row) as 1 | 2, col)} switching rows, B pays ${cellBOf(g, row, col)} vs ${cellBOf(g, row, (3 - col) as 1 | 2)} switching columns`);

@@ -2017,6 +2017,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, "A's upgrade is better whether B upgrades at 7 or keeps its legacy system at 6."); row(false, "A's upgrade is better whether B upgrades at 6 or keeps its legacy system at 7.");
 }
 
+// ── J2R: "N rather than M" at an equilibrium compares it with another outcome, not with one player's other option ──
+// By hand: Expand/Match pays 3, 3 and Hold/Wait 1, 2, both pure equilibria; the other two cells pay 0. PD: Hold/Wait (1, 1) is the only one, Expand/Match pays 3 each.
+{
+  const L = ['Expand', 'Hold', 'Match', 'Wait'], S = ['North', 'South', 'North', 'South'], co = [3, 0, 0, 1, 3, 0, 0, 2], pd = [3, 0, 5, 1, 3, 5, 0, 1];
+  const row = (truth: boolean, s: string, v = co, l = L) => {
+    const g = { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs, i = validateProseDirections(s, { row1: l[0], row2: l[1], col1: l[2], col2: l[3] }, g);
+    check(`J2R ${truth ? 'true' : 'false'} outcome contrast`, (i.length === 0) === truth, `${s} ${JSON.stringify(v)} :: ${i.join(' | ')}`);
+  };
+  row(true, 'At the first equilibrium A earns 3 rather than 1.'); row(false, 'At the first equilibrium A earns 3 rather than 2.'); row(true, 'In the Match equilibrium B gets 3 rather than 2.'); row(false, 'In the Match equilibrium B gets 2 rather than 3.');
+  row(false, 'In the Match equilibrium B gets 3 rather than 1.'); row(false, 'In the Wait equilibrium B gets 3 rather than 2.'); row(true, 'In the Wait equilibrium B gets 2 instead of 3.'); row(false, 'In the Match equilibrium A gets 3 rather than 2.');
+  row(true, 'In the Expand equilibrium A gets 3 rather than 1.'); row(true, 'At the Match outcome A gets 3 rather than 1.'); row(true, 'The equilibrium at Hold and Wait pays B 2 rather than 3.'); row(true, 'The Expand/Match equilibrium pays A 3 rather than 1.');
+  row(true, 'The first equilibrium pays 3 rather than the 2.'); row(true, 'In the North equilibrium B gets 3 rather than 2.', co, S); row(false, 'In the South equilibrium B gets 3 rather than 2.', co, S);
+  row(true, 'At the equilibrium A earns 1 rather than 3.', pd); row(true, 'The outcome pays A 1 rather than 3.', pd); row(false, 'At the equilibrium A earns 3 rather than 1.', pd);
+  row(true, 'At the equilibrium A earns 1 rather than the 3 it gets at Expand/Match.', pd); row(false, 'At the equilibrium A earns 5 rather than the 3 it gets at Expand/Match.', pd); row(false, 'The equilibrium is Expand/Match rather than Hold/Wait.', pd);
+  // One switch is still one switch: a frame, a stay or a move names the other option in the same column.
+  row(false, 'Against Match, A gets 3 rather than 1.'); row(false, 'When B plays Match, the equilibrium pays A 3 rather than 1.'); row(false, 'At the first equilibrium A gets 3 rather than 1 by staying with Expand, so staying pays 3 rather than 1.'); row(true, 'In the Match equilibrium B gets 3 rather than 0.');
+  row(true, 'A earns 1 rather than 3 because neither player can trust the other.', pd); row(false, 'A earns 3 rather than 1 because neither player can trust the other.', pd); row(false, 'A earns 1 rather than 3 with Hold.', pd);
+  row(true, 'A earns 1 at the equilibrium rather than the 3 it gets at Expand/Match.', pd); row(false, 'A earns 5 at the equilibrium rather than the 3 it gets at Expand/Match.', pd); row(false, 'A earns 1 at the equilibrium rather than the 5 it gets at Expand/Match.', pd);
+  row(true, 'The only equilibrium is Hold/Wait, although both would earn more at Expand/Match.', pd); row(false, 'The only equilibrium is Hold/Wait, although both would earn more at Expand/Wait.', pd); row(false, 'The only equilibrium is Expand/Match, although both would earn more at Hold/Wait.', pd);
+  row(false, 'The equilibrium at Expand and Match pays 7 rather than 1.'); row(false, 'That choice pays 1 rather than 3.', pd); row(false, 'A earns 1 rather than 6 because neither player can trust the other.', [3, 0, 5, 1, 6, 8, 0, 2]);   // 6 is what B gets at Expand/Match
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
