@@ -4587,12 +4587,14 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const pat = (p: 'A' | 'B', o: 1 | 2) => [briefPattern(own[p][o - 1], own[p][2 - o]), `${own[p][2]} ${o}\\b`].filter(Boolean).join('|');
     const no = (p: 'A' | 'B', s: string): 1 | 2 => (new RegExp(`^(?:${pat(p, 1)})$`, 'i').test(s.trim()) ? 1 : 2);
     const ACT = String.raw`(?:chooses?|picks?|plays?|uses?|runs?|takes?|selects?|opts?\s+for|goes\s+(?:to|with|for)|parks?\s+(?:at|in)|opens?\s+(?:at|in)|launches|locates?\s+(?:at|in))\s+`;
+    // N7 (1 real record): "when A moves to Station". shortcut: the verbs real reports use here, extend when a new one shows up (an open list would read "avoids").
+    const AT = String.raw`(?:(?:moves|commits|switches)\s+to|settles\s+(?:on|at|in)|(?:is|stays|stages|stations)\s+(?:at|on|in|with)|focuses\s+on|schedules|submits|sends|offers|releases|searches|covers|staffs|emphasizes|posts|targets|promotes|reserves|builds|holds|keeps)`;
     const NOT = String.raw`(?!\s*,?\s*(?:against|versus|facing|when|whenever|if|once|unless|whether|regardless|no\s+matter|only|except|to|over|than|rather|instead|at|under|with|more|less|or)\b)`;
     const bad = /\b(?:not|never|neither|nor|if|unless|whether|suppose|would|false|probabilit\w*|mix\w*|percent|chance|likely|often|enough|same)\b|n['’]t\b|%/i;
     const OPENS = /(?:^|[.!?,;:—(]|\b(?:and|while|whereas|so|yet|because|since|that|though|although|thus|hence|then|(?<!\b(?:any\w*|all|cases|always)\s+)but))\s*$/i;   // not "anything but when …", "except against …"
     const judge = (who: string, opp: string, ps: readonly ('A' | 'B')[], all: boolean) => {
       const p = ps[0], q = p === 'A' ? 'B' : 'A', LP = `(?:${pat(p, 1)}|${pat(p, 2)})`, LO = `(?:${pat(q, 1)}|${pat(q, 2)})`;
-      const FR = String.raw`(?:(?:against|versus|facing)\s+(?:${opp}['’]s\s+)?|(?:when|whenever|if|once|after)\s+${opp}\s+(?:${ACT}|is\s+(?:pinned|committed|locked)\s+(?:in)?to\s+)?)(${LO})`;   // J14 (1 real record): is pinned to
+      const FR = String.raw`(?:(?:against|versus|facing)\s+(?:${opp}['’]s\s+)?|(?:when|whenever|if|once|after)\s+${opp}\s+(?:${ACT}|is\s+(?:pinned|committed|locked)\s+(?:in)?to\s+|${AT}\s+)?)(${LO})`;   // J14 (1 real record): is pinned to
       const CL = String.raw`(?:${who}(?:\s+(?:likewise|also|similarly|always|still|instead|then|strictly|itself))*\s+(?:prefers?|favou?rs?|(?:do(?:es)?|is|are|fares?)\s+better)\s+(?:(?:off|by|with|at|in|on|to|choosing|using|playing|picking|taking|running|going|parking|opening|running)\s+)*|it\s+is\s+better\s+for\s+${who}\s+to\s+${ACT})(${LP})(?:\s+(?:to|over|than|rather\s+than|instead\s+of)\s+(?:with\s+)?${LP})?`;
       const fits: Record<string, ('A' | 'B')[]> = {};   // J18 (1 real record): one name is one player, for whom all its claims must hold
       const say = (at: number, end: number, o: string, f: string, name = '') => {

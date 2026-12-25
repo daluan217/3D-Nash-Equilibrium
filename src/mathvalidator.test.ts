@@ -2204,6 +2204,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The value is 0.727 for both of A’s options.', zs); row(true, 'At that mix the game is worth 0.727 for each option of A’s.', zs);
 }
 
+// ── N7: "when A moves to Station, B prefers Station" (record #13989) ──
+// By hand: at A's Station B gets -2 from Town Square and -3 from Station; at A's Town Square -2 and -1. CO: both prefer to match.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, tr = G(-9, -5, -7, -7, -2, -1, -2, -3), co = G(2, 0, 0, 1, 1, 0, 0, 2);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Town Square', row2: 'Station', col1: 'Town Square', col2: 'Station' }, g); check(`N7 ${truth ? 'true' : 'false'} framed reply`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'When A moves to Station, B prefers Station, while when A moves to Town Square, B prefers Station; when A moves to Town Square, B prefers Station.', tr);
+  row(true, 'When A moves to Station, B prefers Town Square, while when A moves to Town Square, B prefers Station.', tr);
+  for (const v of ['moves to', 'commits to', 'stays at', 'submits', 'schedules', 'is at']) { row(true, `When A ${v} Station, B prefers Station.`, co); row(false, `When A ${v} Station, B prefers Station.`, tr); }
+  for (const v of ['avoids', 'leaves', 'eschews', 'rejects']) row(true, `When A ${v} Station, B prefers Station.`, tr);   // A is then at Town Square
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
