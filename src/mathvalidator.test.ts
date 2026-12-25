@@ -2252,6 +2252,14 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'Here both equilibria are strict.'); row(false, 'Expand/Wait and Hold/Wait are both equilibria.');
 }
 
+// ── J2T: the second figure of a no-option contrast (J2R) is checked too ──
+// By hand: Expand/Match is the only equilibrium and pays A 3, B 2.5; no choice pays A 2.5 against 1. PD: 1 is not "rather than 1".
+{
+  const row = (truth: boolean, s: string, ...v: number[]) => { const i = validateProseDirections(s, { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, { a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] } as GamePayoffs); check(`J2T ${truth ? 'true' : 'false'} no-option contrast`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'A gets 2.5 rather than 1 because neither player can trust the other.', 3, 2.5, 1, 0.5, 2.5, -1.5, 0, 0.5); row(false, 'A earns 1 rather than 1 because neither player can trust the other.', 3, 0, 5, 1, 3, 5, 0, 1);
+  row(true, 'A earns 1 rather than 3 because neither player can trust the other.', 3, 0, 5, 1, 3, 5, 0, 1);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
