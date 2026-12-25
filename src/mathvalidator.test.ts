@@ -2180,6 +2180,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'At Wait, each receives a lower payoff from switching.', bos);
 }
 
+// ── N5: "the equilibria lie on the boundary" where the whole square is one (record #11685) ──
+// By hand: every payoff is 0, so (1/2, 1/2) is an equilibrium too. BOS has the mixed (2/3, 1/3). EDGE: B always prefers Wait, A is level there: a whole edge and nothing inside.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, zero = G(0, 0, 0, 0, 0, 0, 0, 0), bos = G(2, 0, 0, 1, 1, 0, 0, 2), edge = G(3, 4, 0, 4, 0, 1, 0, 2);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, g); check(`N5 ${truth ? 'true' : 'false'} boundary`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'The payoff surfaces are flat and are upside-down copies of one another, so the equilibria lie on the boundary rather than at an interior flat shelf.', zero);
+  for (const s of ['The equilibria lie on the boundary.', 'The equilibria all sit on the edges of the board.']) { row(true, s, edge); row(false, s, bos); row(false, s, zero); }
+  row(true, 'The pure equilibria lie at corners.', bos); row(true, 'The equilibria do not all lie on the boundary.', bos); row(true, 'Two of the equilibria lie at corners.', bos); row(true, 'The equilibria lie at corners, except for the mixed one.', bos);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
