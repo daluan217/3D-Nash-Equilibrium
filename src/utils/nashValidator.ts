@@ -5047,7 +5047,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
         if (!own) continue;
         const better = Number(m[1]), worse = Number(m[2]);
         const mine = own.player === 'A' ? cellAOf(g, own.option, opp.option) : cellBOf(g, opp.option, own.option);
-        const alt = own.player === 'A' ? cellAOf(g, (3 - own.option) as 1 | 2, opp.option) : cellBOf(g, opp.option, (3 - own.option) as 1 | 2);
+        // J2X: "… when B chooses P rather than Q": the second figure is the same option's against Q.
+        const turn = hits.some((h) => h.player === opp.player && h.option !== opp.option && /^\s*,?\s*(?:rather\s+than|instead\s+of)\s+(?:the\s+|an?\s+)?$/i.test(sentence.slice(opp.index + opp.length, h.index)));
+        const alt = turn ? payoff(own.player, own.option, (3 - opp.option) as 1 | 2) : payoff(own.player, (3 - own.option) as 1 | 2, opp.option);
         claimCount++;
         // S24: after "B avoids X", "it earns N rather than M" may be X's figures or B's (playing X'): either order holds.
         const ita = own.option !== raw[hits.indexOf(own)].option && /\bit\b[^,;:]*$/i.test(sentence.slice(own.index + own.length, m.index));

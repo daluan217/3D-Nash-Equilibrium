@@ -2082,6 +2082,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['At Row 1 and Col 2, E[A] = 2.', 'At the equilibrium A would lose by switching: E[A] = 0.', 'E[A] = 2 against Col 2.', 'If B left the equilibrium, E[A] = 2.']) row(true, s);
   row(true, 'At the equilibrium a switch would leave A with E[A] = 0.');
 }
+// ── J2X: "with X, A earns 6 rather than -8 when B chooses P rather than Q" keeps X and changes B's option ──
+// By hand: against Match A gets 4 from Expand, 7 from Hold; against Wait, 1 and 2. B gets 3 / 5 from Match against Expand / Hold, 6 / 0 from Wait.
+{
+  const g = { a11: 4, a12: 1, a21: 7, a22: 2, b11: 3, b12: 6, b21: 5, b22: 0 } as GamePayoffs, L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`J2X ${truth ? 'true' : 'false'} change of column`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const o of ['rather than', 'instead of']) {
+    row(true, `With Expand, A earns 4 rather than 1 when B chooses Match ${o} Wait.`); row(false, `With Expand, A earns 4 rather than 7 when B chooses Match ${o} Wait.`); row(false, `With Expand, A earns 1 rather than 4 when B chooses Match ${o} Wait.`);
+    row(true, `Hold pays 7 rather than 2 against Match ${o} Wait.`); row(true, `With Wait, B earns 6 rather than 0 when A chooses Expand ${o} Hold.`); row(false, `With Wait, B earns 0 rather than 6 when A chooses Expand ${o} Hold.`);
+  }
+  row(true, 'With Hold, A earns 7 rather than 4 when B chooses Match.'); row(false, 'With Hold, A earns 7 rather than 2 when B chooses Match.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
