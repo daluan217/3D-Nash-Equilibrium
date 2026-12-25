@@ -6283,8 +6283,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
           .replace(/\b(?:is|remains)\s+(?:\w+\s+)?dominant\b/gi, (x, k: number) => (hits.some((h) => h.player === oth && /^\s*$/.test(clause.slice(h.index + h.length, at + k))) ? '' : x));
         // Its verb phrase names B's option when its words stem-match one label only ("audit fully" ~ "Full Audit"): the frame.
         const stem = (w: string, l: string) => { let k = 0; while (k < w.length && w[k] === l[k]) k++; return k >= 4 && k >= 0.6 * Math.min(w.length, l.length); };
-        const alw = !opps.length && new RegExp(String.raw`\b(?:player\s+)?${oth}\s+(?:will\s+|would\s+)?always\s+((?:[a-z’'-]+\s*){1,3})`, 'i').exec(lead + ' ' + trail);
-        const ao = alw ? ([1, 2] as const).filter((o) => alw[1].toLowerCase().split(/\s+/).some((w) => w.length >= 4 && (labelOf[oth][o - 1] ?? '').toLowerCase().split(/\s+/).some((l) => stem(w, l)))) : [];
+        // P4: so does "once A expands" ~ "Expanding plan" (real, false), when no label is spelled out.
+        const alw = !opps.length && new RegExp(String.raw`\b(?:player\s+)?${oth}\s+(?:will\s+|would\s+)?always\s+((?:[a-z’'-]+\s*){1,3})|(?:^|[,;]\s+|\band\s+|\bbut\s+)(?:once|when|if)\s+(?:player\s+)?${oth}\s+(?:is\s+)?([a-z]+),`, 'i').exec(lead + ' ' + trail);
+        const ao = alw ? ([1, 2] as const).filter((o) => (alw[1] ?? alw[2]).toLowerCase().split(/\s+/).some((w) => w.length >= 4 && (labelOf[oth][o - 1] ?? '').toLowerCase().split(/\s+/).some((l) => stem(w, l)))) : [];
         if (ao.length === 1) opps.push(ao[0]);
         const hasDominant = /\bha(?:s|ve)\s+(?:an?\s+)?(?:strictly\s+)?dominant\s+strategy\s+in\s*$/i.test(span) || /^\s+as\s+(?:(?:its|their|the|an?)\s+)?(?:strictly\s+)?dominant\s+strategy\b/i.test(trail);
         if (hasDominant && /\b(?:if|when(?:ever)?|unless|suppos\w*|assuming|provided)\b[^,;:.!?]*$/i.test(lead)) continue;

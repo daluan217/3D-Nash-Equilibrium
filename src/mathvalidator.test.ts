@@ -2315,6 +2315,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Major Upgrade is A’s best reply to the Budget Bid, and it earns 3 rather than 0 when B submits a Budget Bid rather than a Premium Bid.', UP, LU); row(true, 'Major Upgrade is A’s dominant option; it pays 3 rather than 0 because B submits a Budget Bid, not a Premium Bid.', UP, LU);
 }
 
+// ── P4: "once A expands, …" frames the reply by the option its verb names (real #12677) ──
+// By hand: against the Expanding plan B's Standard review pays -8 and Rapid review 4; against the Cautious plan 3 and -4.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const L = ['Cautious plan', 'Expanding plan', 'Standard review', 'Rapid review'], g = G(0, -2, 6, 3, 3, -4, -8, 4);
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, { row1: L[0], row2: L[1], col1: L[2], col2: L[3] }, g); check(`P4 ${truth ? 'true' : 'false'} reply after a verb`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'A is trading off a Cautious plan against an Expanding plan, but the Expanding plan does better whether B chooses Standard review or Rapid review; once A expands, B does better with Standard review than Rapid review.');
+  row(true, 'A is trading off a Cautious plan against an Expanding plan, but the Expanding plan does better whether B chooses Standard review or Rapid review; once A expands, B does better with Rapid review than Standard review.');
+  row(false, 'When A is expanding, B prefers Standard review to Rapid review.'); row(true, 'When A is expanding, B prefers Rapid review to Standard review.'); row(true, 'When A is cautious, B does better with Standard review than Rapid review.');
+  row(true, 'If A does not expand, B does better with Standard review than Rapid review.'); row(true, 'When A avoids expanding, B does better with Standard review than Rapid review.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
