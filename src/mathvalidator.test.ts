@@ -2294,6 +2294,27 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Full Support is likewise B’s dominant option, beating Standard Support whether A uses Express (7 rather than 6) or Economy (7 rather than -2).', X, LX); row(false, 'Full Support is likewise B’s dominant option, beating Standard Support whether A uses Express (7 rather than -2) or Economy (7 rather than 6).', X, LX);
 }
 
+// ── P3: "N rather than M" given as the reason for an option is its player's own switch (real #10326, #11831, #12738) ──
+// By hand, own switches: ST: B's Station pays -3 (not -6) against Riverside and 1 (not -2) against Station. PM: the strict plan pays A -1 (not -5) against the aggressive review.
+// BI: after a Discount bid by A, B's Discount bid pays -7 (not -8). UP: B's change from Premium to Budget lifts A's Major Upgrade from 0 to 3.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const ST = G(-3, 0, -8, 6, -6, -3, -2, 1), PM = G(-2, -5, -7, -1, 7, 8, 1, 4), BI = G(3, -5, 5, -4, 1, -5, -8, -7), UP = G(0, 3, -1, -9, 3, 9, 0, -6);
+  const LS = ['Riverside', 'Station', 'Riverside', 'Station'], LP = ['Flexible plan', 'Strict plan', 'Standard review', 'Aggressive review'], LB = ['Premium bid', 'Discount bid', 'Premium bid', 'Discount bid'], LU = ['Major Upgrade', 'Basic Repairs', 'Premium Bid', 'Budget Bid'];
+  const row = (truth: boolean, s: string, g: GamePayoffs, l: string[]) => { const i = validateProseDirections(s, { row1: l[0], row2: l[1], col1: l[2], col2: l[3] }, g); check(`P3 ${truth ? 'true' : 'false'} own switch`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'B has no reason to choose Riverside: Station pays -2 rather than -6, while Station pays 1 rather than -3 when A chooses Riverside.', ST, LS); row(true, 'B has no reason to choose Riverside: Station pays -3 rather than -6 when A chooses Riverside, while Station pays 1 rather than -2 when A chooses Station.', ST, LS);
+  row(false, 'Against the aggressive review, the strict plan gives the manager −1 rather than −7, so the manager is pinned to the strict plan.', PM, LP); row(true, 'Against the aggressive review, the strict plan gives the manager −1 rather than −5, so the manager is pinned to the strict plan.', PM, LP);
+  row(false, 'Once A discounts, B prefers Discount bid, receiving -7 rather than -5 from a Premium bid.', BI, LB); row(true, 'Once A discounts, B prefers Discount bid, receiving -7 rather than -8 from a Premium bid.', BI, LB);
+  row(true, 'A does better when B submits a Budget Bid, earning 3 rather than 0.', UP, LU); row(true, 'If B switches from Premium to Budget, Major Upgrade pays 3 rather than 0, so it is still the better plan.', UP, LU);
+  // The other player's move, true: U pays A 3 against the Budget Bid and 0 against the Premium Bid; in DD Defect pays 5 against Cooperate and 1 against Defect.
+  const DD = G(3, 0, 5, 1, 3, 5, 0, 1), LD = ['Cooperate', 'Defect', 'Cooperate', 'Defect'];
+  row(true, "Major Upgrade is A's dominant option, and it pays 3 rather than 0 once B settles on the Budget Bid.", UP, LU); row(true, "A's dominant Major Upgrade earns 3 rather than 0 at the equilibrium because B picks the Budget Bid.", UP, LU);
+  row(true, 'A prefers that B submit a Budget Bid, since Major Upgrade then earns 3 rather than 0.', UP, LU); row(true, "B's preference for the Budget Bid favors A as well, giving it 3 rather than 0.", UP, LU);
+  row(true, 'B prefers the Budget Bid, earning 9 rather than 3 against the Major Upgrade.', UP, LU); row(false, 'A prefers the Major Upgrade, earning 3 rather than 0.', UP, LU); row(false, 'A prefers the Major Upgrade, earning 9 rather than 3.', UP, LU); row(true, 'A prefers what B does at the equilibrium, earning 3 rather than 0.', UP, LU);
+  row(true, "Defect is A's dominant option, though against a defecting B it pays 1 rather than 5.", DD, LD); row(true, "A's dominant Defect earns 1 rather than 5 because B defects too.", DD, LD);
+  row(true, 'Major Upgrade is A’s best reply to the Budget Bid, and it earns 3 rather than 0 when B submits a Budget Bid rather than a Premium Bid.', UP, LU); row(true, 'Major Upgrade is A’s dominant option; it pays 3 rather than 0 because B submits a Budget Bid, not a Premium Bid.', UP, LU);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

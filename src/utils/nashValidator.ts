@@ -4643,14 +4643,25 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   // one player's payoffs and one switch separates them, whoever the sentence means. "both get 3 rather than 1" moves two cells at once; a mix blends.
   {
     const near = (x: number, y: number) => (['A', 'B'] as const).some((p) => ([1, 2] as const).some((k) => ([[1, 2], [2, 1]] as const).some(([i, j]) => (payoff(p, i, k) === x && payoff(p, j, k) === y) || (payoff(p, k, i) === x && payoff(p, k, j) === y))));
+    // P3 (3 real records): "B prefers X, receiving -7 rather than -5", "B has no reason to choose Y: X pays -2 rather than -6", "X gives the manager -1
+    // rather than -7, so the manager is pinned to X": such a pair is one player's switch between its own two options, not the other player's move.
+    const L4 = [labels?.row1, labels?.row2, labels?.col1, labels?.col2], AB = ['A', 'B'] as const, THE = String.raw`(?:the\s+|an?\s+)?`;
+    const own = (x: number, y: number) => AB.some((p) => ([1, 2] as const).some((k) => ([1, 2] as const).some((i) => payoff(p, i, k) === x && payoff(p, (3 - i) as 1 | 2, k) === y)));
+    const argued = (before: string, after: string) => {
+      if (!L4.every((l) => l?.trim())) return false;
+      if (AB.some((p, i) => new RegExp(String.raw`(?<![\w'’])${p}\s+(?:prefers?|favou?rs?|(?:does|is)\s+better\s+(?:off\s+)?with)\s+${THE}(?:${pats(L4.slice(2 * i, 2 * i + 2))})[^.;:,]*,\s+(?:which\s+)?$`, 'i').test(before))) return true;
+      const to = new RegExp(String.raw`^,\s+so\s+[^.;,]*\bpinned\s+to\s+${THE}(${pats(L4)})`, 'i').exec(after)?.[1];
+      return (!!to && before.toLowerCase().includes(to.toLowerCase())) || new RegExp(String.raw`\bno\s+reason\s+to\s+(?:choose|play|pick|use|take)\s+${THE}(?:${pats(L4)}):\s+${THE}(?:${pats(L4)})\s+$`, 'i').test(before);
+    };
     for (const sentence of text.split(/(?<=[.!?])\s+/)) {
       if (/\b(?:probabilit\w*|mix\w*|expect\w*|average\w*|percent|odds|random\w*|split\w*|value|total|sum|combined|together|joint\w*|both|each|mutual\w*|they|them|times?|often|most|least|points?|if\s+not)\b|[%×=/]/i.test(sentence)) continue;
-      for (const m of sentence.matchAll(/(?:\b(?:pays?|paying|earns?|earning|gets?|getting|receives?|receiving|yields?|yielding|gives?|giving|scores?|and)\s+(?:(?:[AB]|it|them|her|him|only|just)\s+)?|\()(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of)\s+(-?\d+(?:\.\d+)?)(?!\d|\.\d|\s*(?:more|less|fewer|higher|lower|in|of|to|percent)\b)/gi)) {
+      for (const m of sentence.matchAll(/(?:\b(?:pays?|paying|earns?|earning|gets?|getting|receives?|receiving|yields?|yielding|gives?|giving|scores?|and)\s+(?:(?:[AB]|it|them|her|him|only|just|the\s+[a-z]+(?<!s))\s+)?|\()(-?\d+(?:\.\d+)?)\s+(?:rather\s+than|instead\s+of)\s+(-?\d+(?:\.\d+)?)(?!\d|\.\d|\s*(?:more|less|fewer|higher|lower|in|of|to|percent)\b)/gi)) {
         if (/\b(?:not|never|neither|nor)\b|n['’]t\b/i.test(sentence.slice(clauseStart(sentence, m.index, ',;:'), m.index))) continue;
         claimCount++;
         // J2R: "A earns 1 rather than 3 because …": a sentence that names no option may set the equilibrium against the outcome both would have to leave it for.
         if (/(?<![\w'’])[AB]\s+(?:only\s+)?$/.test(sentence.slice(0, m.index)) && !new RegExp(pats([labels?.row1, labels?.row2, labels?.col1, labels?.col2]), 'i').test(sentence) && computeAllNE(g).some((e) => e.type === 'pure' && [cellAOf, cellBOf].some((pay) => pay(g, 2 - e.x, 2 - e.y) === Number(m[1]) && pay(g, 1 + e.x, 1 + e.y) === Number(m[2])))) continue;
-        if (!near(Number(m[1]), Number(m[2]))) issues.push(`prose contrasts ${m[1]} with ${m[2]}, but no single switch takes either player from ${m[2]} to ${m[1]}`);
+        if (argued(sentence.slice(0, m.index), sentence.slice(m.index + m[0].length)) && !own(Number(m[1]), Number(m[2]))) issues.push(`prose argues for an option with ${m[1]} rather than ${m[2]}, but no switch of its player's own goes from ${m[2]} to ${m[1]}`);
+        else if (!near(Number(m[1]), Number(m[2])) && !/\bthe\s/i.test(m[0])) issues.push(`prose contrasts ${m[1]} with ${m[2]}, but no single switch takes either player from ${m[2]} to ${m[1]}`);
       }
     }
   }
