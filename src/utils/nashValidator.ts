@@ -3048,8 +3048,8 @@ const frameMix = (t: string, h: { index: number; length: number }): [number, num
   const tol = (G.pc ? 0.005 * 10 ** -(G.pc.split('.')[1]?.length ?? 0) : G.wp ? 0.005 : G.d?.includes('.') ? 0.5 * 10 ** -G.d.split('.')[1].length : 0) + (hd ? 0.02 : 0);
   const s = hd ? 0.02 : 0;
   // A hedged bound is read at its most favourable end: it must hold throughout, so that is the narrower one.
-  // S6: "above 0.133" is a true strict bound for 2/15: it is known to the three decimals the app prints.
-  const gb = Math.min(1, p + s + (G.gt ? 5e-4 : 0)), lb = Math.max(0, p - s - (G.lt ? 5e-4 : 0));
+  // S6: "above 0.133" is a true strict bound for 2/15: it is known to the three decimals the app prints. S6H: "below 0.438" also when the root sits exactly on the half (0.4375).
+  const gb = Math.min(1, p + s + (G.gt ? 5e-4 : 0)), lb = Math.max(0, p - s - (G.lt ? 5.01e-4 : 0));
   return G.gt || G.ge || sd === 'ge' ? [gb, 1, true, gb, 1] : G.lt || G.le || sd === 'le' ? [0, lb, true, 0, lb]
     : [Math.max(0, p - tol), Math.min(1, p + tol), false, Math.max(0, p - s), Math.min(1, p + s)];
 };

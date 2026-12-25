@@ -2114,6 +2114,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'If the payoffs were symmetric, there is an interior joint flat spot.', pd); row(true, 'The surfaces do not share an interior joint flat spot.', pd); row(true, 'There is an interior joint flat spot.', G(1, 0, 0, 3, 2, 2, 1, 1));
 }
 
+// ── S6H: a strict bound printed to three decimals holds for a root exactly on the half ──
+// By hand: A's gap is -9y + 7(1 - y) = 7 - 16y, level at y = 7/16 = 0.4375, so A prefers Expand below it; the app prints 0.438 (halves round up).
+{
+  const g = { a11: 0, a12: 7, a21: 9, a22: 0, b11: 1, b12: 0, b21: 0, b22: 1 } as GamePayoffs, L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string, v = g) => { const i = validateProseDirections(s, L, v); check(`S6H ${truth ? 'true' : 'false'} bound on a half`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'A prefers Expand once B plays Match with probability below 0.438.'); row(true, 'A prefers Hold once B plays Match with probability above 0.438.'); row(false, 'A prefers Hold once B plays Match with probability below 0.438.');
+  row(false, 'A prefers Expand once B plays Match with probability below 0.439.'); row(false, 'A prefers Hold once B plays Match with probability above 0.436.');
+  // 9y against 7(1 - y) the other way round: 1 - 7/16 = 0.5625 prints 0.563.
+  row(true, 'A prefers Expand once B plays Wait with probability above 0.563.'); row(false, 'A prefers Expand once B plays Wait with probability above 0.561.');
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
