@@ -2244,6 +2244,14 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Both numbers point to Probe as a dominant option for A.', one); row(false, 'Both players have a dominant option.', one);
 }
 
+// ── C2B: "X and Y are both equilibria" counts nothing, and "without mixing" says which two (C2) ──
+// By hand: 3, 3 and 1, 2 on the diagonal, 0 elsewhere: two pure equilibria and one mixed.
+{
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, { a11: 3, a12: 0, a21: 0, a22: 1, b11: 3, b12: 0, b21: 0, b22: 2 }); check(`C2B ${truth ? 'true' : 'false'} count of two`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const s of ['Expand/Match and Hold/Wait are both equilibria.', 'Both equilibria without mixing are strict.', 'Both equilibria without randomizing are strict.']) row(true, s);
+  row(false, 'Here both equilibria are strict.'); row(false, 'Expand/Wait and Hold/Wait are both equilibria.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
