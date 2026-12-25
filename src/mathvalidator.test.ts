@@ -2105,6 +2105,15 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   const e = { a11: 3, a12: 8, a21: 1, a22: 8, b11: 4, b12: 4, b21: 9, b22: 3 } as GamePayoffs;
   row(true, 'A’s surface has a level shelf.', e); row(true, 'B’s surface has a level shelf.', e); row(true, 'B’s surface has no level shelf.', e); row(false, 'B’s surface becomes level at x = 0.5.', e);
 }
+// ── F2: "there is an interior joint flat spot" needs an inner point that levels both players ──
+// By hand: CO levels A at y = 1/4 and B at x = 2/5. PD has two dominant options. EDGE levels A at y = 1 only.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, co = G(3, 0, 0, 1, 3, 0, 0, 2), pd = G(3, 0, 5, 1, 3, 5, 0, 1), edge = G(3, 8, 3, 2, 0, 1, 4, 0);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, g); check(`F2 ${truth ? 'true' : 'false'} flat spot`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  for (const s of ['There is an interior joint flat spot.', 'The two surfaces share a joint interior flat spot.', 'Geometrically, both players reach their shared interior flat spot.']) { row(true, s, co); row(false, s, pd); row(false, s, edge); }
+  row(true, 'If the payoffs were symmetric, there is an interior joint flat spot.', pd); row(true, 'The surfaces do not share an interior joint flat spot.', pd); row(true, 'There is an interior joint flat spot.', G(1, 0, 0, 3, 2, 2, 1, 1));
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

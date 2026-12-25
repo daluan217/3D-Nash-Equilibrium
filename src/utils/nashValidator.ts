@@ -4411,6 +4411,12 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       claimCount++;
       if (describeGeometry(g).hasInteriorFlatSpot) issues.push(`prose denies an interior joint flat spot, but both players are indifferent at an interior point: "${m[0]}"`);
     }
+    // F2 (invented wording): and the plain claim that one exists.
+    for (const m of text.matchAll(new RegExp(String.raw`\b(?:there\s+(?:is|exists)|(?:surfaces|players|they)\s+(?:\w+\s+)?(?:share|have|form|create|produce|reach|meet\s+at))\s+(?:an?|the|their|one)\s+${ADJ}`, 'gi'))) {
+      if (/\b(?:if|unless|whether|suppose|were|not|no|never|neither|nor|would|without)\b|n['’]t\b/i.test(text.slice(clauseStart(text, m.index), m.index) + m[0])) continue;
+      claimCount++;
+      if (!describeGeometry(g).hasInteriorFlatSpot) issues.push(`prose claims an interior joint flat spot, but no interior point leaves both players indifferent: "${m[0]}"`);
+    }
   }
 
   // Deviation phrasing is read by the dedicated check below; the anchored
