@@ -2155,6 +2155,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The payoff surfaces are warped, but A’s surface always tilts toward the Discount bid.', bad); row(true, 'The payoff surfaces do not always tilt toward the Discount bid.', bad);
 }
 
+// ── N3: "the pure equilibria have vendors meet at the same entrance" (record #14353) ──
+// By hand: A 2 > -3 against East and 6 > -5 against West, B 8 > -4 against East and 7 > -8 against West: each prefers the entrance the other leaves, so both pure equilibria split them.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, split = G(-3, 6, 2, -5, -4, 8, 7, -8), meet = G(2, 0, 0, 1, 1, 0, 0, 2);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'East Entrance', row2: 'West Entrance', col1: 'East Entrance', col2: 'West Entrance' }, g); check(`N3 ${truth ? 'true' : 'false'} meeting`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'The two pure equilibria have vendors meet at the same entrance: A at the East Entrance while B chooses West, or A at West while B chooses East.', split);
+  row(true, 'The two pure equilibria have vendors meet at the same entrance.', meet);
+  for (const s of ['The two pure equilibria put the vendors at opposite entrances.', 'The pure equilibria place the vendors in different places.']) { row(true, s, split); row(false, s, meet); }
+  row(true, 'The two pure equilibria have the vendors at different entrances: A at the East Entrance while B chooses West, or A at West while B chooses East.', split);
+  row(true, 'The two pure equilibria leave the vendors at different payoffs.', meet); row(true, 'The two pure equilibria leave the vendors in the same bind.', split); row(true, 'The two pure equilibria put each vendor in a different position.', meet);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
