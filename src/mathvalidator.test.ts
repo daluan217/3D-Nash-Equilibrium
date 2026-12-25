@@ -2071,6 +2071,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const s of ['There are two pure equilibria. Both equilibria are strict.', 'Both pure equilibria are strict.', 'Besides the mixed equilibrium, both equilibria are strict.', 'Expand/Match and Hold/Wait are equilibria; the other two equilibria claims fail.', 'Both equilibria at the corners are strict.', 'The two reported equilibria are strict.', 'All three equilibria leave neither player a gain from switching.']) row(true, s);
 }
 
+// ── E1: "At that equilibrium the expected payoffs are E[A] = N" is held to the equilibrium's payoffs, not to any cell ──
+// By hand: Row 1 pays A 1 or 2 and dominates, B then takes Col 1 (2 over 0): payoffs 1 and 2. MIX: x* = 0.4, y* = 0.75, E[A] = 0.75, E[B] = 1.2.
+{
+  const pure = { a11: 1, a12: 2, a21: 0, a22: 0, b11: 2, b12: 0, b21: 0, b22: 1 } as GamePayoffs, mix = { a11: 1, a12: 0, a21: 0, a22: 3, b11: 0, b12: 3, b21: 2, b22: 0 } as GamePayoffs;
+  const row = (truth: boolean, s: string, g = pure) => { const c = g === pure ? { type: 'pure', x: 1, y: 1 } : { type: 'mixed', x: 0.4, y: 0.75 }, i = validateReport({ claimedEquilibria: [c], prose: s } as never, g).mismatches; check(`E1 ${truth ? 'true' : 'false'} equilibrium payoff`, (i.length === 0) === truth, `${s} :: ${JSON.stringify(i)}`); };
+  for (const at of ['At that equilibrium the expected payoffs are', 'In the only pure equilibrium,', 'At the equilibrium,']) { row(true, `${at} E[A] = 1 and E[B] = 2.`); row(false, `${at} E[A] = 2 and E[B] = 2.`); row(false, `${at} E[A] = 1 and E[B] = 1.`); }
+  row(true, 'At the mixed equilibrium E[A] = 0.75 and E[B] = 1.2.', mix); row(false, 'At the mixed equilibrium E[A] = 3 and E[B] = 1.2.', mix); row(false, 'At the mixed equilibrium E[A] = 0.75 and E[B] = 2.', mix);
+  // Away from it, any cell may be meant.
+  for (const s of ['At Row 1 and Col 2, E[A] = 2.', 'At the equilibrium A would lose by switching: E[A] = 0.', 'E[A] = 2 against Col 2.', 'If B left the equilibrium, E[A] = 2.']) row(true, s);
+  row(true, 'At the equilibrium a switch would leave A with E[A] = 0.');
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

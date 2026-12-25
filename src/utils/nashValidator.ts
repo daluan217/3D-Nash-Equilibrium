@@ -170,7 +170,9 @@ function checkProse(
   // exposure is nil in practice.
   for (const m of prose.matchAll(/(?:\bE\[([AB])\]|\b([AB]))\s*([=≈≃~])\s*(-?\d+(?:\.\d+)?)/g)) {
     const value = Number(m[4]), p = (m[1] ?? m[2]) as 'A' | 'B';
-    if (!Number.isFinite(value) || near(value, allowedPayoffs[p], m[3] !== '=') || onContinuum(p, value)) continue;
+    // E1: "At that equilibrium the expected payoffs are E[A] = 2": only what an equilibrium pays, not any cell. A switch away from it may pay any.
+    const at = prose.slice(clauseStart(prose, m.index, '.;:!?'), m.index), here = !!m[1] && /\b(?:at|in)\s+(?:that|this|the|each|either|every|its)\s+(?:[\w-]+\s+){0,2}equilibri(?:um|a)\b/i.test(at) && !/\b(?:if|when|against|switch\w*|deviat\w*|mov\w+|instead|rather|not|than|away|off|out)\b/i.test(at);
+    if (!Number.isFinite(value) || near(value, here ? truth.map((e) => (p === 'A' ? e.eA : e.eB)) : allowedPayoffs[p], m[3] !== '=') || onContinuum(p, value)) continue;
     const who = m[1] ? `E[${m[1]}]` : m[2];
     out.push({
       kind: 'prose-bad-payoff',
