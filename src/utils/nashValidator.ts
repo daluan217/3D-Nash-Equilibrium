@@ -2574,6 +2574,15 @@ export function validateProseClaims(
       if (/\b(?:both|each)\b[^.;]{0,60}?\b(?:gives?|giving|yields?|pays?|leaves?)\b[^.;]{0,30}?\b(?:payoffs?|receives?|gets?|earns?)\b/i.test(m[0])) continue;
       // N9: "at that mix both options earn 0.727" is one player's tie as well, with the option as the earner.
       if (/^(?:both|each)\s+(?:options?|choices?|actions?|strateg(?:y|ies)|rows?|columns?|routes?)\b/i.test(m[0])) continue;
+      // P1: "with both choosing Wait and Hold, A earns 1" pays A alone; "with both on North, A earns 1" is held to A's payoff there.
+      const solo = /,\s+(?:(?:player\s+)?([AB])(?:['’]s)?\s+(?:\w+\s+)?(?:payoff|receives|gets|earns)|it\s+(?:receives|gets|earns))\b/i.exec(m[0]);
+      if (solo) {
+        const o = labels?.row1?.trim().toLowerCase() !== labels?.col1?.trim().toLowerCase() || labels?.row2?.trim().toLowerCase() !== labels?.col2?.trim().toLowerCase() || /^\s*(?:less|more|fewer|higher|lower|points?)\b/i.test(tail) ? []
+          : ([[labels?.row1, labels?.row2], [labels?.row2, labels?.row1]] as const).flatMap(([l, x], i) => (l?.trim() && new RegExp(String.raw`^both\s+(?:choosing|choose|playing|play|on|at|in|using|use|picking|pick|taking|take)\s+(?:the\s+)?(?:${briefPattern(l, x)}),`, 'i').test(m[0]) ? [(i + 1) as 1 | 2] : []));
+        const pay = solo[1] ? [solo[1].toUpperCase() === 'A' ? cellAOf : cellBOf] : [cellAOf, cellBOf], paid = (q: 1 | 2, c: 1 | 2) => pay.some((f) => Math.abs(f(g, q, c) - v) < 1e-9);
+        if (o.length === 1 ? !paid(o[0], o[0]) : !solo[1] && !([1, 2] as const).some((q) => paid(q, 1) || paid(q, 2))) issues.push(`prose pays ${solo[1] ?? 'one player'} ${v} where both choose ${o.length ? `option ${o[0]}` : 'their options'}, but no such cell does`);
+        continue;
+      }
       const cells = [[g.a11, g.b11], [g.a12, g.b12], [g.a21, g.b21], [g.a22, g.b22]];
       if (!cells.some(([a, b]) => Math.abs(a - v) < 1e-9 && Math.abs(b - v) < 1e-9)) {
         issues.push(`prose says both players receive ${v}, but no cell pays (${v}, ${v})`);

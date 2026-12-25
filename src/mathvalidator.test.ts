@@ -2260,6 +2260,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A earns 1 rather than 3 because neither player can trust the other.', 3, 0, 5, 1, 3, 5, 0, 1);
 }
 
+// ── P1: "with both choosing Wait and Hold, A earns 1" pays A alone ──
+// By hand: Expand/Match pays 3, 3, Hold/Wait 1, 2, the rest 0. SAME: the same payoffs with rows and columns both called North and South.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, S = { row1: 'North', row2: 'South', col1: 'North', col2: 'South' }, g = G(3, 0, 0, 1, 3, 0, 0, 2), ne = computeAllNE(g);
+  const row = (truth: boolean, s: string, l = L) => { const i = [...validateProseDirections(s, l, g), ...validateProseClaims(null, s, g, ne, false, l).issues]; check(`P1 ${truth ? 'true' : 'false'} payoff of one player`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'With both choosing Wait and Hold, A earns 1 rather than the 3 it would get at Expand and Match.'); row(true, 'With both choosing Expand and Match, A earns 3 rather than the 1 it would get at Hold and Wait.');
+  row(false, 'With both choosing Wait and Hold, A earns 3 rather than the 1 it would get at Expand and Match.'); row(false, 'With both choosing Wait and Hold, B earns 1 rather than the 3 it would get at Expand and Match.');
+  row(true, 'With both on South, A earns 1.', S); row(true, 'With both on South, B earns 2.', S); row(true, 'With both on North, A earns 3; with both on South, it earns 1.', S);
+  row(false, 'With both on North, A earns 1.', S); row(false, 'With both on South, B earns 1.', S); row(false, 'With both on South, both earn 1.', S);
+  row(true, 'With both on North, A earns 3. With both on South, it earns 1.', S); row(false, 'With both on North, A earns 3. With both on South, it earns 3.', S);
+  row(true, 'With both choosing Expand and Match, A earns 3; with both choosing Wait and Hold, it earns 1.'); row(false, 'With both choosing Expand and Match, A earns 3; with both choosing Wait and Hold, it earns 7.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
