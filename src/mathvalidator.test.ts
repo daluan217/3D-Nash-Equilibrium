@@ -2215,6 +2215,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   for (const v of ['avoids', 'leaves', 'eschews', 'rejects']) row(true, `When A ${v} Station, B prefers Station.`, tr);   // A is then at Town Square
 }
 
+// ── N8: "both studios are pinned to their dominant options" is R10's claim with another noun (records #9943 and #11175) ──
+// By hand: B's best reply turns with A's option (2 > -2 but 1 < 2; 4 > -7 but -8 < 1), so only A has a dominant option. PD: both have one.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, one = G(9, 5, 1, -8, 2, -2, 1, 2), pd = G(3, 0, 5, 1, 3, 5, 0, 1);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Major Release', row2: 'Maintenance', col1: 'Integrate', col2: 'Compete' }, g); check(`N8 ${truth ? 'true' : 'false'} dominant option for both`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'The warped payoff surfaces reflect genuine strategic interaction, but there is no flat shelf or interior balancing point; the equilibrium is instead at a corner where both studios are pinned to their dominant choices.', one);
+  row(false, 'The warped payoff surface reflects genuine interaction, but there is no interior flat spot: the equilibrium lies at a corner because both studios are pinned to their dominant option.', G(-3, 6, -5, -5, 4, -7, -8, 1));
+  for (const s of ['The equilibrium lies at a corner because both shops are pinned to their dominant options.', 'Neither needs to mix, since both have a dominant option.', 'Both are pinned to their dominant choices.']) { row(true, s, pd); row(false, s, one); }
+  for (const s of ['Both replies leave A with a dominant option.', 'Major Release wins in both cases, so it is A’s dominant option.', 'Both figures favor Major Release, A’s dominant option.', 'Under both plans A has a dominant option.', 'Both options of B are replies to A’s dominant option.']) row(true, s, one);
+  row(true, 'It is not the case that both studios have a dominant option.', one);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
