@@ -2050,6 +2050,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   // One tie is enough, whoever's and against whichever option: Bea against Expand, Ari against Wait.
   row(true, 'Both options pay B 1 when A plays Expand, so it is indifferent there.', { ...g, b12: 1 }, N); row(true, 'Both options pay A 1 when B plays Wait, so it is indifferent there.', { ...g, a12: 1 }, N); row(true, 'A is held level when B randomizes at those odds, so it is indifferent there.', g, N);
 }
+// ── J18: one name is one player, for whom all its preferences must hold (real #10686, shared option names) ──
+// By hand: Hold Rate/Discount pays A 1 -5 / 5 -7 and B 8 -4 / -7 5. A prefers Discount against Hold Rate and Hold Rate against Discount; B matches.
+{
+  const g = { a11: 1, a12: -5, a21: 5, a22: -7, b11: 8, b12: -4, b21: -7, b22: 5 } as GamePayoffs, L = { row1: 'Hold Rate', row2: 'Discount', col1: 'Hold Rate', col2: 'Discount' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`J18 ${truth ? 'true' : 'false'} named preferences`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(false, 'There is no pure equilibrium: against Eastgate’s Hold Rate, Northline prefers Discount, but against Discount Eastgate prefers Hold Rate; Eastgate prefers Hold Rate against Northline’s Hold Rate and Discount against Discount.');
+  row(true, 'There is no pure equilibrium: against Eastgate’s Hold Rate, Northline prefers Discount, but against Discount Northline prefers Hold Rate; Eastgate prefers Hold Rate against Northline’s Hold Rate and Discount against Discount.');
+  row(false, 'Eastgate prefers Hold Rate against Hold Rate. Eastgate prefers Hold Rate against Discount.'); row(true, 'Eastgate prefers Hold Rate against Hold Rate. Northline prefers Hold Rate against Discount.');
+  row(false, 'Eastgate prefers Hold Rate against Hold Rate and Hold Rate against Discount.'); row(true, 'Eastgate prefers Hold Rate against Hold Rate and Discount against Discount.'); row(true, 'Northline prefers Discount against Hold Rate and Hold Rate against Discount.');
+  row(false, 'Against Discount, Eastgate prefers Discount. When Northline chooses Hold Rate, Eastgate prefers Discount.'); row(true, 'Against Discount, Eastgate prefers Discount. When Northline chooses Hold Rate, Eastgate prefers Hold Rate.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
