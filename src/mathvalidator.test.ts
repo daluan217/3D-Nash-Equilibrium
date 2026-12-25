@@ -2190,6 +2190,20 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The pure equilibria lie at corners.', bos); row(true, 'The equilibria do not all lie on the boundary.', bos); row(true, 'Two of the equilibria lie at corners.', bos); row(true, 'The equilibria lie at corners, except for the mixed one.', bos);
 }
 
+// ── N6: "worth 0.727 to each player" in a zero-sum game (records #12640, #9611 and #13446) ──
+// By hand: A levels B at x = 1/11 and then gets -12/11 + 20/11 = 8/11 = 0.727 against Monitor, B the negative of it. SPLIT sums to 6 everywhere and pays 3 and 3 at its corner.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, zs = G(-12, 8, 2, 0, 12, -8, -2, 0), split = G(3, 5, 1, 2, 3, 1, 5, 4), pd = G(3, 0, 5, 1, 3, 5, 0, 1);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Probe', row2: 'Shield', col1: 'Monitor', col2: 'Redirect' }, g); check(`N6 ${truth ? 'true' : 'false'} equal split`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'Because the game is zero-sum, this minimax outcome is worth 0.727 to each player.', zs);
+  row(false, 'Geometrically, the payoff surfaces are warped and are upside-down copies; this is also the minimax value, with both teams receiving −0.727 rather than a share of the score from either side.', zs);
+  row(false, 'Because the game is zero-sum, this is also its minimax value, with both players receiving −0.727 in the equilibrium.', zs);
+  for (const s of ['The outcome is worth 3 to each player.', 'The equilibrium has both players receiving 3.', 'At the equilibrium both players earn 3.']) { row(true, s, split); row(false, s, zs); }
+  row(true, 'This minimax outcome is worth 0.727 to the attacker and −0.727 to the defender.', zs); row(true, 'The equilibrium has both players receiving 0.727 and −0.727.', zs); row(true, 'The outcome is not worth 0.727 to each player.', zs);
+  row(true, 'The only equilibrium is worth 1 to each player.', pd); row(false, 'The minimax outcome is worth 0.727 to both.', zs);
+  row(true, 'The value is 0.727 for both of A’s options.', zs); row(true, 'At that mix the game is worth 0.727 for each option of A’s.', zs);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
