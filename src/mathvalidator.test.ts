@@ -2234,6 +2234,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Only in a mixed game do the surfaces share an interior joint flat spot.'); row(true, 'Any claim that there is an interior joint flat spot is wrong.'); row(false, 'In this mixed game the surfaces share an interior joint flat spot.');
 }
 
+// ── N9: "both"/"each" over one player's two options, or over figures, is no claim about both players ──
+// By hand: zero-sum with y* = 4/11, where each of A's options earns -12·4/11 + 8·7/11 = 2·4/11 = 0.727 and B gets -0.727. ONE: only A has a dominant option.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, zs = G(-12, 8, 2, 0, 12, -8, -2, 0), one = G(9, 5, 1, -8, 2, -2, 1, 2);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const ne = computeAllNE(g), i = [...validateProseDirections(s, { row1: 'Probe', row2: 'Shield', col1: 'Monitor', col2: 'Redirect' }, g), ...validateProseClaims(null, s, g, ne, false).issues]; check(`N9 ${truth ? 'true' : 'false'} both options`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'At that mix both options earn 0.727 for A.', zs); row(true, 'At B’s equilibrium mix each option earns A 0.727.', zs); row(true, 'At that mix both columns get −0.727 for B.', zs);
+  row(false, 'At the equilibrium both players earn 0.727.', zs); row(false, 'At the equilibrium each earns 0.727.', zs);
+  row(true, 'Both numbers point to Probe as a dominant option for A.', one); row(false, 'Both players have a dominant option.', one);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

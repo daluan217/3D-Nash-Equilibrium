@@ -2572,6 +2572,8 @@ export function validateProseClaims(
       // G3: "Both players get 0 at X and Y? No: …" asks the figure and denies it.
       if (/^[^.;!?]*\?\s*no\b/i.test(flat.slice((m.index ?? 0) + m[0].length))) continue;
       if (/\b(?:both|each)\b[^.;]{0,60}?\b(?:gives?|giving|yields?|pays?|leaves?)\b[^.;]{0,30}?\b(?:payoffs?|receives?|gets?|earns?)\b/i.test(m[0])) continue;
+      // N9: "at that mix both options earn 0.727" is one player's tie as well, with the option as the earner.
+      if (/^(?:both|each)\s+(?:options?|choices?|actions?|strateg(?:y|ies)|rows?|columns?|routes?)\b/i.test(m[0])) continue;
       const cells = [[g.a11, g.b11], [g.a12, g.b12], [g.a21, g.b21], [g.a22, g.b22]];
       if (!cells.some(([a, b]) => Math.abs(a - v) < 1e-9 && Math.abs(b - v) < 1e-9)) {
         issues.push(`prose says both players receive ${v}, but no cell pays (${v}, ${v})`);
@@ -4795,7 +4797,7 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       judgeDom(owner, (/\bdominated\b/i.test(m[0]) ? 3 - claimed.option : claimed.option) as 1 | 2, /\bweakly\b/i.test(m[0]));
     }
     // R10 (13 real records): "both players are pinned to their dominant options" gives each player one. N8 (2 more): or "both studios".
-    for (const m of text.matchAll(/\b(?:both\s+(?:players|sides|firms|parties|companies|teams|\w+[eo]rs|(?:[a-z]+s\s+)?(?=(?:are\s+[a-z]+\s+to\s+their|have)\s+(?:(?:an?|their|own|clear|strictly|weakly)\s+)*dominant\b))|each\s+(?:player|side|firm|party|company|team)|(?:player\s+)?A\s+and\s+(?:player\s+)?B(?:\s+(?:both|each))?)\b[^.;:]{0,60}?\b(weakly\s+)?dominant\s+(?:strateg(?:y|ies)|options?|choices?|actions?|moves?|plans?)\b/gi)) {
+    for (const m of text.matchAll(/\b(?:both\s+(?:players|sides|firms|parties|companies|teams|(?!numbers)\w+[eo]rs|(?:[a-z]+s\s+)?(?=(?:are\s+[a-z]+\s+to\s+their|have)\s+(?:(?:an?|their|own|clear|strictly|weakly)\s+)*dominant\b))|each\s+(?:player|side|firm|party|company|team)|(?:player\s+)?A\s+and\s+(?:player\s+)?B(?:\s+(?:both|each))?)\b[^.;:]{0,60}?\b(weakly\s+)?dominant\s+(?:strateg(?:y|ies)|options?|choices?|actions?|moves?|plans?)\b/gi)) {
       if (/\b(?:no|not|never|neither|nor|if|unless|whether|would|without|lacks?|than|but|while|whereas)\b|n['’]t\b/i.test(text.slice(Math.max(0, (m.index ?? 0) - 25), m.index).split(/[.;:]/).pop()! + m[0])) continue;
       claimCount++;
       const none = (['A', 'B'] as const).filter((p) => !([1, 2] as const).some((o) => { const d = ([1, 2] as const).map((q) => payoff(p, o, q) - payoff(p, (3 - o) as 1 | 2, q)); return m[1] ? d.every((x) => x >= 0) && d.some((x) => x > 0) : d.every((x) => x > 0); }));
