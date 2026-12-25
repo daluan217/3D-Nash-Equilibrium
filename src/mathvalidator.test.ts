@@ -2274,6 +2274,26 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'With both choosing Expand and Match, A earns 3; with both choosing Wait and Hold, it earns 1.'); row(false, 'With both choosing Expand and Match, A earns 3; with both choosing Wait and Hold, it earns 7.');
 }
 
+// ── P2: "whether B chooses Morning (4) or Evening (6)" gives one player's payoffs (real #14399, #14058, #11104) ──
+// By hand: M: A's Evening route pays -5, 9 and B gets -4, -3 there. W: Ambitious pays 9, 9 where Conservative pays 7, 8. U: Major Upgrade pays A 0, 3 and B 3, 9.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const M = G(-8, 5, -5, 9, 4, 6, -4, -3), W = G(7, 8, 9, 9, 6, -6, 9, 3), U = G(0, 3, -1, -9, 3, 9, 0, -6), X = G(7, 9, 5, -4, 6, 7, -2, 7);
+  const LM = ['Morning route', 'Evening route', 'Morning dispatch', 'Evening dispatch'], LW = ['Conservative', 'Ambitious', 'Coordinate', 'Work alone'], LU = ['Major Upgrade', 'Basic Repairs', 'Premium Bid', 'Budget Bid'], LX = ['Express', 'Economy', 'Standard Support', 'Full Support'];
+  const row = (truth: boolean, s: string, g: GamePayoffs, l: string[]) => { const i = validateProseDirections(s, { row1: l[0], row2: l[1], col1: l[2], col2: l[3] }, g); check(`P2 ${truth ? 'true' : 'false'} figure pair`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  const m = (a: number, b: number) => `the Evening route is better whether B chooses Morning dispatch (${a}) or Evening dispatch (${b}).`;
+  row(false, m(4, 6), M, LM); row(true, m(-5, 9), M, LM); row(true, m(-4, -3), M, LM); row(false, m(-8, 5), M, LM); row(false, m(9, -5), M, LM); row(false, m(-5, -3), M, LM);
+  const w = (a: string, b: string) => `A’s Ambitious proposal does better than Conservative whether B Coordinates (${a}) or Works alone (${b}), while B’s Coordinate choice does better than Work alone whether A chooses Conservative (6 rather than -6) or Ambitious (9 rather than 3).`;
+  row(false, w('7 rather than 8', '8 rather than 9'), W, LW); row(true, w('9 rather than 7', '9 rather than 8'), W, LW); row(false, w('9 rather than 8', '9 rather than 7'), W, LW);
+  const u = (a: number, b: number) => `Major Upgrade is better for A whether B submits a Premium Bid for ${a} or a Budget Bid for ${b}, so A has a dominant strategy.`;
+  row(false, u(0, 9), U, LU); row(true, u(0, 3), U, LU); row(true, u(3, 9), U, LU); row(false, u(-1, -9), U, LU);
+  row(true, 'Basic Repairs is worse for A whether B submits a Premium Bid (-1) or a Budget Bid (-9).', U, LU); row(true, 'A does better with Major Upgrade than Basic Repairs whether B submits a Premium Bid (0) or a Budget Bid (3).', U, LU);
+  row(false, 'A does better with Major Upgrade than Basic Repairs whether B submits a Premium Bid (-1) or a Budget Bid (-9).', U, LU); row(true, 'Major Upgrade is A’s better option, beating Basic Repairs whether B submits a Premium Bid (0 rather than -1) or a Budget Bid (3 rather than -9).', U, LU);
+  row(true, 'A avoids Basic Repairs whether B submits a Premium Bid (0 rather than -1) or a Budget Bid (3 rather than -9).', U, LU);
+  row(true, 'A gains from the Major Upgrade whether B submits a Premium Bid (1) or a Budget Bid (12).', U, LU); row(false, 'A gains from the Major Upgrade whether B submits a Premium Bid (12) or a Budget Bid (1).', U, LU);
+  row(true, 'Full Support is likewise B’s dominant option, beating Standard Support whether A uses Express (7 rather than 6) or Economy (7 rather than -2).', X, LX); row(false, 'Full Support is likewise B’s dominant option, beating Standard Support whether A uses Express (7 rather than -2) or Economy (7 rather than 6).', X, LX);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

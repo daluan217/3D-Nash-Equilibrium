@@ -4759,6 +4759,19 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const one = new RegExp(labelPattern(l1), 'i').test(m[1]) || !new RegExp(labelPattern(l2), 'i').test(m[1]), paid = (o: 1 | 2, v: string) => ([1, 2] as const).some((q) => (p === 'A' ? [cellAOf(g, o, q), cellBOf(g, o, q)] : [cellAOf(g, q, o), cellBOf(g, q, o)]).includes(Number(v)));
       return !paid(one ? 1 : 2, m[2]) || !paid(one ? 2 : 1, m[4]);
     }, `gives a figure that option of ${p}'s never pays`);
+  // P2 (3 real records): "whether B chooses Morning (4) or Evening (6)", "… (9 rather than 7) or … (9 rather than 8)", "… Premium for 0 or Budget for 9":
+  // the first figures are ONE player's payoffs under those two options, given one option of the other player's: the one the sentence is about, if it
+  // names one. A "rather than" figure is what that player's other option pays. The option's own advantage there is right too. ("at N" stays with J16, which lets the two figures be different players'.)
+  const FIGS = String.raw`(?:for\s+|\()(-?\d+(?:\.\d+)?)(?![\d%]|\.\d)(?:\s+(?:rather\s+than|instead\s+of|vs\.?|over)\s+(-?\d+(?:\.\d+)?)(?![\d%]|\.\d))?\)?`;
+  for (const [p, l1, l2, m1, m2] of [['A', labels?.row1, labels?.row2, labels?.col1, labels?.col2], ['B', labels?.col1, labels?.col2, labels?.row1, labels?.row2]] as const) if (l1?.trim() && l2?.trim())
+    say(new RegExp(String.raw`\bwhether\s+(?:player\s+)?${p}\s+([^.;,\d(]*?)\s+${FIGS}\s+or\s+([^.;,\d(]*?)\s+${FIGS}`, 'gi'), (m) => {
+      const o = (new RegExp(labelPattern(l1), 'i').test(m[1]) || !new RegExp(labelPattern(l2), 'i').test(m[1]) ? 1 : 2) as 1 | 2, r = p === 'A' ? 'B' : 'A';
+      const lead = text.slice(clauseStart(text, m.index!, '.;:,'), m.index), at = [m1, m2].map((l) => (l?.trim() ? lead.search(new RegExp(labelPattern(l), 'i')) : -1)), i = Math.min(...at.filter((x) => x >= 0));
+      const named = at[0] === at[1] || /\b(?:worse|loses?|avoids?|beaten)\b/i.test(lead) ? 0 : at[0] === i ? 1 : 2, loser = /\b(?:beats?|beating|over|than|outperform\w*)\s+(?:the\s+|an?\s+)?$/i.test(lead.slice(0, i));
+      const about = ([1, 2] as const).filter((q) => !named || (q === named) !== loser);
+      const hit = (w: 'A' | 'B', q: 1 | 2, c: 1 | 2, v: string, u?: string) => (!u && w === r && payoff(r, q, c) - payoff(r, (3 - q) as 1 | 2, c) === Number(v)) || (w === r ? payoff(r, q, c) : payoff(p, c, q)) === Number(v) && (!u || (w === r ? payoff(r, (3 - q) as 1 | 2, c) : payoff(p, (3 - c) as 1 | 2, q)) === Number(u));
+      return !about.some((q) => (['A', 'B'] as const).some((w) => hit(w, q, o, m[2], m[3]) && hit(w, q, (3 - o) as 1 | 2, m[5], m[6])));
+    }, 'gives figures that no player gets under those two options');
   // Three CLAIM-TYPE checks, decided from the matrix without needing to parse
   // which option the sentence means. Round L6 produced one of each, all in
   // games whose two players share their option words ("Bold launch" for both,
