@@ -2227,6 +2227,13 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'It is not the case that both studios have a dominant option.', one);
 }
 
+// ── F2D: "Only in a mixed game do the surfaces share an interior joint flat spot" claims nothing about this game (F2) ──
+// By hand: PD has two dominant options, so nothing inside levels both; the sentence is still true.
+{
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, { a11: 3, a12: 0, a21: 5, a22: 1, b11: 3, b12: 5, b21: 0, b22: 1 }); check(`F2D ${truth ? 'true' : 'false'} flat spot`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'Only in a mixed game do the surfaces share an interior joint flat spot.'); row(true, 'Any claim that there is an interior joint flat spot is wrong.'); row(false, 'In this mixed game the surfaces share an interior joint flat spot.');
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
