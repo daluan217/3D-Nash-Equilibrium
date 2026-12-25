@@ -1500,6 +1500,7 @@ export default function App() {
     // did, so this is a no-op in practice; kept so the invariant holds by
     // construction rather than by argument.
     if (runCtx) handleReset(restored);
+    else if (simState.discoveredMixedX !== null) handleReset(restored);   // see updatePayoffField (P5)
   };
 
   // Timer ref to reset empty/partial inputs to "0" after 2 seconds of inaction
@@ -4350,6 +4351,7 @@ export default function App() {
       ghostBisectGoodLo: 0, ghostBisectGoodHi: 1, ghostBisectBadLo: 0, ghostBisectBadHi: 1
     });
 
+    setTourPoints((p) => p.filter((q) => q.accent !== 'purple'));   // the callout on a staged equilibrium goes with its lines
     setLogEntries(['Set starting point and first mover, then click Run or Step.']);
     setInitialized(false);
     // A reset is a fresh picture — restart the idle spin immediately, even if
@@ -4636,6 +4638,14 @@ export default function App() {
     setTrackingMode('both');
     setSimState((prev) => ({ ...prev, discoveredMixedX: null, discoveredMixedY: null, foundAxis: null }));
     setTourHiddenTraces([...FROZEN_HIDDEN, ...extraHidden]);
+  };
+
+  /** Both mixed coordinates found, with the callout on the crossing. Penalty Kick's own equilibrium, never this render's
+   *  `mixedNE`: when the step has just reloaded the preset, that is still the visitor's edited game (P5). */
+  const stageMixedNE = () => {
+    const { x, y } = computeAllNE(PRESETS.penalty as GamePayoffs).find((n) => n.type === 'mixed')!;
+    setSimState((prev) => ({ ...prev, running: false, converged: false, discoveredMixedX: x, discoveredMixedY: y, foundAxis: 'y' }));
+    setTourPoints([{ x, y, accent: 'purple' }]);
   };
 
   const tourSteps: TourStep[] = [
@@ -4925,17 +4935,7 @@ export default function App() {
         enterMixedAct();
         changeStepMode('regret');
         handleReset();
-        if (mixedNE) {
-          setSimState((prev) => ({
-            ...prev,
-            running: false,
-            converged: false,
-            discoveredMixedX: mixedNE.x,
-            discoveredMixedY: mixedNE.y,
-            foundAxis: 'y',
-          }));
-          setTourPoints([{ x: mixedNE.x, y: mixedNE.y, accent: 'purple' }]);
-        }
+        stageMixedNE();
         moveCamera(CAMERA.interior, 1200);
       },
     },
@@ -4956,17 +4956,7 @@ export default function App() {
         enterMixedAct();
         changeStepMode('regret');
         handleReset();
-        if (mixedNE) {
-          setSimState((prev) => ({
-            ...prev,
-            running: false,
-            converged: false,
-            discoveredMixedX: mixedNE.x,
-            discoveredMixedY: mixedNE.y,
-            foundAxis: 'y',
-          }));
-          setTourPoints([{ x: mixedNE.x, y: mixedNE.y, accent: 'purple' }]);
-        }
+        stageMixedNE();
         moveCamera(CAMERA.interior, 700);
       },
     },
@@ -5107,6 +5097,7 @@ export default function App() {
     // equilibrium is (2/3, 1/3), where B gains 4/3 by switching, and whose E[B]
     // there is -2 exactly. The -0.667 was the pre-edit game leaking through.
     if (runCtx) handleReset(nextPayoffs);
+    else if (simState.discoveredMixedX !== null) handleReset(nextPayoffs);   // coordinates the tour staged with no run behind them (P5)
 
     // Cancel any existing inactivity timer for this field
     if (inactiveTimersRef.current[field]) {

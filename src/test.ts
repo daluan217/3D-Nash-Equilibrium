@@ -2915,6 +2915,13 @@ function testTourStagesTheDisplayedMethod() {
   // the run from the start point that was showing before the step moved it.
   assert(/commitStartCoordinate\(rp\.x0\)/.test(src) && /commitStartCoordinate\(rp\.y0\)/.test(src),
     'the start point must come from the ref too — same staleness, same timer');
+  // P5: the same staleness in the picture. After an edit on the tour's last step, Back reloaded Penalty Kick and put the callout on the
+  // EDITED game's mixed equilibrium. And an edit left "A indifferent (y = y*)" standing at the old y*, tour open or closed. e2e section 110 reads the plot.
+  const steps = src.slice(src.indexOf('const tourSteps: TourStep[]'), src.indexOf('const handleBackstep'));
+  assert(steps.length > 5000 && !/\bmixedNE\b/.test(steps) && (steps.match(/stageMixedNE\(\);/g) ?? []).length === 2,
+    'a tour step stages Penalty Kick\'s own equilibrium (stageMixedNE), never this render\'s mixedNE: that is the game before the step\'s own preset load');
+  for (const w of ['restored', 'nextPayoffs']) assert(src.includes(`else if (simState.discoveredMixedX !== null) handleReset(${w});`),
+    `a payoff edit (${w}) must also take down coordinates the tour staged with no run behind them`);
   console.log('✓ red-team 16: a deferred tour stage builds its run from current parameters, not a stale closure');
 }
 

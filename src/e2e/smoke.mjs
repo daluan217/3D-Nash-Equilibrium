@@ -12303,6 +12303,26 @@ const suggestedScenario = {
           before['Starting Point'] === after['Starting Point'] && !Object.values(after).includes('MIXED'), `${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
         record(`§110 volley ${v} reach: no react completed until the release (the volley really was behind one)`, held, String(held));
       }
+      // P5: the tour's staged equilibrium belongs to the game on screen. By hand: Penalty Kick is mixed at (1/11, 4/11), A = 0.727; with a12 = 14 and b21 = -20 at (1/2, 1/2).
+      const staged = () => bp.evaluate(() => { const gd = document.getElementById('plotly-3d-market-simulation'), on = (gd?.data || []).filter((t) => t.visible !== 'legendonly' && t.visible !== false);
+        const line = (n, k) => on.filter((t) => t.name?.startsWith(n)).map((t) => t[k][0]);
+        return { title: document.querySelector('[role="dialog"][aria-label="Guided tour"] h3')?.textContent ?? '', b21: document.querySelectorAll('input[aria-label$="payoff"]')[5].value, y: line('A indifferent', 'y'), x: line('B indifferent', 'x'),
+          at: on.filter((t) => /^[AB] [=<>]/.test(String(t.text?.[0] ?? ''))).map((t) => [t.x[0], t.y[0], t.text[0]]) }; });
+      const near = (a, v) => a.length > 0 && a.every((q) => Math.abs(q - v) < 1e-9);
+      const onKick = (s) => near(s.y, 4 / 11) && near(s.x, 1 / 11) && s.at.length === 2 && near(s.at.map((q) => q[0]), 1 / 11) && near(s.at.map((q) => q[1]), 4 / 11) && s.at.map((q) => q[2]).join() === 'A = 0.727,B = -0.727';
+      const edit = async () => { for (const [i, v] of [[2, '14'], [5, '-20']]) { await inputs[i].fill(v); await inputs[i].blur(); } await bp.waitForTimeout(1200); };
+      const tour = bp.getByRole('dialog', { name: /guided tour/i });
+      const turn = async (name, title) => { for (let i = 0; i < 25 && (await staged()).title !== title; i++) { await tour.getByRole('button', { name }).click(); await bp.waitForTimeout(150); } await bp.waitForTimeout(1500); return staged(); };
+      await bp.locator('button', { hasText: 'Take the tour' }).first().click(); await tour.waitFor();
+      await turn('Next', 'Now change the game'); await edit();
+      let s = await turn('Back', 'Your mixing is for them');
+      record('§110 tour: Back after an edit stands the callout and both level lines on Penalty Kick\'s own equilibrium', onKick(s), JSON.stringify(s));
+      await edit(); s = await staged();
+      record('§110 tour: an edit on a staged step takes the old game\'s level lines and callout down', s.b21 === '-20' && !s.x.length && !s.y.length && !s.at.length, JSON.stringify(s));
+      s = await turn('Back', 'Both flat: the crossing is the equilibrium');
+      record('§110 tour: "Both flat" after an edit shows Penalty Kick\'s equilibrium', onKick(s), JSON.stringify(s));
+      await dismissTourForSetup(bp, '§110: leave the tour on a staged step'); await edit(); s = await staged();
+      record('§110 tour: closed on a staged step, the next edit leaves no level line of the old game', s.title === '' && !s.x.length && !s.y.length, JSON.stringify(s));
       record('§110 reach: the bursts clicked the legend', clicks >= 5, String(clicks));
       record('§110 reach: the background was checked in both themes', themes.size === 2, JSON.stringify([...themes]));
       const errors = consoleErrors.slice(errorsBefore).filter((e) => !isAnalyticsNoise(e));
