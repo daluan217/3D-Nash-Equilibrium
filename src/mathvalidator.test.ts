@@ -2132,6 +2132,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'Two of the three equilibria are pure.'); row(false, 'Two of the three equilibria are mixed.'); row(false, 'Three of the three equilibria are pure.'); row(false, 'Two of the two equilibria are mixed.');
   row(true, 'The three equilibria are not all pure.'); row(false, 'The three equilibria are pure.'); row(true, 'Some of the three equilibria are pure.');
 }
+// ── N1: a shelf "when B uses X", no odds given, is at X itself (records #10959 and #13733) ──
+// By hand: A gains 9-(-6) = 15 from Full against Full audit and -8-(-4) = -4 from North against Open North, so neither is level there. TIE: 3 = 3 in column 1; B, rows: 2 = 2 in row 2.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs;
+  const AU = { row1: 'Full audit', row2: 'Light review', col1: 'Full audit', col2: 'Light review' }, RT = { row1: 'North Route', row2: 'South Route', col1: 'Open North', col2: 'Open South' }, PL = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string, l: typeof AU, g: GamePayoffs) => { const i = validateProseDirections(s, l, g); check(`N1 ${truth ? 'true' : 'false'} shelf at an option`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'A’s warped payoff surface has an indifference shelf when B uses a Full audit, but there is no interior joint flat spot; the equilibrium is instead the corner where both players are pinned to their Light reviews.', AU, G(9, 2, -6, 3, -6, 9, -2, 8));
+  row(false, 'The warped payoff surface reflects genuine interaction, and although A’s surface has a level shelf when B opens North, the equilibrium is not an interior joint flat spot.', RT, G(-8, 1, -4, -9, 7, -9, -7, -9));
+  const tie = G(3, 0, 3, 1, 1, 4, 2, 2), no = G(3, 0, 0, 1, 1, 4, 3, 2);
+  for (const s of ['A’s surface has a level shelf when B chooses Match.', 'A’s surface becomes level once B plays Match, but A prefers Hold against Wait.', 'B’s surface has a flat shelf when A uses Hold.']) { row(true, s, PL, tie); row(false, s, PL, no); }
+  row(true, 'A’s surface has a level shelf when B uses Match with probability 0.25.', PL, no); row(true, 'A’s surface has a level shelf when B uses Match 25% of the time.', PL, no); row(true, 'A’s surface is never level when B uses Match.', PL, no);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
