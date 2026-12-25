@@ -2124,6 +2124,14 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   // 9y against 7(1 - y) the other way round: 1 - 7/16 = 0.5625 prints 0.563.
   row(true, 'A prefers Expand once B plays Wait with probability above 0.563.'); row(false, 'A prefers Expand once B plays Wait with probability above 0.561.');
 }
+// ── M1P: "two of the three equilibria are pure" counts the two, not the three ──
+// By hand: Expand/Match (3, 3) and Hold/Wait (1, 2) are the pure equilibria, x = 2/5, y = 1/4 the one mixed.
+{
+  const g = { a11: 3, a12: 0, a21: 0, a22: 1, b11: 3, b12: 0, b21: 0, b22: 2 } as GamePayoffs, L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string) => { const i = validateProseDirections(s, L, g); check(`M1P ${truth ? 'true' : 'false'} part count`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'Two of the three equilibria are pure.'); row(false, 'Two of the three equilibria are mixed.'); row(false, 'Three of the three equilibria are pure.'); row(false, 'Two of the two equilibria are mixed.');
+  row(true, 'The three equilibria are not all pure.'); row(false, 'The three equilibria are pure.'); row(true, 'Some of the three equilibria are pure.');
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

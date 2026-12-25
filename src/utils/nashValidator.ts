@@ -4346,7 +4346,9 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       const w = (c[1] ?? c[2]).toLowerCase(), k = ['one', 'two', 'three', 'four'].indexOf(w === 'both' ? 'two' : w) + 1, rest = text.slice(c.index + c[0].length); claimCount++;
       // M1-M3: what is counted is named by the phrase itself ("the two mixed equilibria", "both equilibria are pure") or by an EARLIER sentence.
       const own = c[3]?.slice(0, c[3].search(/\W/)).toLowerCase(), kind = own ?? /^\s+(?:therefore\s+|thus\s+)?are\s+(?:both\s+|all\s+)?(pure|mixed)\b/i.exec(rest)?.[1].toLowerCase();
-      if (kind && k !== ofKind(kind) && (kind === 'pure' || !contrast)) { issues.push(`prose counts ${w} ${kind} equilibria, but the game has ${show(ofKind(kind))}`); continue; }
+      // M1P: "Two of the three equilibria are pure" counts two pure ones; the "three" is still the whole count, below.
+      const part = own ? undefined : /\b(\w+)\s+of\s+$/i.exec(text.slice(0, c.index))?.[1].toLowerCase(), n = part ? ['one', 'two', 'three', 'four'].indexOf(part) + 1 : k;
+      if (kind && n && n !== ofKind(kind) && (kind === 'pure' || !contrast)) { issues.push(`prose counts ${part ?? w} ${kind} equilibria, but the game has ${show(ofKind(kind))}`); continue; }
       const earlier = /\b(?:pure|reported|listed)\b/i.test(text.slice(0, c.index));
       // C1 (7 real records): "both equilibria" points back; it counts them all unless the report spoke of pure or reported ones.
       if (own || ((kind || /^(?:both|all|the\s+other)\b/i.test(c[0])) && earlier)) continue;
