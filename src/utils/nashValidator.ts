@@ -4349,7 +4349,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
       // C1 (7 real records): "both equilibria" points back; it counts them all unless the report spoke of pure or reported ones.
       if (own || ((kind || /^(?:both|all|the\s+other)\b/i.test(c[0])) && earlier)) continue;
       // K3 (real records): "making the two equilibria X and Y". After "two pure equilibria", a later "the two equilibria lie at corners" means those.
-      const read = c[1] || ((cont || k > truthCount) && (/^\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b/i.test(rest) || !earlier));
+      // C2: too few ("both equilibria are efficient" of three) is read only where nothing in the text marks which ones are meant.
+      const read = c[1] || (cont || k > truthCount ? /^\s+(?:therefore\s+|thus\s+)?(?:are|have|pair)\b/i.test(rest) || !earlier : !/\b(?:pure|mixed|third|three|other|reported|listed|corners?|coordinat\w*)\b/i.test(text));
       if (k !== truthCount && read && !contrast) issues.push(`prose counts ${w} equilibri${k === 1 ? 'um' : 'a'}, but the game has ${show(truthCount)}`);
     }
     // M2 (9 real records on a continuum): "One equilibrium pairs X and Y, and the other pairs …" counts two.

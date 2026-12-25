@@ -2062,6 +2062,15 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(false, 'Against Discount, Eastgate prefers Discount. When Northline chooses Hold Rate, Eastgate prefers Discount.'); row(true, 'Against Discount, Eastgate prefers Discount. When Northline chooses Hold Rate, Eastgate prefers Hold Rate.');
 }
 
+// ── C2: "both equilibria" / "the two equilibria" of three, where nothing says which two ──
+// By hand: 3, 3 and 1, 2 on the diagonal, 0 elsewhere: two pure equilibria and one mixed. The twin has 1, 1 at Expand/Match and 0 elsewhere: that cell and Hold/Wait, no more.
+{
+  const L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' }, g = { a11: 3, a12: 0, a21: 0, a22: 1, b11: 3, b12: 0, b21: 0, b22: 2 } as GamePayoffs, two = { a11: 1, a12: 0, a21: 0, a22: 0, b11: 1, b12: 0, b21: 0, b22: 0 } as GamePayoffs;
+  const row = (truth: boolean, s: string, G = g) => { const i = validateProseDirections(s, L, G); check(`C2 ${truth ? 'true' : 'false'} count of two`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  for (const s of ['Both equilibria are efficient.', 'The two equilibria leave neither player a gain from switching.', 'In this game both equilibria are strict.']) { row(false, s); row(true, s.replace('strict', 'stable'), two); }
+  for (const s of ['There are two pure equilibria. Both equilibria are strict.', 'Both pure equilibria are strict.', 'Besides the mixed equilibrium, both equilibria are strict.', 'Expand/Match and Hold/Wait are equilibria; the other two equilibria claims fail.', 'Both equilibria at the corners are strict.', 'The two reported equilibria are strict.', 'All three equilibria leave neither player a gain from switching.']) row(true, s);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
