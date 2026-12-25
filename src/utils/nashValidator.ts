@@ -4699,7 +4699,13 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     const pure = ([[1, 1], [1, 2], [2, 1], [2, 2]] as const).filter(([r, c]) => isPureNE(r, c));
     say(/\bin\s+(?:the|both|either|each)\s+pure\s+equilibri(?:a|um),?\s+(?:(?!no\b|not\b|never\b|neither\b|nor\b|nothing\b|without\b)[\w'’-]+\s+){1,8}?makes?\s+the\s+other\s+(?:\w+\s+)?want\s+to\s+(?:move|switch|leave|deviate)\b/gi, () => pure.length > 0, 'has a player want to leave a pure equilibrium');
     say(/\bat\s+(?:either|each|both)\s+(?:of\s+(?:these|those|the)\s+)?(?:pure|fixed|coordinated)\s+\w+,(?:(?!\bmix)[^.;:])*?\b(?:since|because|as)\s+the\s+(?:other|opponent|rival)(?:\s+(?!is\b)\w+)?\s+is\s+indifferent\b/gi, () => pure.some(([r, c]) => cost('A', r, c) > 0 && cost('B', r, c) > 0), 'has a player indifferent at a strict pure equilibrium');
+    // N4 (2 real records): "each firm has no reason to keep its protocol fixed once the other does" where leaving costs both players everywhere, and
+    // "at Wait, each receives the same payoff from either choice" where that option of the other's leaves no tie.
+    say(/\b(?:each|either)\s+(?:[\w-]+\s+)?has\s+no\s+reason\s+to\s+(?:keep|hold|stay|stick)\b[^.;:,]*?\b(?:once|when|if|while|after)\s+the\s+other\s+(?:\w+\s+)?(?:does|has|stays|keeps)\b/gi, () => pure.length > 0 && pure.every(([r, c]) => cost('A', r, c) > 0 && cost('B', r, c) > 0), 'gives no reason to stay at a pure equilibrium that both lose by leaving');
     const X = same ? [briefPattern(labels!.row1, labels!.row2), briefPattern(labels!.row2, labels!.row1)] : ['', ''], LAB = `(${X[0]}|${X[1]})`;
+    if (X[0] && X[1]) say(new RegExp(String.raw`\b(?:at|against)\s+${LAB},\s+(?:each|both)\s+(?:[\w-]+\s+)?(?:(?:is|are)\s+indifferent\b|(?:receives?|gets?|earns?)\s+the\s+same\s+(?:payoff|score|amount)\s+(?:from|with)\s+either\s+\w+)`, 'gi'), (m) => {
+      const o = new RegExp(`^(?:${X[0]})$`, 'i').test(m[1]) ? 1 : 2; return gap('A', o) !== 0 || gap('B', o) !== 0;
+    }, 'has both players indifferent against an option where one is not');
     if (X[0] && X[1]) say(new RegExp(String.raw`\bif\s+both\s+\w+\s+${LAB}(?:\s+or\s+both\s+\w+\s+${LAB})?,\s+either\s+[^\s,;]+\s+can\s+(?:switch|change|move)\s+(?:\w+\s+)?without\s+(?:losing|loss|cost)\b`, 'gi'), (m) => [m[1], m[2]].some((l) => {
       const o = !l ? null : new RegExp(`^(?:${X[0]})$`, 'i').test(l) ? 1 : 2; return !!o && (cost('A', o, o) > 0 || cost('B', o, o) > 0);
     }), 'lets a player leave for free where leaving costs');

@@ -2167,6 +2167,19 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The two pure equilibria leave the vendors at different payoffs.', meet); row(true, 'The two pure equilibria leave the vendors in the same bind.', split); row(true, 'The two pure equilibria put each vendor in a different position.', meet);
 }
 
+// ── N4: no reason to stay, or a tie, claimed at strict pure equilibria (records #9752 and #13704) ──
+// By hand: [2,0;0,1] | [1,0;0,2]: leaving a matched pair costs A 2 or 1 and B 1 or 2, so each has a reason to stay and nobody ties. FLAT: against Wait each earns 1 either way.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, bos = G(2, 0, 0, 1, 1, 0, 0, 2), flat = G(2, 1, 0, 1, 2, 0, 1, 1), all = G(1, 1, 1, 1, 1, 1, 1, 1);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Inspect', row2: 'Wait', col1: 'Inspect', col2: 'Wait' }, g); check(`N4 ${truth ? 'true' : 'false'} reason to stay`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'There are two pure equilibria: both firms choose Wait, and both choose Inspect; each firm has no reason to keep its protocol fixed once the other does.', bos);
+  row(true, 'Each firm has no reason to keep its protocol fixed once the other does.', all); row(true, 'Each firm has no reason to change its protocol once the other does not.', bos);
+  row(false, 'At Inspect, each is indifferent because inspection gives one a higher payoff than waiting, while at Wait, each receives the same payoff from either choice.', bos);
+  for (const s of ['At Wait, each receives the same payoff from either choice.', 'Against Wait, both are indifferent.']) { row(true, s, flat); row(false, s, bos); row(false, s.replace('Wait', 'Inspect'), flat); }
+  row(false, 'At Wait, each receives the same payoff from either choice.', G(2, 1, 0, 1, 1, 0, 0, 2));   // A ties there, B does not
+  row(true, 'At Wait, each receives a lower payoff from switching.', bos);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
