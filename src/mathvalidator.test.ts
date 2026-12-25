@@ -2145,6 +2145,16 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'A’s surface has a level shelf when B uses Match with probability 0.25.', PL, no); row(true, 'A’s surface has a level shelf when B uses Match 25% of the time.', PL, no); row(true, 'A’s surface is never level when B uses Match.', PL, no);
 }
 
+// ── N2: "the payoff surfaces always tilt toward X" is about both players (record #12736) ──
+// By hand: against a Premium bid B earns 1 with Premium and -5 with Discount, so B's surface tilts the other way there. PD: 5 > 3 and 1 > 0 for each player.
+{
+  const G = (...v: number[]) => ({ a11: v[0], a12: v[1], a21: v[2], a22: v[3], b11: v[4], b12: v[5], b21: v[6], b22: v[7] }) as GamePayoffs, bad = G(3, -5, 5, -4, 1, -5, -8, -7), pd = G(3, 0, 5, 1, 3, 5, 0, 1);
+  const row = (truth: boolean, s: string, g: GamePayoffs) => { const i = validateProseDirections(s, { row1: 'Premium bid', row2: 'Discount bid', col1: 'Premium bid', col2: 'Discount bid' }, g); check(`N2 ${truth ? 'true' : 'false'} joint tilt`, (i.length === 0) === truth, `${s} ${JSON.stringify(g)} :: ${i.join(' | ')}`); };
+  row(false, 'The sole equilibrium is therefore A using Discount bid and B using Discount bid, giving profits of -4 and -7; the payoff surfaces are warped by the contractors\' interaction but always tilt toward discount rather than forming an interior flat spot.', bad);
+  for (const s of ['The payoff surfaces are warped by the interaction but always tilt toward the Discount bid.', 'Both surfaces always tilt toward the Discount bid.']) { row(true, s, pd); row(false, s, bad); row(false, s.replace('Discount', 'Premium'), pd); }
+  row(true, 'The payoff surfaces are warped, but A’s surface always tilts toward the Discount bid.', bad); row(true, 'The payoff surfaces do not always tilt toward the Discount bid.', bad);
+}
+
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
