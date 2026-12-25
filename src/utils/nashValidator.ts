@@ -4369,10 +4369,10 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
     }
   }
 
-  // J4 (6 real records): the shape a sentence gives a surface: "B's surface has a level shelf" (B is indifferent nowhere), "level … at x = 0.6875"
+  // J4 (6 real records): the shape a sentence gives a surface: "B's surface has a level shelf" (B is indifferent nowhere, not even along an edge), "level … at x = 0.6875"
   // (that is A's root), "they are both flat planes" (B's is warped), "always tilts" (it is level everywhere).
   {
-    const geo = describeGeometry(g), shelf = { A: geo.hasFlatShelfForA, B: geo.hasFlatShelfForB }, twist = { A: geo.twistA, B: geo.twistB }, W = String.raw`(?:(?:own|warped|flat|payoff|expected|expected-payoff)\s+)*`;
+    const geo = describeGeometry(g), edge = (v: number) => v === 0 || v === 1, shelf = { A: geo.hasFlatShelfForA || edge(geo.yStar), B: geo.hasFlatShelfForB || edge(geo.xStar) }, twist = { A: geo.twistA, B: geo.twistB }, W = String.raw`(?:(?:own|warped|flat|payoff|expected|expected-payoff)\s+)*`;
     const steady = (p: 'A' | 'B') => ([1, 2] as const).every((q) => payoff(p, 1, q) === payoff(p, 2, q));
     const asserted = (at: number) => !/\b(?:not|no|never|neither|nor|if|unless|whether|suppose|were|would|without|than|than\s+that)\b|n['’]t\b/i.test(text.slice(clauseStart(text, at, '.;:'), at).split(/,|\b(?:but|while|whereas|and|so|although|though)\b/i).pop()!);
     for (const m of text.matchAll(new RegExp(String.raw`\b([AB])['’]s\s+${W}surface\s+(?:(?:also|likewise|still|then|itself)\s+)?(?:has|develops|contains|shows|forms)\s+(?:an?|its\s+own)\s+(?:flat|level|indifference)\s+shelf\b`, 'g'))) if (asserted(m.index)) {

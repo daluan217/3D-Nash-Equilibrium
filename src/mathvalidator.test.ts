@@ -2094,6 +2094,17 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'With Hold, A earns 7 rather than 4 when B chooses Match.'); row(false, 'With Hold, A earns 7 rather than 2 when B chooses Match.');
 }
 
+// ── J4E: a surface level only along an edge of the square: a level shelf or none, both stand ──
+// By hand: A ties against Match (3, 3) and loses 6 by Hold against Wait, so A is level at y = 1 only; B prefers Match by 2 and 6, level nowhere on the board.
+{
+  const g = { a11: 3, a12: 8, a21: 3, a22: 2, b11: 4, b12: 2, b21: 9, b22: 3 } as GamePayoffs, L = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string, v = g) => { const i = validateProseDirections(s, L, v); check(`J4E ${truth ? 'true' : 'false'} edge shelf`, (i.length === 0) === truth, `${s} :: ${i.join(' | ')}`); };
+  row(true, 'A’s surface has a level shelf.'); row(true, 'A’s surface has a flat shelf along the edge where B plays Match.'); row(true, 'A’s surface has no flat shelf.'); row(true, 'A’s surface becomes level at y = 1.');
+  row(false, 'B’s surface has a level shelf.'); row(false, 'A’s surface becomes level at y = 0.5.')
+  // The other two edges: A ties against Wait (8, 8), level at y = 0; B ties against Expand (4, 4), level at x = 1.
+  const e = { a11: 3, a12: 8, a21: 1, a22: 8, b11: 4, b12: 4, b21: 9, b22: 3 } as GamePayoffs;
+  row(true, 'A’s surface has a level shelf.', e); row(true, 'B’s surface has a level shelf.', e); row(true, 'B’s surface has no level shelf.', e); row(false, 'B’s surface becomes level at x = 0.5.', e);
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
