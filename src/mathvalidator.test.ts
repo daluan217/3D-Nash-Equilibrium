@@ -2038,6 +2038,18 @@ const S15A = commitPayoffs({ a11: 0.001, a12: 0, a21: 0, a22: 3, b11: 0.001, b12
   row(true, 'The only equilibrium is Hold/Wait, although both would earn more at Expand/Match.', pd); row(false, 'The only equilibrium is Hold/Wait, although both would earn more at Expand/Wait.', pd); row(false, 'The only equilibrium is Expand/Match, although both would earn more at Hold/Wait.', pd);
   row(false, 'The equilibrium at Expand and Match pays 7 rather than 1.'); row(false, 'That choice pays 1 rather than 3.', pd); row(false, 'A earns 1 rather than 6 because neither player can trust the other.', [3, 0, 5, 1, 6, 8, 0, 2]);   // 6 is what B gets at Expand/Match
 }
+// ── J17: "B is better at X when A chooses Y, so it is indifferent there" (real #12931, false for either player) ──
+// By hand: 2/0 and 0/1 for Ari, 1/0 and 0/2 for Bea: nobody ties against a pure choice. In the twin Ari's column 1 ties at 2.
+{
+  const g = { a11: 2, a12: 0, a21: 0, a22: 1, b11: 1, b12: 0, b21: 0, b22: 2 } as GamePayoffs, L = { row1: 'Cafe', row2: 'Park', col1: 'Cafe', col2: 'Park' }, N = { row1: 'Expand', row2: 'Hold', col1: 'Match', col2: 'Wait' };
+  const row = (truth: boolean, s: string, G = g, l = L) => { const i = validateProseDirections(s, l, G); check(`J17 ${truth ? 'true' : 'false'} indifferent there`, (i.length === 0) === truth, `${s} ${JSON.stringify(G)} :: ${i.join(' | ')}`); };
+  row(false, 'Ari is better at the Cafe when Bea chooses the Cafe, while Bea is better at the Cafe when Ari chooses the Cafe, so it is indifferent there.');
+  row(true, 'Ari is better at the Cafe when Bea chooses the Cafe, while Bea is better at the Cafe when Ari chooses the Cafe.');
+  for (const w of ['so it is', 'and she is', 'so they are', 'thus he is also']) { row(false, `A does better with Expand when B plays Match, ${w} indifferent there.`, g, N); row(true, `Both options pay A 2 when B plays Match, ${w} indifferent there.`, { ...g, a21: 2 }, N); }
+  row(true, 'A is held level when B plays Match with probability 0.333, so it is indifferent there.', g, N); row(true, 'A does not do worse with Expand when B plays Match.', g, N);
+  // One tie is enough, whoever's and against whichever option: Bea against Expand, Ari against Wait.
+  row(true, 'Both options pay B 1 when A plays Expand, so it is indifferent there.', { ...g, b12: 1 }, N); row(true, 'Both options pay A 1 when B plays Wait, so it is indifferent there.', { ...g, a12: 1 }, N); row(true, 'A is held level when B randomizes at those odds, so it is indifferent there.', g, N);
+}
 // ── Fuzz: good output must validate, false claims must not (oracle, four scales, fixed seeds) ─────────────
 const rnd = seededRandom(0x5715), rnd6 = seededRandom(0x5716), rnd7 = seededRandom(0x5717);   // F6/F7 draw apart: earlier fuzz stays as measured
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];

@@ -4666,6 +4666,8 @@ function judgeDirections(rawText: string, labels: OptionLabels | null | undefine
   const gap = (p: 'A' | 'B', q: 1 | 2) => payoff(p, 1, q) - payoff(p, 2, q);
   // J8 (1 real record): "leaving B's dominant option there" gives B one, whatever option is meant.
   say(/(?<![\w'’])([AB])['’]s\s+dominant\s+(?:option|choice|strategy|action|move|plan)\b(?!,?\s+if\b)/g, (m) => gap(m[1] as 'A' | 'B', 1) * gap(m[1] as 'A' | 'B', 2) < 0, 'names a dominant option its player does not have');
+  // J17 (1 real record): "B is better at X when A chooses Y, so it is indifferent there": "it" may be either player, "there" one pure option.
+  say(/\b(?:when|whenever|if|once|against)\s+(?:(?!\bmix|\bprobab|\brandom)[^.;:,\d%])+,?\s+(?:so|and|thus|hence)\s+(?:it|he|she|they)\s+(?:is|are)\s+(?:also\s+|then\s+)?indifferent\s+there\b/gi, () => (['A', 'B'] as const).every((p) => gap(p, 1) !== 0 && gap(p, 2) !== 0), 'has a player indifferent against an option where neither is');
   // J9 (1 real record): "Once B uses X, either route is acceptable" says the other player's two options tie there.
   for (const [p, q, K] of [['A', 'B', [labels?.col1, labels?.col2]], ['B', 'A', [labels?.row1, labels?.row2]]] as const) for (const k of [1, 2] as const) if (K[k - 1]?.trim())
     say(new RegExp(String.raw`\b(?:once|when|if)\s+(?:player\s+)?${q}\s+\w+\s+(?:${labelPattern(K[k - 1])}),\s+either\s+[\w-]+\s+is\s+(?:equally\s+|just\s+as\s+)?(?:acceptable|fine|good)\b`, 'gi'), () => gap(p, k) !== 0, `calls ${p}'s two options equally good where one is better`);
